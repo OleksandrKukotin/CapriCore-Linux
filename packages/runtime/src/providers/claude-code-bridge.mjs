@@ -6,7 +6,8 @@
  *
  * Claude runs with no built-in tools, no MCP servers and no settings files, in
  * an empty working folder: it can only write text. Capri's own tool calls are
- * not forwarded (text-only).
+ * not forwarded. Images in the latest user message (screen snapshots, once the
+ * connection's "supports images" option is on) go to Claude as image blocks.
  */
 import { spawn } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
@@ -22,8 +23,26 @@ export const CLAUDE_CODE_MODELS = Object.freeze({
   'claude-code-sonnet': 'sonnet',
   'claude-code-opus': 'opus',
 });
-const MAX_BODY = 4 * 1024 ** 2;
+const MAX_BODY = 24 * 1024 ** 2;
 const MAX_PROMPT = 1024 ** 2;
+const MAX_IMAGES = 4;
+// Anthropic's limit for one base64 image.
+const MAX_IMAGE_BYTES = 5 * 1024 ** 2;
+const IMAGE_URL = /^data:(image\/(?:png|jpeg|gif|webp));base64,([A-Za-z0-9+/]+={0,2})$/;
+const isImage = (part) => part?.type === 'image_url';
+
+/** Base64 data-URL images of one message, as Claude image blocks. */
+export function imagesOf(content) {
+  if (!Array.isArray(content)) return [];
+  const images = content.filter(isImage).map((part) => {
+    const match = IMAGE_URL.exec(part.image_url?.url ?? '');
+    if (!match) throw requestError('Images must be PNG, JPEG, GIF or WebP data URLs.');
+    if ((match[2].length * 3) / 4 > MAX_IMAGE_BYTES) throw requestError('An image is too large.');
+    return { type: 'image', source: { type: 'base64', media_type: match[1], data: match[2] } };
+  });
+  if (images.length > MAX_IMAGES) throw requestError(`Send at most ${MAX_IMAGES} images.`);
+  return images;
+}
 
 const textOf = (content) => {
   if (typeof content === 'string') return content;
@@ -44,15 +63,22 @@ export function promptFromMessages(messages) {
   const system = [],
     turns = [];
   for (const message of messages) {
-    const text = textOf(message?.content).trim();
+    // The latest message's images are sent as images, not as omitted markers.
+    const images =
+      message === messages.at(-1) && Array.isArray(message?.content)
+        ? message.content.some(isImage)
+        : false;
+    const text = textOf(
+      images ? message.content.filter((part) => !isImage(part)) : message?.content,
+    ).trim();
     if (['system', 'developer'].includes(message?.role)) {
       if (text) system.push(text);
     } else if (['user', 'assistant', 'tool'].includes(message?.role)) {
-      if (text) turns.push({ role: message.role, text });
+      if (text || images) turns.push({ role: message.role, text });
     } else throw requestError('Unsupported message role.');
   }
   const last = turns.at(-1);
-  if (!last || last.role !== 'user')
+  if (!last || last.role !== 'user' || messages.at(-1)?.role !== 'user')
     throw requestError('The last message must come from the user.');
   const label = { user: 'User', assistant: 'Assistant', tool: 'Tool result' };
   const prompt =
@@ -65,16 +91,19 @@ export function promptFromMessages(messages) {
           .join('\n\n') +
         `\n\nReply to the user's latest message, in character:\n\n${last.text}`;
   if (prompt.length > MAX_PROMPT) throw requestError('The conversation is too long.');
-  return { system: system.join('\n\n'), prompt };
+  // Claude sees the latest message's images; earlier ones stay as omitted markers.
+  const images = imagesOf(messages.at(-1)?.content);
+  return { system: system.join('\n\n'), prompt, images };
 }
 
 function requestError(message, status = 400) {
   return Object.assign(new Error(message), { status });
 }
 
-export function claudeArguments({ model, system }) {
+export function claudeArguments({ model, system, images = [] }) {
   const args = [
     '-p',
+    ...(images.length ? ['--input-format', 'stream-json'] : []),
     '--output-format',
     'stream-json',
     '--verbose',
@@ -100,6 +129,7 @@ export function runClaude({
   model,
   system,
   prompt,
+  images = [],
   signal,
   onText = () => {},
   spawnProcess = spawn,
@@ -108,7 +138,7 @@ export function runClaude({
   timeoutMs = 5 * 60 * 1000,
 }) {
   return new Promise((resolve, reject) => {
-    const child = spawnProcess(claude, claudeArguments({ model, system }), {
+    const child = spawnProcess(claude, claudeArguments({ model, system, images }), {
       cwd,
       env,
       stdio: ['pipe', 'pipe', 'pipe'],
@@ -179,7 +209,14 @@ export function runClaude({
       finish(requestError(`Claude Code failed: ${reason.slice(0, 500)}`, 502));
     });
     signal?.addEventListener('abort', abort, { once: true });
-    child.stdin.end(prompt);
+    child.stdin.end(
+      images.length
+        ? JSON.stringify({
+            type: 'user',
+            message: { role: 'user', content: [...images, { type: 'text', text: prompt }] },
+          }) + '\n'
+        : prompt,
+    );
   });
 }
 

@@ -1,6 +1,8 @@
 # One-shot screen snapshot
 
 For the separately enabled periodic mode, see [screen-observation.md](screen-observation.md).
+On Linux, read [its Linux section](screen-observation.md#on-linux) first: capture uses
+`grim`, offers monitors only, and the model that reads the image may be Claude.
 
 Open Menu → Screen snapshot…, choose one window or monitor, press Capture once, inspect the preview and enter a question. Ask Capri sends that one image to the already selected local Qwen vision model. The reply uses the normal subtitles, avatar and selected English voice. Start an ordinary conversation first if this is a new installation; the text-only commit requires an existing shared session.
 

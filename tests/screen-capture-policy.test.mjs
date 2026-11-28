@@ -403,3 +403,83 @@ test('invalid PNG dimensions or byte sizes cannot be delivered with other monito
   }
   f.policy.release(grant.id);
 });
+
+function sampledFixture() {
+  const f = monitorFixture();
+  f.regions = [];
+  f.policy.sampledOnly = true;
+  f.policy.sampleMonitor = async ({ bounds }, _limit, signal) => {
+    signal.throwIfAborted();
+    f.regions.push(bounds);
+    return thumbnail(bounds.x < 0 ? 11 : 22).toPNG();
+  };
+  return f;
+}
+
+test('sampled-only capture lists each monitor and all monitors, never windows', async () => {
+  const f = sampledFixture();
+  const sources = await f.policy.discover();
+  assert.deepEqual(
+    sources.map(({ type }) => type),
+    ['monitor', 'monitor', 'monitors'],
+  );
+  assert(sources.every(({ label }) => !/window/i.test(label)));
+  const grant = f.policy.prepare(sources[0].id, { mode: 'watch' });
+  assert.equal(grant.sampled, true);
+  assert.equal(grant.activate, true);
+  assert.equal(grant.allMonitors, undefined);
+  f.policy.release(grant.id);
+});
+
+test('sampled-only capture starts over IPC, never hands Chromium a source and samples one monitor', async () => {
+  const f = sampledFixture();
+  const [first] = await f.policy.discover();
+  let grant = f.policy.prepare(first.id);
+  let response;
+  await f.policy.consume(f.request(), (value) => {
+    response = value;
+  });
+  assert.deepEqual(response, {}, 'getDisplayMedia must not receive a source');
+  assert.equal(f.policy.snapshot().active, false);
+  await assert.rejects(f.policy.activate(grant.id, {}), /unavailable/, 'foreign frame');
+  await assert.rejects(f.policy.activate('other', f.request().frame), /unavailable/);
+  grant = f.policy.prepare(first.id);
+  assert.equal(await f.policy.activate(grant.id, f.request().frame), true);
+  assert.equal(f.policy.snapshot().active, true);
+  await assert.rejects(f.policy.activate(grant.id, f.request().frame), /unavailable/, 'once');
+  const frames = await f.policy.monitorFrames(grant.id, f.request().frame);
+  assert.equal(frames.length, 1);
+  assert.deepEqual(f.regions, [f.displays[0].bounds]);
+  await assert.rejects(
+    f.policy.monitorFrames(grant.id, f.request().frame),
+    /unavailable/,
+    'a one-shot grant delivers one frame',
+  );
+  f.policy.release(grant.id);
+});
+
+test('a sampled monitor lease ends when that monitor moves, and activation expires', async () => {
+  const f = sampledFixture();
+  const [first] = await f.policy.discover();
+  let grant = f.policy.prepare(first.id, { mode: 'watch' });
+  await f.policy.activate(grant.id, f.request().frame);
+  f.displays[0].bounds = { ...f.displays[0].bounds, x: 10 };
+  await assert.rejects(f.policy.monitorFrames(grant.id, f.request().frame), /unavailable/);
+  assert.equal(f.policy.snapshot().active, false);
+  const [again] = await f.policy.discover();
+  grant = f.policy.prepare(again.id);
+  f.advance(10001);
+  await assert.rejects(f.policy.activate(grant.id, f.request().frame), /unavailable/);
+});
+
+test('a policy without sampling cannot activate over IPC', async () => {
+  const f = monitorFixture();
+  const [source] = await f.policy.discover();
+  const grant = f.policy.prepare(source.id);
+  assert.equal(grant.activate, undefined);
+  await assert.rejects(f.policy.activate(grant.id, f.request().frame), /unavailable/);
+  assert.throws(
+    () => new ScreenCapturePolicy({ sources: async () => [], sampledOnly: true }),
+    /sampler/,
+  );
+});

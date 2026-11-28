@@ -19,13 +19,15 @@ Capri is a Linux AI desktop companion powered by OpenClaw. Run a bundled local m
 | Desktop window                                                                                            | Opens and is clickable on Wayland and moves by its header. Its transparent area also catches clicks; resizing, roaming and teleports are off on Wayland                                            |
 | Native avatar overlay                                                                                     | Rust layer-shell surface in [`apps/overlay`](apps/overlay)                                                                                                                                         |
 | Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router, voice and Qwen locks must be recompiled for Linux first. Accelerated Qwen voice is unavailable |
-| App actions (launch, browser drafts), awareness, call audio, screen capture, virtual camera, tool sandbox | Not ported yet: these report "not available on Linux yet"                                                                                                                                          |
+| Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled ([details](docs/screen-observation.md#on-linux))              |
+| App actions (launch, browser drafts), awareness, call audio, virtual camera, tool sandbox                 | Not ported yet: these report "not available on Linux yet"                                                                                                                                          |
 
 ## Changes in this fork
 
 - Windows-only code removed; Linux backends for hardware probing, process load and file locations.
 - Speech component setup ported from PowerShell to Node: a pinned, uv-managed Python per component, with broken environments moved aside instead of deleted.
-- `npm run claude-bridge` lets Capri chat through the Claude Code CLI with no model download.
+- `npm run claude-bridge` lets Capri chat through the Claude Code CLI with no model download, and read screen snapshots when the connection allows images.
+- Screen snapshots and observation capture monitors with `grim` instead of Windows APIs.
 - API mode starts without llama.cpp; memory search is switched off until local memory is available.
 - The companion window stays clickable on Wayland.
 - Capri's prompts say she lives on a Linux desktop.

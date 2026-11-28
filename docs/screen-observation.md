@@ -6,11 +6,28 @@ The **OBS** button in Capri's header shows active access. Click it to stop immed
 
 Prefer a selected application window when that is sufficient. Monitor capture includes everything visible on that monitor, including overlays. Camera and system audio remain denied. This mode does not click or operate applications.
 
+## On Linux
+
+Capri takes frames with [`grim`](https://sr.ht/~emersion/grim/) through
+wlr-screencopy, so this works on wlroots compositors such as labwc, sway and
+Hyprland; install `grim` from your package manager. The source list offers each
+monitor and **All monitors**, never single windows: Wayland lets no app read
+another window by itself, and Chromium's own capture shows Wayland windows as
+black when Capri runs under XWayland. Choosing a monitor in Capri's panel is the
+permission; no portal dialog appears. GNOME and KDE need the ScreenCast portal,
+which is not supported yet.
+
+Descriptions need a vision model. Without a local one, use the
+[Claude Code bridge](../README.md#chat-through-claude-code-no-model-download)
+and tick **This API model supports images** for that connection in
+**Settings → API connections**. **Each analysed frame is then sent to Anthropic
+through your Claude Code account.** Untick the option to keep Capri text-only.
+
 ## What Capri receives
 
 The selected source produces a local video stream capped at 1280×720 and one frame per second. Every two seconds the client compares a 64×36 luminance sample. Small changes such as a cursor blink usually do not need analysis. A changed view is passed to the model only when the minimum interval permits it and foreground work is idle. Source existence is rechecked using metadata without thumbnails, at most once per four seconds. Source disappearance stops access; it never falls back to the entire monitor.
 
-Analysis uses the selected local Qwen model without tools, owner history or persona role-play. Its output is a short factual English description, not a new message from Capri. That description is kept in memory only. It does not initiate speech or create an automatic user turn.
+Analysis uses the selected vision model (local Qwen, or an API connection with images enabled) without tools, owner history or persona role-play. Its output is a short factual English description, not a new message from Capri. That description is kept in memory only. It does not initiate speech or create an automatic user turn.
 
 Wait for the first **Last screen update** before asking an ordinary question about the view, or use **Ask Capri** in the panel for a fresh frame immediately.
 
@@ -24,7 +41,7 @@ Typing a prompt, addressed microphone activity, playback, an active chat or init
 
 This reuses the existing model rather than downloading another vision model. It can still affect GPU use and the next response time through model/cache contention; cancellation does not guarantee instant GPU prefill cancellation. Choose a longer interval, a smaller application window, or stop observation during latency-sensitive work. No end-to-end voice-latency improvement is claimed.
 
-Frames, preview video and change samples remain in memory. The separate explicit “Capri, clip that” command can save one PNG locally; see [screen-clips.md](screen-clips.md). No screenshots or automatic scene descriptions are written as files, attached to OpenClaw media, sent to cloud services or logged in routine diagnostics. Only a description actually used with an owner's message joins shared conversation history. Stopping clears the unused in-memory description and releases the stream.
+Frames, preview video and change samples remain in memory. The separate explicit “Capri, clip that” command can save one PNG locally; see [screen-clips.md](screen-clips.md). No screenshots or automatic scene descriptions are written as files, attached to OpenClaw media or logged in routine diagnostics. They reach a cloud service only through an API connection with images enabled. Only a description actually used with an owner's message joins shared conversation history. Stopping clears the unused in-memory description and releases the stream.
 
 For optional reactions to a shared foreground video or game window, see [Follow videos and gameplay](initiative.md#follow-videos-and-gameplay-beta). Initiative applies its own limits and quiet hours to these comments.
 

@@ -26,7 +26,7 @@ is large: persona plus about 30 tool descriptions the bridge cannot use.
 
 - [ ] Measure where the time goes: CLI startup, prompt size, first token.
 - [ ] Drop tool definitions and tool instructions from requests the bridge
-      receives, since it is text only.
+      receives, since it cannot call tools.
 - [ ] Only if startup still matters afterwards: a long-lived `claude` process
       per conversation (`--input-format stream-json`). Weigh its memory cost and
       history drift against the gain.
@@ -108,15 +108,14 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 Each of these reports "not available on Linux yet". The mechanism planned for
 each is in the heritage doc.
 
-| Feature                                  | Planned Linux mechanism                                       | Heritage section                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Spotify, YouTube Music, music awareness  | MPRIS over D-Bus                                              | [Media and music](windows-heritage.md#media-and-music--p1)                                            |
-| Call audio, system-audio music detection | PipeWire null sink and monitor source                         | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
-| Screen observation                       | `grim`/wlr-screencopy on wlroots, ScreenCast portal elsewhere | [Screen capture](windows-heritage.md#screen-capture--p1)                                              |
-| CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope         | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
-| User tool sandbox                        | bubblewrap                                                    | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
-| App awareness events                     | `ext-idle-notify-v1` and `zwlr_foreign_toplevel_manager_v1`   | [Awareness](windows-heritage.md#awareness-events--p1)                                                 |
-| Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                    | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
-| Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls  | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
-| Virtual camera                           | v4l2loopback                                                  | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |
-| NPU                                      | OpenVINO venv (setup not ported)                              | [NPU](windows-heritage.md#npu--p2)                                                                    |
+| Feature                                  | Planned Linux mechanism                                      | Heritage section                                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Spotify, YouTube Music, music awareness  | MPRIS over D-Bus                                             | [Media and music](windows-heritage.md#media-and-music--p1)                                            |
+| Call audio, system-audio music detection | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
+| CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
+| User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
+| App awareness events                     | `ext-idle-notify-v1` and `zwlr_foreign_toplevel_manager_v1`  | [Awareness](windows-heritage.md#awareness-events--p1)                                                 |
+| Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
+| Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
+| Virtual camera                           | v4l2loopback                                                 | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |
+| NPU                                      | OpenVINO venv (setup not ported)                             | [NPU](windows-heritage.md#npu--p2)                                                                    |

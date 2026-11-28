@@ -6,6 +6,7 @@ import { PassThrough } from 'node:stream';
 import {
   claudeArguments,
   browserRequest,
+  imagesOf,
   createClaudeCodeBridge,
   promptFromMessages,
   runClaude,
@@ -70,7 +71,7 @@ test('chat history becomes one system prompt and a labelled transcript', () => {
       { role: 'system', content: 'You are Capri.' },
       { role: 'user', content: 'Hi' },
     ]),
-    { system: 'You are Capri.', prompt: 'Hi' },
+    { system: 'You are Capri.', prompt: 'Hi', images: [] },
   );
   const { system, prompt } = promptFromMessages([
     { role: 'system', content: 'Persona.' },
@@ -269,4 +270,61 @@ test('memory search is suspended without local memory and restored only by Capri
   const owner = { memory: { search: { enabled: false } } };
   applyMemoryAvailability(owner, { localMemory: true }, marker);
   assert.equal(owner.memory.search.enabled, false, "the owner's own choice is kept");
+});
+
+const png = 'iVBORw0KGgo=';
+const image = (url = `data:image/png;base64,${png}`) => ({ type: 'image_url', image_url: { url } });
+
+test('images in the latest user message become Claude image blocks', () => {
+  const { prompt, images } = promptFromMessages([
+    { role: 'user', content: [{ type: 'text', text: 'Old' }, image()] },
+    { role: 'assistant', content: 'Seen.' },
+    { role: 'user', content: [{ type: 'text', text: 'What is on my screen?' }, image()] },
+  ]);
+  assert.match(prompt, /User: Old\[image_url omitted\]/, 'older images stay omitted');
+  assert(prompt.endsWith('What is on my screen?'));
+  assert.deepEqual(images, [
+    { type: 'image', source: { type: 'base64', media_type: 'image/png', data: png } },
+  ]);
+  const only = promptFromMessages([{ role: 'user', content: [image()] }]);
+  assert.equal(only.prompt, '');
+  assert.equal(only.images.length, 1);
+});
+
+test('only bounded base64 PNG, JPEG, GIF or WebP data URLs are accepted', () => {
+  for (const url of [
+    'https://example.com/a.png',
+    'data:image/svg+xml;base64,PHN2Zz4=',
+    'data:image/png,raw',
+    `data:image/png;base64,${png}"`,
+  ])
+    assert.throws(() => imagesOf([image(url)]), /data URLs/);
+  assert.throws(() => imagesOf([{ type: 'image_url' }]), /data URLs/);
+  assert.throws(() => imagesOf(Array.from({ length: 5 }, () => image())), /at most 4/);
+  assert.throws(
+    () => imagesOf([image(`data:image/jpeg;base64,${'A'.repeat(7 * 1024 ** 2)}`)]),
+    /too large/,
+  );
+  assert.equal(
+    imagesOf([image(`data:image/webp;base64,${png}`)])[0].source.media_type,
+    'image/webp',
+  );
+});
+
+test('a request with images sends one stream-json user message over stdin', async () => {
+  const fake = fakeClaude([delta('A red square.'), success]);
+  const images = imagesOf([image()]);
+  await runClaude({
+    claude: '/bin/claude',
+    prompt: 'Describe it',
+    images,
+    spawnProcess: fake.spawnProcess,
+  });
+  const { args, input } = fake.calls[0];
+  assert.deepEqual(args.slice(0, 3), ['-p', '--input-format', 'stream-json']);
+  assert.deepEqual(JSON.parse(input), {
+    type: 'user',
+    message: { role: 'user', content: [...images, { type: 'text', text: 'Describe it' }] },
+  });
+  assert(!claudeArguments({}).includes('--input-format'), 'text requests keep plain input');
 });

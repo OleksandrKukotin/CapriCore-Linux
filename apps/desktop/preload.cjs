@@ -158,6 +158,7 @@ contextBridge.exposeInMainWorld(
     applicationAccess: (enabled) => ipcRenderer.invoke('capri:application-access', enabled),
     prepareScreen: (id) => ipcRenderer.invoke('capri:screen-prepare', id),
     screenMonitorFrames: (id) => ipcRenderer.invoke('capri:screen-monitor-frames', id),
+    activateScreen: (id) => ipcRenderer.invoke('capri:screen-activate', id),
     prepareScreenWatch: (value) => ipcRenderer.invoke('capri:screen-watch-prepare', value),
     screenWatchSample: (value) => ipcRenderer.invoke('capri:screen-watch-sample', value),
     screenWatchFrame: (value) => ipcRenderer.invoke('capri:screen-watch-frame', value),

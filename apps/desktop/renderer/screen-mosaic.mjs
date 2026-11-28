@@ -11,7 +11,7 @@ const LABEL_HEIGHT = 28;
 /** Compose the complete ordered set, preserving each monitor's aspect ratio. */
 export async function screenMosaic(tiles, label, isCurrent, { detailed = false } = {}) {
   if (!isCurrent()) throw new Error('Screen capture was cancelled');
-  if (!Array.isArray(tiles) || tiles.length < 2 || tiles.length > MAX_MONITORS)
+  if (!Array.isArray(tiles) || tiles.length < 1 || tiles.length > MAX_MONITORS)
     throw new Error('Invalid monitor frames');
   const images = [];
   try {
@@ -25,12 +25,14 @@ export async function screenMosaic(tiles, label, isCurrent, { detailed = false }
         throw new Error('Invalid monitor dimensions');
     }
 
+    // One monitor needs no caption.
+    const labelHeight = images.length > 1 ? LABEL_HEIGHT : 0;
     const width = detailed ? screenSnapshotWidth : WIDTH;
     const height = detailed ? screenSnapshotHeight : HEIGHT;
     const columns = Math.ceil(Math.sqrt(images.length));
     const rows = Math.ceil(images.length / columns);
     const cellWidth = Math.floor((width - GUTTER * (columns + 1)) / columns);
-    const maxImageHeight = Math.floor((height - GUTTER * (rows + 1)) / rows) - LABEL_HEIGHT;
+    const maxImageHeight = Math.floor((height - GUTTER * (rows + 1)) / rows) - labelHeight;
     const sizes = images.map((image) => {
       const scale = Math.min(1, cellWidth / image.width, maxImageHeight / image.height);
       return {
@@ -43,10 +45,7 @@ export async function screenMosaic(tiles, label, isCurrent, { detailed = false }
     );
     const canvas = document.createElement('canvas');
     canvas.width = width;
-    canvas.height = rowHeights.reduce(
-      (sum, height) => sum + height + LABEL_HEIGHT + GUTTER,
-      GUTTER,
-    );
+    canvas.height = rowHeights.reduce((sum, height) => sum + height + labelHeight + GUTTER, GUTTER);
     const context = canvas.getContext('2d', { alpha: false });
     context.fillStyle = '#111827';
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -59,24 +58,26 @@ export async function screenMosaic(tiles, label, isCurrent, { detailed = false }
         if (index >= images.length) break;
         const x = GUTTER + column * (cellWidth + GUTTER);
         const size = sizes[index];
-        context.fillStyle = '#243244';
-        context.fillRect(x, y, cellWidth, LABEL_HEIGHT);
-        context.fillStyle = '#fff';
-        context.fillText(
-          label(index + 1),
-          x + GUTTER,
-          y + LABEL_HEIGHT / 2,
-          cellWidth - GUTTER * 2,
-        );
+        if (labelHeight) {
+          context.fillStyle = '#243244';
+          context.fillRect(x, y, cellWidth, labelHeight);
+          context.fillStyle = '#fff';
+          context.fillText(
+            label(index + 1),
+            x + GUTTER,
+            y + labelHeight / 2,
+            cellWidth - GUTTER * 2,
+          );
+        }
         context.drawImage(
           images[index],
           x + Math.floor((cellWidth - size.width) / 2),
-          y + LABEL_HEIGHT + Math.floor((height - size.height) / 2),
+          y + labelHeight + Math.floor((height - size.height) / 2),
           size.width,
           size.height,
         );
       }
-      y += LABEL_HEIGHT + height + GUTTER;
+      y += labelHeight + height + GUTTER;
     }
     return canvas;
   } finally {

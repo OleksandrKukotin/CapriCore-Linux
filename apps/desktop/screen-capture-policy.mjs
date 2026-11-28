@@ -43,17 +43,35 @@ function boundedMonitorPng(png) {
   return png;
 }
 
-/** Gesture-bound permission for one source or an explicitly selected set of monitors. */
+/**
+ * Gesture-bound permission for one source or an explicitly selected set of monitors.
+ *
+ * A sampled capture takes its pixels from `sampleMonitor` in the main process
+ * instead of a Chromium stream. All monitors always works this way. With
+ * `sampledOnly` (Linux) every source does: Chromium cannot read Wayland windows
+ * from XWayland, and on native Wayland each stream request opens the portal
+ * picker. Sampled-only lists monitors, never windows, and activates over IPC.
+ */
 export class ScreenCapturePolicy {
   constructor({
     sources,
     displays = () => [],
     sampleMonitor,
+    sampledOnly = false,
     ownerFrame,
     onChange = () => {},
     now = () => Date.now(),
   }) {
-    Object.assign(this, { sources, displays, sampleMonitor, ownerFrame, onChange, now });
+    if (sampledOnly && !sampleMonitor) throw new Error('Sampled capture needs a monitor sampler');
+    Object.assign(this, {
+      sources,
+      displays,
+      sampleMonitor,
+      sampledOnly,
+      ownerFrame,
+      onChange,
+      now,
+    });
     this.catalog = new Map();
     this.epoch = 0;
     this.displayEpoch = 0;
@@ -88,12 +106,12 @@ export class ScreenCapturePolicy {
   enumerate(types, thumbnailSize = noThumbnail) {
     return this.sources({ types, thumbnailSize, fetchWindowIcons: false });
   }
-  monitorLayout(sources, includeWindows = false) {
+  monitorLayout(sources, includeWindows = false, minimum = 2) {
     if (!Array.isArray(sources)) return null;
     const monitors = includeWindows
       ? sources.filter((source) => typeof source?.id !== 'string' || !windowId.test(source.id))
       : sources;
-    if (monitors.length < 2 || monitors.length > monitorLimit) return null;
+    if (monitors.length < minimum || monitors.length > monitorLimit) return null;
     let displays;
     try {
       displays = this.displays();
@@ -147,12 +165,23 @@ export class ScreenCapturePolicy {
       (a, b) => a.y - b.y || a.x - b.x || Number(a.displayId) - Number(b.displayId),
     );
   }
-  matchingMonitors(sources, capture) {
-    if (capture.layoutKey !== JSON.stringify(this.monitorLayout(sources))) {
+  /** The leased monitors and their geometry; any change to them revokes the lease. */
+  selectedMonitors(sources, capture) {
+    const layout = this.monitorLayout(sources, false, 1);
+    const selected = capture.monitorIds.map((id) =>
+      layout?.find((monitor) => monitor.nativeId === id),
+    );
+    if (!layout || capture.layoutKey !== JSON.stringify(selected)) {
       this.displayTopologyChanged();
       throw new Error('The selected monitors are no longer available');
     }
-    return capture.monitorIds.map((id) => sources.find((source) => source.id === id));
+    return {
+      layout: selected,
+      monitors: capture.monitorIds.map((id) => sources.find((source) => source.id === id)),
+    };
+  }
+  matchingMonitors(sources, capture) {
+    return this.selectedMonitors(sources, capture).monitors;
   }
   async discover() {
     const epoch = ++this.epoch;
@@ -168,9 +197,11 @@ export class ScreenCapturePolicy {
     if (sources.some((s) => s.thumbnail && !s.thumbnail.isEmpty()))
       throw new Error('Screen source enumeration must not include image thumbnails');
     this.catalog.clear();
+    const singles = this.sampledOnly ? this.monitorLayout(sources, true, 1) : null;
     for (const source of sources) {
       if (typeof source.id !== 'string' || !(windowId.test(source.id) || monitorId.test(source.id)))
         continue;
+      if (this.sampledOnly && !monitorId.test(source.id)) continue;
       const displayId = String(source.display_id ?? '');
       const label = String(source.name ?? 'Selected source')
         .replace(/[\x00-\x1f]/g, '')
@@ -183,10 +214,18 @@ export class ScreenCapturePolicy {
             selected.displayId === displayId &&
             selected.label === label,
         )?.[0] ?? randomUUID();
+      const single = singles?.find((monitor) => monitor.nativeId === source.id);
+      if (this.sampledOnly && !single) continue;
       this.catalog.set(token, {
         nativeId: source.id,
         displayId,
         label,
+        ...(single && {
+          sampled: true,
+          layoutKey: JSON.stringify([single]),
+          monitorIds: Object.freeze([source.id]),
+          displayIds: Object.freeze([displayId]),
+        }),
       });
     }
     const layout = displayEpoch === this.displayEpoch ? this.monitorLayout(sources, true) : null;
@@ -199,6 +238,7 @@ export class ScreenCapturePolicy {
         displayId: layout[0].displayId,
         label: 'All monitors',
         allMonitors: true,
+        sampled: true,
         layoutKey,
         monitorIds: Object.freeze(layout.map((monitor) => monitor.nativeId)),
         displayIds: Object.freeze(layout.map((monitor) => monitor.displayId)),
@@ -232,8 +272,9 @@ export class ScreenCapturePolicy {
       nativeId: selected.nativeId,
       displayId: selected.displayId,
       label: selected.label,
-      ...(selected.allMonitors && {
-        allMonitors: true,
+      ...(selected.allMonitors && { allMonitors: true }),
+      ...(selected.sampled && {
+        sampled: true,
         layoutKey: selected.layoutKey,
         monitorIds: selected.monitorIds,
         displayIds: selected.displayIds,
@@ -250,6 +291,8 @@ export class ScreenCapturePolicy {
       id,
       expiresAt: this.capture.expiresAt,
       ...(selected.allMonitors && { allMonitors: true }),
+      ...(selected.sampled && { sampled: true }),
+      ...(this.sampledOnly && { activate: true }),
     };
   }
   matchingSource(sources, capture) {
@@ -284,11 +327,42 @@ export class ScreenCapturePolicy {
         respond(value);
       }
     };
-    if (!this.permits(request)) {
+    // Sampled-only captures never hand Chromium a source; see activate().
+    if (this.sampledOnly || !this.permits(request)) {
       reply({});
       return;
     }
+    try {
+      reply({ video: await this.begin(this.capture, request.frame) });
+    } catch {
+      reply({});
+    }
+  }
+  /**
+   * Start a sampled-only capture that the owner just armed by choosing a source
+   * in Capri's own panel. The companion frame asks; no Chromium stream exists.
+   */
+  async activate(id, frame) {
     const capture = this.capture;
+    if (
+      !this.sampledOnly ||
+      !capture?.sampled ||
+      capture.id !== id ||
+      capture.phase !== 'armed' ||
+      capture.expiresAt <= this.now() ||
+      !frame ||
+      frame !== this.ownerFrame() ||
+      frame.url !== desktopUrl
+    )
+      throw new Error('Screen capture is unavailable');
+    try {
+      await this.begin(capture, frame);
+      return true;
+    } catch {
+      throw new Error('Screen capture is unavailable');
+    }
+  }
+  async begin(capture, frame) {
     capture.phase = 'resolving';
     try {
       const sources = await this.enumerate([
@@ -296,15 +370,15 @@ export class ScreenCapturePolicy {
       ]);
       if (this.capture !== capture || capture.expiresAt <= this.now())
         throw new Error('Screen capture was cancelled');
-      const source = capture.allMonitors
+      const source = capture.sampled
         ? this.matchingMonitors(sources, capture)[0]
         : this.matchingSource(sources, capture);
       if (!source) throw new Error('Selected screen source is no longer available');
       // Recheck the exact requesting frame after enumeration; no source fallback.
-      if (request.frame !== this.ownerFrame() || request.frame.url !== desktopUrl)
+      if (frame !== this.ownerFrame() || frame.url !== desktopUrl)
         throw new Error('Screen capture frame changed');
       capture.phase = 'capturing';
-      capture.frame = request.frame;
+      capture.frame = frame;
       capture.checkedAt = this.now();
       if (capture.mode === 'watch') capture.expiresAt = this.now() + capture.durationMs;
       this.expiryTimer = setTimeout(
@@ -315,11 +389,11 @@ export class ScreenCapturePolicy {
       );
       this.expiryTimer.unref?.();
       this.publish();
-      if (capture.allMonitors) this.requireMonitorLease(capture, request.frame);
-      reply({ video: source });
-    } catch {
+      if (capture.sampled) this.requireMonitorLease(capture, frame);
+      return source;
+    } catch (error) {
       if (this.capture === capture) this.stop('source-unavailable');
-      reply({});
+      throw error;
     }
   }
   requireMonitorLease(capture, frame) {
@@ -336,7 +410,7 @@ export class ScreenCapturePolicy {
   async monitorFrames(id, frame) {
     const capture = this.capture;
     if (
-      !capture?.allMonitors ||
+      !capture?.sampled ||
       capture.id !== id ||
       capture.phase !== 'capturing' ||
       !frame ||
@@ -348,12 +422,12 @@ export class ScreenCapturePolicy {
     this.monitorSampleInFlight = true;
     try {
       this.requireMonitorLease(capture, frame);
-      let monitors;
+      let monitors, layout;
       try {
         // Verify the exact selected set before sampling any pixels.
         const available = await this.enumerate(['screen']);
         this.requireMonitorLease(capture, frame);
-        monitors = this.matchingMonitors(available, capture);
+        ({ monitors, layout } = this.selectedMonitors(available, capture));
         if (!this.sampleMonitor) {
           const sampled = await this.enumerate(['screen'], monitorThumbnail);
           this.requireMonitorLease(capture, frame);
@@ -365,15 +439,10 @@ export class ScreenCapturePolicy {
       }
       let total = 0;
       const result = [];
-      const layout = this.sampleMonitor ? this.monitorLayout(monitors) : null;
-      if (this.sampleMonitor && JSON.stringify(layout) !== capture.layoutKey) {
-        this.displayTopologyChanged();
-        throw new Error('The selected monitors are no longer available');
-      }
       for (let index = 0; index < monitors.length; index++) {
         this.requireMonitorLease(capture, frame);
         let png;
-        if (layout) {
+        if (this.sampleMonitor) {
           const { x, y, width, height } = layout[index];
           png = boundedMonitorPng(
             await this.sampleMonitor(
@@ -412,18 +481,18 @@ export class ScreenCapturePolicy {
       return false;
     if (
       capture.frame !== this.ownerFrame() ||
-      (capture.allMonitors && capture.frame.url !== desktopUrl)
+      (capture.sampled && capture.frame.url !== desktopUrl)
     ) {
       this.stop('frame-changed');
       return false;
     }
-    if (!capture.allMonitors && this.now() - capture.checkedAt < 4000) return true;
+    if (!capture.sampled && this.now() - capture.checkedAt < 4000) return true;
     try {
       const sources = await this.enumerate([
         capture.nativeId.startsWith('window:') ? 'window' : 'screen',
       ]);
       if (this.capture !== capture) return false;
-      if (capture.allMonitors) {
+      if (capture.sampled) {
         this.requireMonitorLease(capture, capture.frame);
         this.matchingMonitors(sources, capture);
       } else if (!this.matchingSource(sources, capture)) {
@@ -440,9 +509,9 @@ export class ScreenCapturePolicy {
   displayTopologyChanged() {
     this.displayEpoch++;
     for (const [token, source] of this.catalog) {
-      if (source.allMonitors) this.catalog.delete(token);
+      if (source.sampled) this.catalog.delete(token);
     }
-    if (this.capture?.allMonitors) this.stop('source-unavailable');
+    if (this.capture?.sampled) this.stop('source-unavailable');
   }
   stop(reason = 'cancelled') {
     clearTimeout(this.expiryTimer);

@@ -326,7 +326,11 @@ recording is not possible on Wayland without a portal; plan for that.
 (`PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)` for Chromium windows).
 
 **Linux:** `grim` / `wlr-screencopy` on wlroots, the ScreenCast portal
-elsewhere. Electron's `desktopCapturer` uses the portal automatically.
+elsewhere. Done for wlroots in `apps/desktop/screen-frame-worker.mjs`: every
+Linux capture samples monitors in the main process. Chromium's
+`desktopCapturer` is not used there, because under XWayland it shows Wayland
+windows as black and on native Wayland each request opens the portal picker.
+The portal path for GNOME and KDE is still open.
 
 ## Virtual camera — P2
 
