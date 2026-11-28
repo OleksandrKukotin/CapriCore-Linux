@@ -59,7 +59,9 @@ server.listen(port, '127.0.0.1', () => {
   Base URL: http://127.0.0.1:${port}/v1
   API key:  ${token ?? '(leave blank)'}
   Models:   claude-code-haiku (fastest), claude-code-sonnet, claude-code-opus, claude-code (account default)
-Text only: Claude runs without tools. Press Ctrl+C to stop.`);
+Claude runs without tools. Images, such as screen snapshots, reach Claude only
+when the connection's "This API model supports images" option is on.
+Press Ctrl+C to stop.`);
 });
 server.on('error', (error) => {
   console.error(
