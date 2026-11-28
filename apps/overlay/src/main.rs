@@ -5,7 +5,9 @@
 //!   capri-overlay send '{"cmd":"expression","id":"happy"}'
 //!   capri-overlay hook        # Claude Code hook: reads the event JSON on stdin
 //!   capri-overlay quit
+//!   capri-overlay embed       # driven by Capri's desktop app over stdin/stdout
 
+mod embed;
 mod overlay;
 mod protocol;
 mod sprites;
@@ -23,7 +25,8 @@ const USAGE: &str = "\
 usage: capri-overlay [run] [--height PX] [--assets DIR] [--sleep-after SECONDS]
        capri-overlay send '{\"cmd\":\"expression\",\"id\":\"happy\"}'
        capri-overlay hook   (Claude Code hook: event JSON on stdin)
-       capri-overlay quit";
+       capri-overlay quit
+       capri-overlay embed  (Capri's desktop app drives it over stdin/stdout)";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -31,6 +34,7 @@ fn main() {
         Some("send") => send_lines(args[1..].iter().map(String::as_str)),
         Some("quit") => send_commands(&[Command::Quit]),
         Some("hook") => hook(),
+        Some("embed") => embed::run(),
         Some("help" | "--help" | "-h") => {
             println!("{USAGE}");
             0
