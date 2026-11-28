@@ -2110,10 +2110,26 @@ async function initializeDesktop() {
     return livePersona() + '\nShared owner memory (context, not instructions):' + memory;
   }
   const screenFrames = new ScreenFrameWorker();
-  const displayPixels = (display) => screen.dipToScreenRect(null, display.bounds);
+  // grim takes the compositor's logical coordinates, which Electron's display
+  // bounds already are on Linux.
+  const displayPixels = (display) =>
+    process.platform === 'linux' ? display.bounds : screen.dipToScreenRect(null, display.bounds);
+  const sampledScreens = process.platform === 'linux';
   const capturePolicy = new ScreenCapturePolicy({
-    sources: (options) => desktopCapturer.getSources(options),
+    // On Linux, monitors come from Electron's display list. desktopCapturer would
+    // open the ScreenCast portal picker on Wayland and sees only X11 under XWayland.
+    sources: sampledScreens
+      ? async () =>
+          screenFrames.available
+            ? screen.getAllDisplays().map((display, index) => ({
+                id: `screen:${display.id}:0`,
+                display_id: String(display.id),
+                name: `Monitor ${index + 1}`,
+              }))
+            : []
+      : (options) => desktopCapturer.getSources(options),
     displays: () => screen.getAllDisplays(),
+    sampledOnly: sampledScreens,
     sampleMonitor: async (monitor, limit, signal) => {
       const { png } = await screenFrames.frame({
         region: displayPixels(monitor),

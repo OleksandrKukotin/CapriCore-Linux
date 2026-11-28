@@ -24,27 +24,29 @@ export class ScreenWatch {
     try {
       grant = await this.api.prepareScreenWatch(options);
       run.id = grant.id;
-      run.allMonitors = grant.allMonitors === true;
+      // Sampled: frames come from the main process, not this stream.
+      run.allMonitors = grant.sampled === true;
       if (this.run !== run) throw new Error('Cancelled');
       stage = 'capture';
-      stream = await navigator.mediaDevices.getDisplayMedia({
-        audio: false,
-        video: {
-          width: { ideal: screenSnapshotWidth, max: screenSnapshotWidth },
-          height: { ideal: screenSnapshotHeight, max: screenSnapshotHeight },
-          frameRate: { ideal: 1, max: 1 },
-        },
-      });
+      if (grant.activate) await this.api.activateScreen(grant.id);
+      else
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          audio: false,
+          video: {
+            width: { ideal: screenSnapshotWidth, max: screenSnapshotWidth },
+            height: { ideal: screenSnapshotHeight, max: screenSnapshotHeight },
+            frameRate: { ideal: 1, max: 1 },
+          },
+        });
       if (
         this.run !== run ||
-        stream.getAudioTracks().length ||
-        stream.getVideoTracks().length !== 1
+        (stream && (stream.getAudioTracks().length || stream.getVideoTracks().length !== 1))
       )
         throw new Error('Cancelled or unexpected capture');
       stage = 'first-frame';
       if (run.allMonitors) {
-        // The first track authorizes the selection. The mosaic comes from the leased set.
-        for (const track of stream.getTracks()) track.stop();
+        // The first track only authorizes the selection. Frames come from the leased set.
+        for (const track of stream?.getTracks() ?? []) track.stop();
         stream = null;
       } else {
         run.stream = stream;

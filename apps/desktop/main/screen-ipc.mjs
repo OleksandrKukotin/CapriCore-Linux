@@ -74,6 +74,12 @@ export function registerScreenIpc(
     screenPreviews.clear();
     return capturePolicy.prepare(id);
   });
+  // Sampled captures (Linux) start here instead of through getDisplayMedia.
+  handle('capri:screen-activate', (id, { role, frame }) => {
+    requireEnabled();
+    if (role !== 'companion') throw new Error('Companion frame required');
+    return capturePolicy.activate(id, frame);
+  });
   handle('capri:screen-monitor-frames', (id, { role, frame }) => {
     requireEnabled();
     if (role !== 'companion') throw new Error('Companion frame required');

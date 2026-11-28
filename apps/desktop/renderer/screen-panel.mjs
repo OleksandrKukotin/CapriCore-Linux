@@ -206,21 +206,25 @@ export class ScreenPanel {
       grant = await this.api.prepareScreen(document.getElementById('screen-source').value);
       if (revision !== this.generation) throw new Error('Cancelled');
       this.captureId = grant.id;
-      stream = await navigator.mediaDevices.getDisplayMedia({
-        audio: false,
-        video: {
-          width: { ideal: screenSnapshotWidth, max: screenSnapshotWidth },
-          height: { ideal: screenSnapshotHeight, max: screenSnapshotHeight },
-          frameRate: 1,
-        },
-      });
-      if (stream.getAudioTracks().length || stream.getVideoTracks().length !== 1)
-        throw new Error('Unexpected capture tracks');
+      // Sampled sources (Linux) are activated directly; Chromium never captures.
+      if (grant.activate) await this.api.activateScreen(grant.id);
+      else {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          audio: false,
+          video: {
+            width: { ideal: screenSnapshotWidth, max: screenSnapshotWidth },
+            height: { ideal: screenSnapshotHeight, max: screenSnapshotHeight },
+            frameRate: 1,
+          },
+        });
+        if (stream.getAudioTracks().length || stream.getVideoTracks().length !== 1)
+          throw new Error('Unexpected capture tracks');
+      }
       if (!isCurrent()) throw new Error('Cancelled');
       let canvas;
-      if (grant.allMonitors) {
-        // The first track authorizes the selection. The mosaic comes from the leased set.
-        for (const track of stream.getTracks()) track.stop();
+      if (grant.sampled) {
+        // The first track only authorizes the selection. Frames come from the leased set.
+        for (const track of stream?.getTracks() ?? []) track.stop();
         stream = null;
         const tiles = await this.api.screenMonitorFrames(grant.id);
         canvas = await screenMosaic(tiles, this.monitorLabel, isCurrent, { detailed: true });
