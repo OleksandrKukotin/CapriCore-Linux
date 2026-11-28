@@ -38,7 +38,8 @@ exists.
 - **Speech.** Setup is ported to Node with a uv-managed Python per component.
   The recognition lock installs on Linux (CI proves it). The voice, router and
   Qwen locks are still Windows builds, so voice does not install yet.
-- **Perception and actions.** Scoped file tools work. Screen capture, app
+- **Perception and actions.** Scoped file tools work. Screen capture works on
+  wlroots compositors through `grim`. App
   awareness, app actions (launch, browser drafts, text entry), call audio, the
   virtual camera and sandboxed user tools need a Linux backend.
 - **Scope.** The fork dropped upstream's side features to stay a companion:
@@ -174,7 +175,8 @@ detection, revocation and provenance handling are platform-neutral and kept.
 The frame source was Windows-only. **Needs a Linux backend:** wlr-screencopy
 (`grim`) on wlroots, the ScreenCast portal elsewhere.
 
-- [ ] A Linux frame source for one-shot and bounded observation. Reuse the portal's own picker where the compositor requires it.
+- [x] A Linux frame source for one-shot and bounded observation: `grim` on wlroots, monitors only.
+- [ ] The ScreenCast portal for GNOME and KDE, reusing the portal's own picker.
 - [x] Explicit choices: one-shot screenshot, selected window or monitor, bounded continuous mode.
 - [x] Capture time and source travel with each observation; stale or unreadable images are reported as such.
 - [x] Frames are ephemeral by default; saving needs a separate choice.
