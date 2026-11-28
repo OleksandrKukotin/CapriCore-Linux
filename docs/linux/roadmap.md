@@ -40,21 +40,26 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 
 - [x] Dragging the window: on Wayland the header is a `-webkit-app-region: drag`
       region, so the compositor moves it (`xdg_toplevel.move`).
-- [x] Features that place the window (roaming, teleports, perching, detach hops)
-      are off on Wayland; Settings shows roaming as unavailable.
+- [x] Features that place the window (roaming, teleports, detach hops) run on
+      the layer-shell overlay when it is built; without it, or on GNOME, they
+      are off and Settings shows roaming as unavailable.
 - [ ] Resizing. The edges poll the cursor, so they are hidden on Wayland.
       `resizable: true` would let the compositor resize (`xdg_toplevel.resize`),
       but Electron's Linux `resize` event cannot tell a user resize from Capri's
       own `setBounds` calls, and the size clamp would undo it. Mark Capri's own
       resizes first, then save the rest.
-- [ ] Only Capri's shape should catch clicks. Electron cannot do this on
-      Wayland; a layer-shell surface can (`apps/overlay` already sets its input
-      region from the sprite's alpha).
-- [ ] Show the avatar through the layer-shell overlay: Electron renders the
-      companion offscreen and streams frames and the hit mask to
-      `capri-overlay`, which passes pointer events back. Layer-shell margins
-      also restore roaming, teleports and perching. GNOME has no layer-shell
-      and keeps the Electron window.
+- [x] Out of her frame, only Capri's sprite and reply catch clicks: the
+      overlay's input region (`main/layer-overlay.mjs`, `capri-overlay embed`).
+- [x] Show the avatar through the layer-shell overlay: each overlay page
+      renders offscreen, its changed regions stream to `capri-overlay`, and
+      pointer events come back as page input. Roaming and teleports work.
+- [x] Dropping Capri on the window returns her. Wayland hides the window's
+      position, so Capri learns it from where the page sees the pointer after a
+      drop (`main/window-origin.mjs`); the window glows while she is dragged.
+- [ ] Perching on other windows needs their positions (window enumeration).
+- [ ] HiDPI: overlay frames render at scale 1 and the compositor scales them.
+- [ ] Inside the window, its transparent area still catches clicks.
+      GNOME has no layer-shell and keeps the avatar in the window.
 
 ### 3. Speech
 

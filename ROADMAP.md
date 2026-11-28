@@ -27,8 +27,9 @@ exists.
 - **Desktop.** The Electron companion opens on Wayland (developed on sway) with
   animation, teleports, mouth layers, dialogue, compact controls, tray and
   resource monitoring. It moves by its header; its transparent area still
-  catches clicks, and resizing, roaming and teleports are off on Wayland. A
-  native layer-shell overlay is in [`apps/overlay`](apps/overlay).
+  catches clicks, and resizing is off on Wayland. Out of her frame, Capri
+  roams and teleports on the layer-shell overlay in [`apps/overlay`](apps/overlay)
+  (KDE Plasma and wlroots; not GNOME).
   The interface ships in English, French, Polish and Ukrainian.
 - **Inference and memory.** Local models through a system `llama-server`,
   Hugging Face GGUF imports, saved OpenAI-compatible API profiles, and the
@@ -330,7 +331,8 @@ direction are documented, and every step passes its checks.
 - [ ] A bug backlog with severity, reproduction, affected versions, expected behavior and regression tests.
 - [ ] Test cancellation, reconnects, missing models, unavailable devices, permission denial, interrupted downloads, sleep/resume and GPU/voice failures.
 - [ ] Long conversations, repeated messages, simultaneous channel input and partial tool completion without duplicate actions or stale audio.
-- [ ] Wayland window behavior: only Capri's shape catches clicks and the avatar places itself again (layer-shell overlay; Electron's `setShape` does nothing on Wayland), resizing, multiple monitors, fractional scaling, fullscreen apps and off-screen recovery. The window already moves by its header. [Linux roadmap](docs/linux/roadmap.md#2-companion-window-on-wayland)
+- [x] Wayland: out of her frame only Capri's shape and reply catch clicks, and she roams and teleports again (layer-shell overlay, `capri-overlay embed`).
+- [ ] Wayland window behavior: resizing, multiple monitors, fractional scaling, fullscreen apps and off-screen recovery. The window already moves by its header. [Linux roadmap](docs/linux/roadmap.md#2-companion-window-on-wayland)
 - [ ] Test at least sway and one of GNOME or KDE; record what each compositor allows.
 - [ ] Readable subtitles, usable history, consistent keyboard navigation and screen-reader access where supported (AT-SPI).
 - [ ] Reduced motion, independent glitch intensity, high-contrast text and separate speech/effect volume.
