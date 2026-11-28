@@ -325,6 +325,13 @@ import { ScreenClipFrames } from './screen-clip-frames.mjs';
 import { ScreenFrameWorker } from './screen-frame-worker.mjs';
 import { ControlWindowLayer } from './main/control-window-layer.mjs';
 import { AvatarDetach, avatarDragCanTeleport } from './main/avatar-detach.mjs';
+import {
+  LayerOverlayHost,
+  layerOverlayBinary,
+  layerOverlayScreen,
+  layerOverlayWindowClass,
+} from './main/layer-overlay.mjs';
+import { WindowOrigin, pointerInWindow } from './main/window-origin.mjs';
 import { createAvatarScreenTargetDetector } from './main/avatar-screen-targets.mjs';
 import {
   ambientSurfaceClip,
@@ -741,6 +748,17 @@ async function initializeDesktop() {
     ozonePlatform: app.commandLine.getSwitchValue('ozone-platform'),
     sessionType: process.env.XDG_SESSION_TYPE,
   });
+  // There, Capri's out-of-frame avatar lives on layer-shell surfaces instead
+  // (KDE Plasma, wlroots); see main/layer-overlay.mjs. GNOME has none.
+  const layerOverlay =
+    !windowPlacement && process.platform === 'linux' && !verification
+      ? new LayerOverlayHost({ binary: layerOverlayBinary(root) })
+      : null;
+  if (layerOverlay?.available) void layerOverlay.start().catch(() => {});
+  const avatarPlacement = () => windowPlacement || Boolean(layerOverlay?.available);
+  // Electron cannot know where Wayland placed the window; Capri learns it.
+  const windowOrigin = layerOverlay ? new WindowOrigin() : null;
+  const placedWindow = () => (windowOrigin ? windowOrigin.wrap(window) : window);
   let settingsHost;
   let settingsPreview = {};
   const liveCompanionSettings = () => settingsPreview.companion ?? companionPreferences.value;
@@ -3827,7 +3845,7 @@ async function initializeDesktop() {
 
   function canTeleport() {
     return (
-      windowPlacement &&
+      avatarPlacement() &&
       catalog.animated &&
       !sessionLocked &&
       !shuttingDown &&
@@ -3875,9 +3893,20 @@ async function initializeDesktop() {
   async function teleportToCursor(cursor = screen.getCursorScreenPoint(), grabOffset) {
     if (grabOffset) {
       if (!canTeleport() || !avatarDetach.available) return false;
+      // On Wayland only the page can say the drop landed on the window.
+      let overWindow = !windowOrigin;
+      if (windowOrigin && window.isVisible()) {
+        const local = await pointerInWindow(
+          () => window.webContents.executeJavaScript('globalThis.capriPointer?.() ?? null'),
+          Date.now() - 20,
+        );
+        if (local) windowOrigin.learn(cursor, local);
+        overWindow = Boolean(local);
+      }
       if (
+        overWindow &&
         window.isVisible() &&
-        pointInRect(cursor, visibleWindowBounds(window.getContentBounds(), windowFootprint))
+        pointInRect(cursor, visibleWindowBounds(placedWindow().getContentBounds(), windowFootprint))
       ) {
         const { anchor } = avatarDetach.session;
         return returnAvatar({
@@ -3910,7 +3939,7 @@ async function initializeDesktop() {
     avatarRoaming.postpone(liveCompanionSettings(), 90000);
     if (avatarDetach.available) {
       if (windowFootprint) clampWindow({ footprint: null });
-      const { x, y } = window.getContentBounds();
+      const { x, y } = placedWindow().getContentBounds();
       return avatarDetach.returnToFrame(
         drop && {
           point: { x: drop.cursor.x - x, y: drop.cursor.y - y },
@@ -4430,7 +4459,7 @@ async function initializeDesktop() {
 
   function avatarRoamingAllowed() {
     return (
-      windowPlacement &&
+      avatarPlacement() &&
       liveCompanionSettings().avatarRoaming &&
       backendState.phase === 'ready' &&
       avatarIdleAllowed() &&
@@ -4807,7 +4836,7 @@ async function initializeDesktop() {
   }
 
   function companionDisplay(footprint = windowFootprint) {
-    return screen.getDisplayMatching(visibleWindowBounds(window.getBounds(), footprint));
+    return screen.getDisplayMatching(visibleWindowBounds(placedWindow().getBounds(), footprint));
   }
 
   function resizeCompanion(layout, monitorWidth) {
@@ -7412,6 +7441,7 @@ async function initializeDesktop() {
           focusMode,
           avatarOnly,
           placement: windowPlacement,
+          avatarPlacement: avatarPlacement(),
         },
         callCamera: callCamera.snapshot(),
         settingsVersions: settingsVersions(),
@@ -8219,9 +8249,11 @@ async function initializeDesktop() {
       softwareRendering: windowGraphics.softwareRendering,
     });
     avatarDetach = new AvatarDetach({
-      BrowserWindow,
-      screen,
-      owner: window,
+      BrowserWindow: layerOverlay?.available
+        ? layerOverlayWindowClass(layerOverlay, BrowserWindow)
+        : BrowserWindow,
+      screen: layerOverlay?.available ? layerOverlayScreen(screen, layerOverlay) : screen,
+      owner: placedWindow(),
       getOwnerDisplay: companionDisplay,
       getPortraitGeometry: (drop) =>
         window.webContents.getURL() === rendererUrl
@@ -8243,6 +8275,7 @@ async function initializeDesktop() {
       onDragDrop: (point, offset) => void teleportToCursor(point, offset).catch(() => {}),
       onRaised: () => avatarComposer?.raise(),
       onPointer: syncAvatarComposer,
+      onDragging: (dragging) => emit({ type: 'avatar.dragging', dragging }),
       watchRelease: (overlay, callback) =>
         desktopTeleportMenu?.watchRelease(overlay.getNativeWindowHandle(), (point) =>
           callback(screen.screenToDipPoint(point)),

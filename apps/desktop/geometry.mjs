@@ -135,6 +135,29 @@ export function spriteDragHit(point, rect, { alpha, imageSize, visibleBounds }) 
   });
 }
 
+/**
+ * The rectangle spriteDragHit accepts, for surfaces that need an input region
+ * up front instead of testing each pointer position (Wayland).
+ */
+export function spriteDragBounds(rect, { imageSize, visibleBounds }) {
+  const lens = rect.lens ?? rect;
+  if (rect.enabled === false) return null;
+  if (!visibleBounds || !imageSize) return { ...lens };
+  const source = rect.source ?? { x: 0, y: 0, width: 1, height: 1 };
+  const sx = rect.width / (source.width * imageSize.width);
+  const sy = rect.height / (source.height * imageSize.height);
+  const padding = 12;
+  const x = rect.x + (visibleBounds.x - source.x * imageSize.width) * sx - padding;
+  const y = rect.y + (visibleBounds.y - source.y * imageSize.height) * sy - padding;
+  const right = Math.min(x + visibleBounds.width * sx + padding * 2, lens.x + lens.width);
+  const bottom = Math.min(y + visibleBounds.height * sy + padding * 2, lens.y + lens.height);
+  const left = Math.max(x, lens.x),
+    top = Math.max(y, lens.y);
+  return right > left && bottom > top
+    ? { x: left, y: top, width: right - left, height: bottom - top }
+    : null;
+}
+
 export function spritePressKind(point, rect, { alpha, imageSize, poseId }, headpat = true, pose) {
   if (rect.enabled === false || !pointInRect(point, rect.lens ?? rect)) return null;
   const { x: u, y: v } = spriteGrabPoint(point, rect);

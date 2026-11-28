@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { randomInt } from 'node:crypto';
 import { COMPANION_DEFAULTS } from '../companion-settings.mjs';
-import { pointInRect, spriteDragHit, spritePressKind } from '../geometry.mjs';
+import { pointInRect, spriteDragBounds, spriteDragHit, spritePressKind } from '../geometry.mjs';
 import { teleportLightningSettings } from '../renderer/teleport-effects.mjs';
 
 const overlayUrl = 'capri://desktop/avatar-detach.html';
@@ -224,6 +224,7 @@ export class AvatarDetach {
     onPhase,
     onRaised = () => {},
     onPointer = () => {},
+    onDragging = () => {},
     onClick = () => {},
     onHeadpat = () => {},
     onDragDrop = () => {},
@@ -245,6 +246,7 @@ export class AvatarDetach {
       onPhase,
       onRaised,
       onPointer,
+      onDragging,
       onClick,
       onHeadpat,
       onDragDrop,
@@ -830,6 +832,24 @@ export class AvatarDetach {
     return Boolean(this.replyTarget(point));
   }
 
+  /**
+   * Where the overlay must catch the pointer, for overlays that take an input
+   * region instead of switching click-through (Wayland layer surfaces).
+   */
+  interactiveRects() {
+    if (!this.available) return [];
+    const rects = [];
+    if (this.getPresentation() === 'dialogue') {
+      if (this.replyPlacement?.hud) rects.push(this.replyPlacement.hud);
+    } else if (this.session.mask) {
+      const sprite = spriteDragBounds(this.spriteRect(), this.session.mask);
+      if (sprite) rects.push(sprite);
+    }
+    if (!this.replyCollapsed) rects.push(...this.replyControls);
+    if (this.replyEdge) rects.push(this.replyEdge);
+    return rects;
+  }
+
   replyTarget(point) {
     if (!this.available) return null;
     if (!this.replyCollapsed) {
@@ -905,6 +925,7 @@ export class AvatarDetach {
   releasePress(point, cursor) {
     const press = this.press;
     this.press = null;
+    this.setDragging(false);
     if (press?.tetherAt) this.clearTether();
     if (!press || Date.now() - press.at > 30000 || !this.available) return;
     press.moved ||= Math.hypot(point.x - press.x, point.y - press.y) >= dragDistance;
@@ -927,11 +948,19 @@ export class AvatarDetach {
     }
   }
 
+  /** Tell the companion window while Capri is dragged, so it can show where she returns. */
+  setDragging(dragging) {
+    if (this.dragging === dragging) return;
+    this.dragging = dragging;
+    this.onDragging(dragging);
+  }
+
   trackPress({ x, y }) {
     const press = this.press;
     if (!press) return;
     const distance = Math.hypot(x - press.x, y - press.y);
     press.moved ||= distance >= dragDistance;
+    if (press.moved) this.setDragging(true);
     const settings = this.getEffects() ?? {};
     const style = tetherStyle(settings);
     if (!style || !press.moved || !avatarDragCanTeleport(press, { x, y }, settings)) {
@@ -1159,6 +1188,7 @@ export class AvatarDetach {
     this.stopReleaseWatch = null;
     if (this.press?.tetherAt || this.tetherViews.size) this.clearTether();
     this.press = this.tapAt = null;
+    this.setDragging(false);
     this.replyPress = null;
     if (clearReplyControls) {
       this.replyControls = [];
@@ -1204,6 +1234,7 @@ export class AvatarDetach {
     if (this.press && Date.now() - this.press.at > 30000) {
       if (this.press.tetherAt) this.clearTether();
       this.press = null;
+      this.setDragging(false);
     }
     this.trackPress(point);
     if (this.replyCollapsed && this.replyEdge) {
@@ -1223,6 +1254,7 @@ export class AvatarDetach {
       this.acceptsPointer = interactive;
       this.overlay.setIgnoreMouseEvents(!interactive);
     }
+    this.overlay.setInputRegion?.(this.interactiveRects());
     this.onPointer({ x, y });
   }
 
