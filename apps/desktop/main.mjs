@@ -8522,6 +8522,8 @@ async function initializeDesktop() {
     });
     screen.on('display-added', () => capturePolicy.displayTopologyChanged());
     screen.on('display-metrics-changed', (_event, _display, metrics) => {
+      // KWin reports empty changes when an offscreen overlay page is created.
+      if (!metrics?.length) return;
       if (metrics?.some((metric) => ['bounds', 'scaleFactor', 'rotation'].includes(metric)))
         capturePolicy.displayTopologyChanged();
       avatarDetach.reset();
