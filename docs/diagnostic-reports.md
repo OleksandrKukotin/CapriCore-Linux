@@ -49,8 +49,8 @@ Installing the pack alone does not establish that its backend can run on the
 hardware. Chatterbox uses compatible NVIDIA/CUDA or the experimental, separately
 pinned AMD ROCm runtime on qualified Windows 11 Radeon configurations. An AMD GPU
 working for language-model inference does not establish Chatterbox compatibility;
-NPUs are not Chatterbox backends. The separate Qwen3-TTS CPU option has its own
-requirements and can be slower than real time. See [AMD voice requirements](amd-voice.md),
+NPUs are not Chatterbox backends. The Kokoro and eSpeak NG CPU voices need no GPU.
+See [AMD voice requirements](amd-voice.md),
 [voice GPU compatibility](voice-gpu-compatibility.md) and [voice installation](voice-installation.md).
 Reports distinguish missing Python/profile/weights, checksum mismatch, backend
 unavailability, logged architecture/DLL/OOM errors, service readiness and playback

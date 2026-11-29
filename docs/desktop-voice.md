@@ -15,7 +15,6 @@ Pick a voice per language in **Settings → Language model → Voice models**: c
 | **System voice · eSpeak NG**       | CPU                | none     | all speech languages | Works. Install `espeak-ng` with your package manager   |
 | Capri · Chatterbox Turbo           | CUDA / ROCm or CPU | yes      | English              | Needs the voice lock recompiled for Linux (see README) |
 | Capri · Chatterbox Multilingual v3 | CUDA / ROCm or CPU | yes      | many                 | Needs the multilingual lock recompiled for Linux       |
-| Capri · Qwen3-TTS 0.6B (BETA)      | CPU                | ~2.5 GB  | 10                   | Works, but slower than real time on most CPUs          |
 | Voice API (Settings → Voice API)   | remote provider    | none     | provider's           | Works; sends reply text to the provider                |
 | Breeze TTS 2 (BETA)                | Vulkan / CPU       | ~2.6 GB  | English, Mandarin    | No Linux build yet                                     |
 

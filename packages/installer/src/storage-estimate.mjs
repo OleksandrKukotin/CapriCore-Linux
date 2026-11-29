@@ -5,7 +5,6 @@ import vad from '../../../config/asr-vad-upstream.json' with { type: 'json' };
 import classifier from '../../../config/request-router-upstream.json' with { type: 'json' };
 import candidates from '../../../config/multilingual-candidates.json' with { type: 'json' };
 import speech from '../../../config/multilingual-runtime.json' with { type: 'json' };
-import qwenVoice from '../../../config/qwen-tts-upstream.json' with { type: 'json' };
 
 const MiB = 2 ** 20;
 const modelBytes = ({ files }) =>
@@ -16,18 +15,17 @@ const modelBytes = ({ files }) =>
  * uv itself comes from the system package manager on Linux and is not counted.
  */
 export function estimateSpeechStorage(
-  { recognition = 'off', speechLanguage = 'off', router = false, voiceMode },
+  { recognition = 'off', speechLanguage = 'off', router = false },
   { rocmVoice = false } = {},
 ) {
-  const qwen = voiceMode === 'qwen';
-  const voice = speechLanguage !== 'off' && !qwen;
+  const voice = speechLanguage !== 'off';
   let downloadBytes = 0;
   let extraBytes = storage.reserveMiB * MiB;
   const addPackages = ({ downloadMiB, expandedMiB }) => {
     downloadBytes += downloadMiB * MiB;
     extraBytes += expandedMiB * MiB;
   };
-  if (recognition !== 'off' || router || voice || qwen) addPackages(storage.python);
+  if (recognition !== 'off' || router || voice) addPackages(storage.python);
   if (recognition !== 'off') {
     addPackages(storage.recognition);
     downloadBytes += modelBytes(asr) + modelBytes(vad);
@@ -39,10 +37,7 @@ export function estimateSpeechStorage(
     addPackages(storage.router);
     downloadBytes += modelBytes(classifier);
   }
-  if (qwen) {
-    addPackages(storage.qwenVoice);
-    downloadBytes += modelBytes(qwenVoice);
-  } else if (voice) {
+  if (voice) {
     addPackages(rocmVoice ? storage.rocmVoice : storage.cudaVoice);
     const multilingual = speechLanguage === 'pt-BR' ? speech['tts-pt-br'] : speech.tts;
     downloadBytes += speechLanguage === 'en' ? storage.englishVoiceBytes : modelBytes(multilingual);

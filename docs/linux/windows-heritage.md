@@ -63,17 +63,17 @@ These rules repeat across almost every helper. They are the real heritage.
 
 **Status (2026-11-26): ported, locks pending.** `packages/installer/src/python-runtime.mjs`
 (interpreter, clean environment, venv recovery) and `speech-setup.mjs`
-(recognition, router, voice, multilingual voice, CPU Qwen) implement the recipe
-below; `installSpeechComponents` and the Qwen catalog install use them, and
+(recognition, router, voice, multilingual voice) implement the recipe
+below; `installSpeechComponents` uses them, and
 `node tools/setup/setup.mjs <component>` replaces the `.cmd` launchers. Still open:
 
 - The recognition lock (`config/asr-requirements.lock.txt`) already installs on
   Linux: it pins only portable packages without hashes, and CI installs it on
-  Ubuntu and runs the ASR tests. The other locks (router, Qwen and the legacy,
+  Ubuntu and runs the ASR tests. The other locks (router and the legacy,
   Blackwell and AMD voice locks) were compiled for Windows x64 and must be
   recompiled for `x86_64-manylinux_2_28` before those components can install.
-- Accelerated Qwen (`qwen_gpu_setup.py`) pins `win_amd64` wheels, so CUDA/ROCm
-  Qwen reports `CAPRI_PLATFORM_UNAVAILABLE`.
+- The Qwen3-TTS voice and its CPU, CUDA and ROCm environments were removed with
+  the other Chinese models.
 - `setup-npu.ps1` (OpenVINO venv) is not ported.
 - Owner-death: the Windows `owned-speech.ps1` killed setup when Capri died.
   `runCommand` kills the process group on cancel, but a crashed Capri leaves it
@@ -96,8 +96,7 @@ The recipe (platform-neutral, port it to Node or shell):
   `UV_INDEX_STRATEGY`, `UV_TORCH_BACKEND`, `UV_OVERRIDE`, `UV_CONSTRAINT`,
   `UV_BUILD_CONSTRAINT`) so they cannot shadow pinned public sources.
 - One venv per component under `.runtime/`: `asr-venv`, `router-venv`,
-  `voice-training-venv`, `qwen-tts-venv`, `qwen-tts-cuda-venv`,
-  `qwen-tts-rocm-venv`, `npu-openvino`. Reuse a venv only if its Python series
+  `voice-training-venv`, `npu-openvino`. Reuse a venv only if its Python series
   matches.
 - Install with `uv pip sync <lock> --require-hashes --default-index
 https://pypi.org/simple --index-strategy first-index --no-config`, through
@@ -106,7 +105,7 @@ https://pypi.org/simple --index-strategy first-index --no-config`, through
 - Report progress as JSON lines on stdout: `{"stage":"python"}`,
   `"dependencies"`, `"verify"`, `"ready"`.
 - Verify by importing the stack (for example
-  `from qwen_tts import Qwen3TTSModel; import torch`).
+  `import onnxruntime` for the router).
 
 **Linux:** the venv layout is `bin/python`, not `Scripts/python.exe`. ROCm on
 Linux uses the official `--torch-backend rocm*` wheels; the Windows 11/Adrenalin

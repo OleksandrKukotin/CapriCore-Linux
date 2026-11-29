@@ -6,7 +6,6 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { platformUnavailable } from '../../runtime/src/host/platform.mjs';
 import { writeJsonAtomic } from '../../runtime/src/atomic-json.mjs';
 import { runCommand } from './commands.mjs';
 import { capture, ensureVenv, pythonRuntime, setupEnvironment } from './python-runtime.mjs';
@@ -255,33 +254,5 @@ export function speechSetup({
     await multilingualVoice(language);
   }
 
-  async function qwen({ rocm = false, dependenciesOnly = false } = {}) {
-    // integrations/voice_runtime/qwen_gpu_setup.py still pins win_amd64 wheels.
-    if (rocm) throw platformUnavailable('Accelerated Qwen voice');
-    stage('python');
-    const { rt, python } = await venv('qwen-tts-venv');
-    stage('dependencies');
-    await sync(rt, [
-      'pip',
-      'sync',
-      '--python',
-      python,
-      'config/requirements-qwen-tts.lock',
-      '--require-hashes',
-      ...PYPI,
-      '--no-config',
-      '--torch-backend',
-      'cpu',
-    ]);
-    stage('verify');
-    await run(python, [
-      '-c',
-      'from qwen_tts import Qwen3TTSModel; import torch; assert not torch.version.cuda',
-    ]);
-    if (dependenciesOnly) return;
-    await run(python, ['-m', 'integrations.voice_runtime.qwen_provision']);
-    stage('ready');
-  }
-
-  return { recognition, router, voice, multilingualVoice, multilingual, qwen, env };
+  return { recognition, router, voice, multilingualVoice, multilingual, env };
 }

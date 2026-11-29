@@ -11,7 +11,7 @@ The language selector uses the shipped llama backend's own device enumeration.
 CUDA, ROCm and Vulkan ordinals are not Windows Task Manager adapter numbers.
 Backend names distinguish multiple ways to use a card. Voice discovery checks the
 selected voice model's installed PyTorch environment and a tiny arithmetic kernel;
-it does not download or load voice weights. A CPU-only Qwen environment therefore
+it does not download or load voice weights. A CPU-only voice environment therefore
 does not advertise a GPU it cannot use. Missing environments or incompatible GPUs
 are shown with an explanation rather than a selectable, nonfunctional shortcut.
 
@@ -20,7 +20,7 @@ does not restrict the voice worker. CPU selection disables GPU visibility and us
 CPU inference; it does not mean moving only the acoustic decoder to CPU while
 leaving the speech transformer on a GPU. Turbo and Multilingual use FP32 for CPU
 inference. Existing GPU precision and decoder VRAM protections remain intact.
-Automatic Qwen voice retains its existing CPU default. Training retains its own
+Training retains its own
 supported backend; these selectors concern inference.
 
 Discovery runs on demand in Settings and when validating a manual GPU at service

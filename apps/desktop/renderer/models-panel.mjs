@@ -16,7 +16,7 @@ const descriptions = {
   minimal: 'Lowest memory use; simpler replies. A practical choice for a basic PC.',
   balanced: 'A balance between memory use, speed and conversation quality.',
   desktop: 'More capable replies; uses more memory than the smaller models.',
-  quality: 'Largest Qwen option. Uses more memory; voice needs additional resources.',
+  quality: 'Largest bundled model. Uses more memory; voice needs additional resources.',
 };
 const contextLabel = (tokens) => `${tokens / 1024}K${tokens === 16384 ? ' · BETA' : ''}`;
 export class ModelsPanel {

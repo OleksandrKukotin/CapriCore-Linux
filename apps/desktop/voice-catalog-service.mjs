@@ -8,7 +8,6 @@ import {
   assertDiskSpace,
 } from '../../packages/installer/src/policy.mjs';
 import { installationLock } from '../../packages/installer/src/lock.mjs';
-import { runCommand } from '../../packages/installer/src/commands.mjs';
 import { processStartedAt } from '../../packages/runtime/src/host/processes.mjs';
 import {
   readVoiceSettings,
@@ -20,9 +19,6 @@ import languages from '../shared/languages.json' with { type: 'json' };
 import { privateLogRecord } from '../../packages/runtime/src/privacy-log.mjs';
 import { isPlatformUnavailable } from '../../packages/runtime/src/host/platform.mjs';
 import { writePrivateBytesAtomic } from '../../packages/runtime/src/safe-file.mjs';
-import { speechSetup } from '../../packages/installer/src/speech-setup.mjs';
-import { probeHardware } from '../../packages/runtime/src/hardware/probe.mjs';
-import { voiceRocmSupported } from '../../packages/runtime/src/hardware/voice-gpu.mjs';
 import { voiceRuntimeEnvironment } from '../../integrations/voice_runtime/environment.mjs';
 import {
   breezeSupported,
@@ -35,14 +31,13 @@ import {
   prepareBreezeProfile,
   saveBreezeProfile,
 } from './breeze-voice.mjs';
-import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice } from './espeak-voice.mjs';
+import { ESPEAK_BACKEND, ESPEAK_MISSING, ESPEAK_MODEL, EspeakVoice } from './espeak-voice.mjs';
 import { KOKORO_BACKEND } from './kokoro-voice.mjs';
 import {
   installKokoroTts,
   installedKokoroTts,
 } from '../../packages/installer/src/kokoro-tts-install.mjs';
 
-const qwenGpuVersions = { rocm: 'rocm7.2.1' };
 const voiceDefaults = {
   en: 'chatterbox-turbo',
   multilingual: 'chatterbox-multilingual-v3',
@@ -51,28 +46,8 @@ const voiceDefaults = {
   ),
 };
 
-function qwenGpuRuntime(root, backend) {
-  try {
-    const folder = `.runtime/qwen-tts-${backend}-venv`;
-    const receipt = readJson(voiceDataPath(root, `${folder}/${backend}-ready.json`));
-    const python = voiceDataPath(root, `${folder}/bin/python`);
-    if (
-      receipt.schemaVersion === 1 &&
-      receipt.backend === qwenGpuVersions[backend] &&
-      existsSync(python)
-    )
-      return {
-        backend,
-        python,
-        env: backend === 'rocm' ? { ROCM_SDK_TARGET_FAMILY: 'custom' } : {},
-      };
-  } catch {}
-  return null;
-}
-
 export function voiceRuntimeKind(model) {
   if (model.backend === 'chatterbox-turbo') return 'turbo';
-  if (model.backend === 'qwen3-tts') return 'qwen3-tts';
   if (model.backend === 'breeze-tts') return 'breeze-tts';
   if (model.backend === ESPEAK_BACKEND) return ESPEAK_BACKEND;
   if (model.backend === KOKORO_BACKEND) return KOKORO_BACKEND;
@@ -87,21 +62,12 @@ function voiceFilesInstalled(root, spec) {
   });
 }
 
-/** Whether the one Qwen voice model's pinned files are installed. */
-export function qwenVoiceFilesInstalled(root, configRoot) {
-  return voiceFilesInstalled(
-    root,
-    readJson(path.join(configRoot, 'config', 'qwen-tts-upstream.json')),
-  );
-}
-
 function installFailure(error, stage) {
   const detail = String(error?.outputTail ?? error?.message ?? '').slice(-16384);
   const record = privateLogRecord(detail, { service: 'voice-catalog', stage });
   const codes = [
     [/does not match pinned Python|pinned Python.*unavailable/i, 'CAPRI_VOICE_PYTHON_VERSION'],
     [/reference voice.*missing|reference voice.*original Setup/i, 'CAPRI_VOICE_REFERENCE_MISSING'],
-    [/AMD ROCm packages could not be downloaded or verified/i, 'CAPRI_VOICE_ROCM_DOWNLOAD'],
     [/speech dependencies could not be installed/i, 'CAPRI_VOICE_DEPENDENCIES'],
     [/speech runtime verification failed/i, 'CAPRI_VOICE_RUNTIME_VERIFICATION'],
     [/speech model download could not finish/i, 'CAPRI_VOICE_MODEL_DOWNLOAD'],
@@ -127,6 +93,8 @@ export function voiceDataPath(root, relative) {
 // Languages CapriCore-Linux no longer supports. Their saved voice choices are
 // dropped, not treated as an invalid file, so the next save cleans them up.
 const RETIRED_VOICE_LANGUAGES = new Set(['ru']);
+/** Qwen3-TTS was removed; its CPU-only users move to the CPU system voice. */
+const RETIRED_VOICE_MODELS = Object.freeze({ 'qwen3-tts-0.6b-base': ESPEAK_MODEL });
 
 export function readVoiceSelections(root, models) {
   const file = voiceDataPath(root, 'data/speech/voice-selections.json');
@@ -140,7 +108,18 @@ export function readVoiceSelections(root, models) {
   )
     throw new Error('The saved voice selection is invalid.');
   const languages = Object.fromEntries(
-    Object.entries(value.languages).filter(([language]) => !RETIRED_VOICE_LANGUAGES.has(language)),
+    Object.entries(value.languages)
+      .filter(([language]) => !RETIRED_VOICE_LANGUAGES.has(language))
+      .flatMap(([language, modelId]) => {
+        if (!Object.hasOwn(RETIRED_VOICE_MODELS, modelId)) return [[language, modelId]];
+        const replacement = RETIRED_VOICE_MODELS[modelId];
+        // Without a replacement for this language, the language default applies.
+        return models.some(
+          (model) => model.id === replacement && model.languages.includes(language),
+        )
+          ? [[language, replacement]]
+          : [];
+      }),
   );
   for (const [language, modelId] of Object.entries(languages)) {
     if (!models.some((model) => model.id === modelId && model.languages.includes(language)))
@@ -164,32 +143,16 @@ export function selectedVoiceModel(root, language, configRoot = root) {
 export function voiceRuntimes(root, model) {
   // Native backends run outside the Python voice worker.
   if (['breeze-tts', ESPEAK_BACKEND, KOKORO_BACKEND].includes(model.backend)) return [];
-  if (model.backend !== 'qwen3-tts')
-    return [
-      {
-        python: path.join(root, '.runtime/voice-training-venv/bin/python'),
-        env: voiceRuntimeEnvironment(root),
-      },
-    ];
   return [
-    qwenGpuRuntime(root, 'rocm'),
     {
-      backend: 'cpu',
-      python: path.join(root, '.runtime/qwen-tts-venv/bin/python'),
-      env: {},
+      python: path.join(root, '.runtime/voice-training-venv/bin/python'),
+      env: voiceRuntimeEnvironment(root),
     },
-  ].filter(Boolean);
+  ];
 }
 
-export function voiceRuntime(root, model, deviceKey = 'auto') {
-  const runtimes = voiceRuntimes(root, model);
-  if (deviceKey === 'auto' || model.backend !== 'qwen3-tts') return runtimes[0];
-  const runtime = runtimes.find(({ backend }) => backend === deviceKey.split(':', 1)[0]);
-  if (!runtime)
-    throw new Error(
-      'The selected voice GPU runtime is missing. Install acceleration or choose another device in Model devices.',
-    );
-  return runtime;
+export function voiceRuntime(root, model) {
+  return voiceRuntimes(root, model)[0];
 }
 
 export function voicePython(root, model) {
@@ -210,33 +173,22 @@ export class VoiceCatalogService {
     configRoot = root,
     emit = () => {},
     beforeChange = async () => {},
-    run = runCommand,
     free = diskFree,
-    hardware = probeHardware,
-    prepare = (options) =>
-      import('../../packages/installer/src/voice-catalog-prepare.mjs').then((module) =>
-        module.prepareVoiceCatalog(options),
-      ),
     ownerStamp = () => processStartedAt(process.pid),
     installBreeze = installBreezeTts,
     installKokoro = installKokoroTts,
     systemVoice = new EspeakVoice(),
-    findUv,
   }) {
     Object.assign(this, {
       root,
       configRoot,
       emit,
       beforeChange,
-      run,
       free,
-      hardware,
-      prepare,
       ownerStamp,
       installBreeze,
       installKokoro,
       systemVoice,
-      findUv,
     });
     this.models = readJson(path.join(configRoot, 'config/tts-catalog.json')).models;
     this.applying = false;
@@ -269,8 +221,6 @@ export class VoiceCatalogService {
         const training = readTrainingSettings(this.root, { configRoot: this.configRoot });
         return existsSync(voiceDataPath(this.root, training.modelDir + '/model-receipt.json'));
       }
-      if (model.backend === 'qwen3-tts')
-        return qwenVoiceFilesInstalled(this.root, this.configRoot, model);
       return voiceFilesInstalled(
         this.root,
         readJson(path.join(this.configRoot, 'config/multilingual-runtime.json'))[
@@ -289,8 +239,6 @@ export class VoiceCatalogService {
       ...this.value,
       phase: this.applying ? 'applying' : this.value.phase,
       selections,
-      qwenRocmReady: Boolean(qwenGpuRuntime(this.root, 'rocm')),
-      qwenRocmSupported: this.qwenRocmSupported === true,
       breezeSupported,
       breezeVoice: breeze ? { name: breeze.name } : null,
       models: this.models.map((model) => ({ ...model, installed: this.installed(model) })),
@@ -298,10 +246,6 @@ export class VoiceCatalogService {
     };
   }
   async refresh() {
-    this.qwenRocmSupported ??= await Promise.resolve()
-      .then(() => this.hardware())
-      .then(voiceRocmSupported)
-      .catch(() => false);
     return this.snapshot();
   }
   async select({ language, modelId } = {}) {
@@ -362,7 +306,7 @@ export class VoiceCatalogService {
     this.emit({ type: 'voice-catalog.status', ...value });
     return value;
   }
-  install({ modelId, language, rocm = false, acceptLicense = false } = {}) {
+  install({ modelId, language, acceptLicense = false } = {}) {
     if (this.busy()) throw new Error('Wait for the voice operation to finish.');
     const model = this.models.find(
       (item) => item.id === modelId && item.languages.includes(language),
@@ -380,106 +324,7 @@ export class VoiceCatalogService {
         throw new Error('Installation is unavailable in interface verification.');
       return this.downloadBundle(model, language, this.installBreeze, 'breeze-download');
     }
-    if (!model || model.backend !== 'qwen3-tts')
-      throw new Error('Use Install and enable in Languages for the Chatterbox voice models.');
-    if (typeof rocm !== 'boolean') throw new Error('Invalid voice acceleration request.');
-    if (rocm && !this.installed(model))
-      throw new Error('Download the Qwen voice model before installing AMD ROCm acceleration.');
-    const acceleration = rocm ? 'rocm' : null;
-    if (this.root !== this.configRoot)
-      throw new Error('Installation is unavailable in interface verification.');
-    const cache = voiceDataPath(this.root, '.runtime/installer');
-    mkdirSync(cache, { recursive: true });
-    const unlock = installationLock(cache);
-    try {
-      assertDiskSpace(
-        this.root,
-        this.free(this.root),
-        acceleration ? 12 * 1024 ** 3 : model.minimumFreeBytes,
-      );
-    } catch (error) {
-      unlock();
-      throw error;
-    }
-    const controller = new AbortController();
-    this.controller = controller;
-    this.publish({
-      phase: 'installing',
-      installingModelId: modelId,
-      installingLanguage: language,
-      rocm,
-      stage: 'python',
-      progress: null,
-      error: null,
-      errorCode: null,
-      lastFailure: null,
-    });
-    this.task = Promise.resolve()
-      .then(async () => {
-        if (rocm && !(await this.refresh()).qwenRocmSupported)
-          throw new Error('AMD ROCm acceleration requires a supported Radeon GPU.');
-        controller.signal.throwIfAborted();
-        await this.beforeChange();
-        controller.signal.throwIfAborted();
-        const signal = controller.signal;
-        await this.prepare({ root: this.root, env: process.env, signal, execute: this.run });
-        signal.throwIfAborted();
-        const setup = speechSetup({
-          root: this.root,
-          signal,
-          findUv: this.findUv,
-          execute: (file, args, options) =>
-            this.run(file, args, { ...options, timeoutMs: 2 * 60 * 60 * 1000 }),
-          stage: (stage) => this.publish({ stage, progress: null }),
-          output: (line) => {
-            // qwen_provision reports {"stage":"models","progress":<percent>}.
-            try {
-              const { stage, progress } = JSON.parse(line);
-              if (stage === 'models')
-                this.publish({ stage, progress: Number.isFinite(progress) ? progress : null });
-            } catch {}
-          },
-        });
-        await setup.qwen({ rocm });
-        signal.throwIfAborted();
-        if (!this.installed(model) || (acceleration && !qwenGpuRuntime(this.root, acceleration)))
-          throw new Error('Voice installation could not be verified.');
-        this.publish({ phase: 'ready', stage: null, progress: 100, error: null });
-      })
-      .catch((error) => {
-        const failure = controller.signal.aborted ? null : installFailure(error, this.value.stage);
-        if (failure) {
-          try {
-            writePrivateBytesAtomic(
-              path.join(this.root, 'logs/voice-catalog.jsonl'),
-              Buffer.from(JSON.stringify({ ...failure, time: new Date().toISOString() }) + '\n'),
-            );
-          } catch {
-            /* Diagnostic storage must not prevent retry or lock cleanup. */
-          }
-        }
-        let message = 'Voice installation failed. Retry or save a diagnostic report.';
-        if (isPlatformUnavailable(error)) message = error.message;
-        else if (rocm && !this.qwenRocmSupported)
-          message = 'AMD ROCm acceleration requires a supported Radeon GPU.';
-        else if (acceleration && this.value.stage?.startsWith(`${acceleration}-`))
-          message = 'Could not download or verify AMD ROCm packages. Retry to resume the download.';
-        else if (acceleration && this.value.stage === 'verify')
-          message = 'Could not start AMD ROCm acceleration. Check your Radeon GPU and AMD driver.';
-        this.publish({
-          phase: controller.signal.aborted ? 'cancelled' : 'error',
-          stage: null,
-          lastFailure: failure,
-          errorCode: failure?.code ?? null,
-          error: controller.signal.aborted ? null : message,
-        });
-      })
-      .finally(() => {
-        this.task = null;
-        this.controller = null;
-        unlock();
-      });
-    return this.snapshot();
+    throw new Error('Use Install and enable in Languages for the Chatterbox voice models.');
   }
   /** Downloads a self-contained voice (Breeze, Kokoro) with progress and cancel. */
   downloadBundle(model, language, install, stage) {
@@ -501,7 +346,6 @@ export class VoiceCatalogService {
       installingModelId: model.id,
       installingLanguage: language,
       progress: null,
-      rocm: false,
       error: null,
       errorCode: null,
       lastFailure: null,

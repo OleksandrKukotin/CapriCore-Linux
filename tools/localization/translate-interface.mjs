@@ -34,7 +34,7 @@ const invariant = (key) =>
     key
       .replace(/\{\w+\}/g, '')
       .replace(
-        /\b(?:Capri|CAPRI|Spotify|TikTok|GitHub|OpenClaw|Qwen|Chatterbox|Whisper|Parakeet|Silero|Windows|BETA|OBS|REC|CRT|CPU|GPU|VRAM|RAM|API|JSON|ZIP|PCM|Hz|GiB|GB|MB|ms|px|Enter|Esc|Shift|Ctrl|Alt|Tab|Live2D)\b/gi,
+        /\b(?:Capri|CAPRI|Spotify|TikTok|GitHub|OpenClaw|Gemma|Ministral|Chatterbox|Whisper|Parakeet|Silero|Windows|BETA|OBS|REC|CRT|CPU|GPU|VRAM|RAM|API|JSON|ZIP|PCM|Hz|GiB|GB|MB|ms|px|Enter|Esc|Shift|Ctrl|Alt|Tab|Live2D)\b/gi,
         '',
       )
       .replace(/[\w/-]+\.(?:cmd|mjs|py|json|wav|png|md)\b/g, ''),
@@ -62,7 +62,7 @@ async function translate(locale, strings, retry = false) {
       .replace(/\{[a-zA-Z]\w*\}/g, protect)
       .replace(/[\w/-]+\.(?:cmd|mjs|py|json|wav|png|md)\b/g, protect)
       .replace(
-        /\b(?:Capri|CAPRI|Spotify|OpenClaw|Qwen|Chatterbox|Whisper|Parakeet|Silero|Windows|Live2D)\b/g,
+        /\b(?:Capri|CAPRI|Spotify|OpenClaw|Gemma|Ministral|Chatterbox|Whisper|Parakeet|Silero|Windows|Live2D)\b/g,
         protect,
       );
     return { text, tokens };

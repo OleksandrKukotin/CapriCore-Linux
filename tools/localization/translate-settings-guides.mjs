@@ -88,7 +88,7 @@ if (check) {
   process.exit();
 }
 const protectedText =
-  /\{[a-zA-Z]\w*\}|[\w./-]+\.(?:md|json|exe|cmd|mjs|wav)\b|\b(?:Capri|CAPRI|Spotify|YouTube|Discord|GitHub|Windows|OpenClaw|Ollama|Qwen|NVIDIA|AMD|Intel|CUDA|CPU|GPU|RAM|VRAM|GiB|GB|MB|API|FEN|PGN|Stockfish|Chess|OBS|TTS|ASR|MCP)\b|\d+(?:[.,]\d+)*/g;
+  /\{[a-zA-Z]\w*\}|[\w./-]+\.(?:md|json|exe|cmd|mjs|wav)\b|\b(?:Capri|CAPRI|Spotify|YouTube|Discord|GitHub|Windows|OpenClaw|Ollama|Gemma|Ministral|NVIDIA|AMD|Intel|CUDA|CPU|GPU|RAM|VRAM|GiB|GB|MB|API|FEN|PGN|Stockfish|Chess|OBS|TTS|ASR|MCP)\b|\d+(?:[.,]\d+)*/g;
 const provider = process.argv.includes('--provider=bing') ? 'bing' : 'google';
 let bingSession;
 async function bingTranslate(locale, query) {

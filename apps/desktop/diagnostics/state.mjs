@@ -117,8 +117,6 @@ const STATES = new Set([
   'multilingual',
   'chatterbox-turbo',
   'chatterbox-multilingual',
-  'qwen3-tts',
-  'qwen3-tts-ru-lora',
   'breeze-tts',
   'espeak-ng',
   'kokoro',

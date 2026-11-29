@@ -337,19 +337,19 @@ try {
   assert.equal(await settings.locator('#voice-model-train').isDisabled(), true);
   await settings.locator('#voice-model-cancel').click();
   await settings.locator('#voice-model-cancel').waitFor({ state: 'hidden' });
-  await settings.locator('#voice-model-language').selectOption('ru');
+  await settings.locator('#voice-model-language').selectOption('de');
   assert.equal(await settings.locator('#voice-model-train').isDisabled(), true);
   assert.equal(
     await settings.locator('#voice-model-choice option[value="chatterbox-turbo"]').count(),
     0,
   );
   assert.equal(
-    await settings.locator('#voice-model-choice option[value="qwen3-tts-0.6b-base"]').count(),
+    await settings.locator('#voice-model-choice option[value="espeak-ng-system"]').count(),
     1,
   );
-  await settings.locator('#voice-model-choice').selectOption('qwen3-tts-0.6b-base');
+  await settings.locator('#voice-model-choice').selectOption('espeak-ng-system');
   assert.equal(await settings.locator('#voice-model-train').isDisabled(), true);
-  assert.match(await settings.locator('#voice-model-details').innerText(), /Qwen\/Qwen3-TTS/);
+  assert.match(await settings.locator('#voice-model-details').innerText(), /espeak-ng\/espeak-ng/);
   record(
     'Voice languages filter compatible models; training and apply stay unavailable without compatible reviewed results',
   );
@@ -365,9 +365,9 @@ try {
     const { voices, calls, emit } = globalThis.hfVerifier;
     Object.assign(voices, {
       phase: 'error',
-      installingModelId: 'qwen3-tts-0.6b-base',
+      installingModelId: 'espeak-ng-system',
       installingLanguage: 'fr',
-      error: 'Qwen fixture failure',
+      error: 'Stale fixture failure',
       progress: 0,
     });
     ipcMain.removeHandler('capri:speech-install');
@@ -394,15 +394,15 @@ try {
   );
   const failure = await settings.locator('#voice-model-install-status').innerText();
   assert.match(failure, /NVIDIA CUDA.*ROCm/);
-  assert.doesNotMatch(failure, /Qwen fixture|0%|NaN|free disk space/);
+  assert.doesNotMatch(failure, /Stale fixture|0%|NaN|free disk space/);
   assert.match(
     await settings.locator('#voice-model-cpu-alternative').innerText(),
-    /Modèle vocal.*Qwen3-TTS/,
+    /Modèle vocal.*eSpeak NG/,
   );
-  await settings.locator('#voice-model-choice').selectOption('qwen3-tts-0.6b-base');
+  await settings.locator('#voice-model-choice').selectOption('espeak-ng-system');
   assert.equal(
     await settings.locator('#voice-model-install-status').innerText(),
-    'Qwen fixture failure',
+    'Stale fixture failure',
   );
   await settings.locator('#voice-model-choice').selectOption('chatterbox-multilingual-v3');
   assert.equal(await settings.locator('#voice-model-install-status').innerText(), failure);
@@ -418,7 +418,7 @@ try {
       path: path.join(folder, 'french-voice-gpu-limitation.png'),
     });
   await settings.locator('#voice-model-cpu-alternative').click();
-  assert.equal(await settings.locator('#voice-model-choice').inputValue(), 'qwen3-tts-0.6b-base');
+  assert.equal(await settings.locator('#voice-model-choice').inputValue(), 'espeak-ng-system');
   const installs = await application.evaluate(() =>
     globalThis.hfVerifier.calls.filter((call) => call.action === 'speech-install'),
   );
@@ -427,7 +427,7 @@ try {
   ]);
   assert.equal(await settings.locator('#voice-model-install').isEnabled(), true);
   record(
-    'French voice installation preserves its real GPU limitation, ignores stale Qwen errors and offers explicit CPU model selection without automatic downloads',
+    'French voice installation preserves its real GPU limitation, ignores stale errors and offers explicit CPU model selection without automatic downloads',
   );
 
   assert.deepEqual(report.errors, []);

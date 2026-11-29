@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { fakePythonToolchain } from './fixtures/fake-python-toolchain.mjs';
-import { privateLog } from '../packages/runtime/src/privacy-log.mjs';
 import { diagnosticState } from '../apps/desktop/diagnostics/state.mjs';
 import catalog from '../config/tts-catalog.json' with { type: 'json' };
 import {
@@ -13,8 +11,6 @@ import {
   VoiceCatalogService,
   voiceDataPath,
   voiceBackendChanged,
-  voiceRuntime,
-  voiceRuntimes,
   voiceRuntimeKind,
 } from '../apps/desktop/voice-catalog-service.mjs';
 import { VoiceTrainingService } from '../apps/desktop/voice-training-service.mjs';
@@ -121,165 +117,70 @@ test('Brazilian Portuguese uses its own Chatterbox weights and keeps the shared 
   assert.equal(speechModelsInstalled(root, 'pt-BR'), true);
 });
 
-test('Qwen installs in its own runtime and selected CPU voices do not require the CUDA environment', async (t) => {
-  const { root, write } = fixture(t);
-  write('config/qwen-tts-upstream.json', {
-    directory: 'data/speech/qwen',
-    files: [{ file: 'model.safetensors', bytes: 3 }],
-  });
-  let prepared = false,
-    stopped = false;
-  const tools = fakePythonToolchain(root, {
-    onRun: (_file, _args, options) => {
-      assert.equal(stopped, true);
-      assert.equal(prepared, true);
-      assert.equal(options.env.HF_TOKEN, undefined);
-      if (_args.includes('integrations.voice_runtime.qwen_provision')) {
-        write('data/speech/qwen/model.safetensors', 'abc');
-        options.output('{"stage":"models","progress":50}');
-      }
-    },
-  });
-  const library = new VoiceCatalogService({
-    root,
-    free: () => 20 * 1024 ** 3,
-    beforeChange: async () => {
-      stopped = true;
-    },
-    prepare: async () => {
-      prepared = true;
-    },
-    findUv: tools.findUv,
-    run: tools.execute,
-  });
-  assert.equal(
-    library.install({ modelId: 'qwen3-tts-0.6b-base', language: 'de' }).phase,
-    'installing',
-  );
-  await library.task;
-  assert.equal(library.snapshot().phase, 'ready');
-  assert.equal(library.busy(), false);
-  assert.equal(tools.ran(/requirements-qwen-tts\.lock/).length, 1);
-  await library.select({ modelId: 'qwen3-tts-0.6b-base', language: 'de' });
-  assert.equal(voiceBackendChanged(root, 'de', 'en'), true);
-  assert.equal(voiceBackendChanged(root, 'en', 'de'), true);
-  assert.equal(voiceBackendChanged(root, 'de', 'off'), false);
-  await library.select({ modelId: 'qwen3-tts-0.6b-base', language: 'en' });
-  assert.equal(voiceBackendChanged(root, 'de', 'en'), false);
-  rmSync(path.join(root, '.runtime/voice-training-venv'), { recursive: true });
-  assert.equal(speechModelsInstalled(root, 'de'), true);
-  assert.equal(speechModelsInstalled(root, 'en'), true);
-});
-
 test('voice installation checks free space and cancellation releases the shared installer lock', async (t) => {
   const { root } = fixture(t);
+  const kokoro = { modelId: 'kokoro-82m-v1.0', language: 'en' };
   const insufficient = new VoiceCatalogService({ root, free: () => 1 });
-  assert.throws(
-    () => insufficient.install({ modelId: 'qwen3-tts-0.6b-base', language: 'en' }),
-    /space/i,
-  );
+  assert.throws(() => insufficient.install(kokoro), /space/i);
   const library = new VoiceCatalogService({
     root,
     free: () => 20 * 1024 ** 3,
-    prepare: async () => {},
-    findUv: async () => '/nonexistent/uv',
-    run: (_file, _args, { signal }) =>
+    installKokoro: ({ signal }) =>
       new Promise((resolve, reject) =>
         signal.addEventListener('abort', () => reject(signal.reason), { once: true }),
       ),
   });
-  library.install({ modelId: 'qwen3-tts-0.6b-base', language: 'en' });
+  library.install(kokoro);
   await new Promise((resolve) => setTimeout(resolve, 20));
   await library.close();
   assert.equal(library.snapshot().phase, 'cancelled');
   assert.equal(library.busy(), false);
-  assert.throws(
-    () => insufficient.install({ modelId: 'qwen3-tts-0.6b-base', language: 'en' }),
-    /space/i,
-  );
+  assert.equal(existsSync(path.join(root, '.runtime/installer/install.lock.json')), false);
+  assert.throws(() => insufficient.install(kokoro), /space/i);
 });
 
-test('Qwen ROCm installs as a shared runtime without replacing the CPU runtime', async (t) => {
-  const { root, write } = fixture(t);
-  const model = catalog.models.find(({ id }) => id === 'qwen3-tts-0.6b-base');
-  let gpu = 'AMD Radeon RX 7700 XT';
-  let installs = 0;
-  write('config/qwen-tts-upstream.json', {
-    directory: 'data/speech/qwen',
-    files: [{ file: 'fixture', bytes: 3 }],
-  });
-  write('data/speech/qwen/fixture', 'abc');
-  write('.runtime/qwen-tts-venv/bin/python', 'CPU');
-  const options = {
-    root,
-    hardware: async () => ({ gpus: [{ name: gpu }] }),
-    free: () => 20 * 1024 ** 3,
-    prepare: async () => {},
-    findUv: async () => '/fixture/uv',
-    run: async () => {
-      installs++;
-    },
-  };
-  const selection = { modelId: model.id, language: 'en', rocm: true };
-  const unsupported = new VoiceCatalogService(options);
-  unsupported.install(selection);
-  await unsupported.task;
-  assert.match(unsupported.snapshot().error, /supported Radeon/);
-  assert.equal(installs, 0);
-  gpu = 'AMD Radeon RX 9060 XT';
-  const library = new VoiceCatalogService(options);
-  assert.equal((await library.refresh()).qwenRocmSupported, true);
-  library.install(selection);
-  await library.task;
-  // ROCm Qwen wheels are still pinned for Windows only: refused before any work,
-  // leaving the CPU runtime as it was.
-  assert.equal(installs, 0);
-  assert.match(library.snapshot().error, /Accelerated Qwen voice/);
-  assert.equal(library.snapshot().qwenRocmReady, false);
-  write('.runtime/qwen-tts-rocm-venv/bin/python', 'ROCm');
-  write('.runtime/qwen-tts-rocm-venv/rocm-ready.json', { schemaVersion: 1, backend: 'rocm7.2.1' });
-  assert.deepEqual(
-    voiceRuntimes(root, model).map(({ backend }) => backend),
-    ['rocm', 'cpu'],
-  );
-  assert.equal(voiceRuntime(root, model).backend, 'rocm');
-  assert.equal(voiceRuntime(root, model, 'cpu').backend, 'cpu');
-  assert.equal(
-    voiceRuntime(root, model, 'rocm:1:0000000000000000').env.ROCM_SDK_TARGET_FAMILY,
-    'custom',
-  );
-});
-
-test('Qwen failure diagnostics retain the stage and fixed reason without raw output or secrets', async (t) => {
+test('voice download failures keep a fixed reason without raw output or secrets', async (t) => {
   const { root } = fixture(t);
   const canary = 'PRIVATE-ERROR-TEXT-credential-983174';
   const library = new VoiceCatalogService({
     root,
     free: () => 20 * 1024 ** 3,
-    prepare: async () => {},
-    findUv: async () => '/fixture/uv',
-    run: async () => {
+    installKokoro: async () => {
       const error = new Error('Component failed: ' + canary);
-      error.outputTail = 'The local Python runtime does not match pinned Python 3.11.17. ' + canary;
+      error.outputTail = 'The speech model download could not finish. ' + canary;
       error.exitCode = 1;
       throw error;
     },
   });
-  library.install({ modelId: 'qwen3-tts-0.6b-base', language: 'de' });
+  library.install({ modelId: 'kokoro-82m-v1.0', language: 'en' });
   await library.task;
   const status = library.snapshot();
   assert.equal(status.phase, 'error');
-  assert.equal(status.errorCode, 'CAPRI_VOICE_PYTHON_VERSION');
-  assert.equal(status.error, 'Voice installation failed. Retry or save a diagnostic report.');
+  assert.equal(status.errorCode, 'CAPRI_VOICE_MODEL_DOWNLOAD');
   assert.equal(library.busy(), false);
   assert.equal(existsSync(path.join(root, '.runtime/installer/install.lock.json')), false);
   const state = diagnosticState(library.diagnostics());
   assert.equal(state.lastFailure.code, status.errorCode);
-  assert.equal(state.lastFailure.stage, 'python');
   assert.equal(state.lastFailure.exitCode, 1);
-  const log = readFileSync(path.join(root, 'logs/voice-catalog.jsonl'), 'utf8');
-  assert.equal(JSON.parse(privateLog(log)).code, status.errorCode);
-  assert.equal((log + JSON.stringify(status) + JSON.stringify(state)).includes(canary), false);
+  assert.equal((JSON.stringify(status) + JSON.stringify(state)).includes(canary), false);
+});
+
+test('a saved Qwen3-TTS selection moves to the system voice, or to the default without one', (t) => {
+  const { root, write } = fixture(t);
+  write('data/speech/voice-selections.json', {
+    schemaVersion: 1,
+    languages: { en: 'qwen3-tts-0.6b-base', de: 'chatterbox-multilingual-v3' },
+  });
+  const models = catalog.models;
+  assert.deepEqual(readVoiceSelections(root, models), {
+    en: 'espeak-ng-system',
+    de: 'chatterbox-multilingual-v3',
+  });
+  const withoutSystemVoice = models.filter(({ id }) => id !== 'espeak-ng-system');
+  assert.deepEqual(readVoiceSelections(root, withoutSystemVoice), {
+    de: 'chatterbox-multilingual-v3',
+  });
+  assert.ok(catalog.models.every(({ id, backend }) => !/qwen/i.test(id + backend)));
 });
 
 test('choosing recordings drafts text without approving it and commits the reviewed batch once', async (t) => {
@@ -405,7 +306,7 @@ test('one-click training produces a preview candidate and applies only on explic
   const { root, write } = fixture(t);
   write('data/speech/voice-selections.json', {
     schemaVersion: 1,
-    languages: { en: 'qwen3-tts-0.6b-base', de: 'chatterbox-multilingual-v3' },
+    languages: { en: 'espeak-ng-system', de: 'chatterbox-multilingual-v3' },
   });
   const phases = [];
   let stopped = 0;
@@ -478,7 +379,7 @@ test('failed activation rolls the voice profile back and retains the candidate',
   const { root, write } = fixture(t);
   const previousSelections = {
     schemaVersion: 1,
-    languages: { en: 'qwen3-tts-0.6b-base', de: 'chatterbox-multilingual-v3' },
+    languages: { en: 'espeak-ng-system', de: 'chatterbox-multilingual-v3' },
   };
   write('data/speech/voice-selections.json', previousSelections);
   const service = new VoiceTrainingService({

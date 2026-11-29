@@ -36,7 +36,7 @@ and FP32 inference policy are unchanged. Profile metadata is in config/voice-run
 | RTX PRO Blackwell                                | 12.0                  | PyTorch 2.7.1 / cu128  |
 
 This is CUDA architecture coverage, not a promise that every card can fit the
-voice and language models at once. Older low-VRAM cards require a smaller Qwen
+voice and language models at once. Older low-VRAM cards require a smaller language
 model and may lack enough memory for the current voice backend. A compatible
 driver is still required. CUDA Graph is optional and falls back to ordinary
 inference if capture fails; decoder placement accounts for available VRAM.

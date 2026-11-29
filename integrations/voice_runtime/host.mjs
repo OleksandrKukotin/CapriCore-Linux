@@ -110,9 +110,7 @@ export async function startCompanionVoice({ language = 'en', signal, modelId } =
   const startedAt = Date.now();
   let worker = managedProcess('companion-voice');
   if (!current && !worker) {
-    const device = await voiceDeviceLaunch(root, python, runtimeEnv, {
-      qwen: selected.backend === 'qwen3-tts',
-    });
+    const device = await voiceDeviceLaunch(root, python, runtimeEnv);
     worker = await launch(
       'companion-voice',
       python,
