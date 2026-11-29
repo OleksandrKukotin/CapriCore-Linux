@@ -117,6 +117,11 @@ node tools/setup/setup.mjs router
 router, voice, multilingual and Qwen locks were compiled for Windows; until they
 are recompiled for Linux, those commands will not complete.
 
+For a voice that needs no Python, no download and no GPU, install eSpeak NG from
+your distribution (`sudo pacman -S espeak-ng`) and choose **System voice · eSpeak NG**
+in **Settings → Language model → Voice models**. It is robotic, but it starts instantly, runs
+on any CPU and speaks every Capri speech language.
+
 ## System requirements
 
 **Linux, x86-64**, with a Wayland or X11 desktop. The smallest supported configuration has
@@ -186,7 +191,8 @@ memory before downloading. Local models need no cloud API account; gated Hub
 repositories may require accepting their license and providing an HF token.
 
 For **voice**, the supported adapters include Chatterbox Turbo (English),
-Chatterbox Multilingual and **Qwen3-TTS 0.6B Base (CPU, BETA)**. Qwen3-TTS adds an
+Chatterbox Multilingual, **Qwen3-TTS 0.6B Base (CPU, BETA)** and the
+**eSpeak NG system voice** (CPU, no download). Qwen3-TTS adds an
 estimated **4–8 GiB RAM**, needs no dedicated VRAM for synthesis and may run slower
 than real time. Language availability depends on the adapter. Downloading an
 arbitrary Hub TTS model does not make it compatible or guarantee Capri's voice.
