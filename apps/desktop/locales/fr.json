@@ -1387,6 +1387,8 @@
     "Capri reference voice": "Capri voix de référence",
     "eSpeak NG is a lightweight system voice that runs on the CPU with no download. Install it with your package manager, for example: sudo pacman -S espeak-ng.": "eSpeak NG est une voix système légère qui fonctionne sur le processeur, sans téléchargement. Installez-la avec votre gestionnaire de paquets, par exemple : sudo pacman -S espeak-ng.",
     "System voice": "Voix système",
+    "Kokoro is a small neural voice that runs on the CPU with no GPU. It reads text through eSpeak NG, so install that too, for example: sudo pacman -S espeak-ng.": "Kokoro est une petite voix neuronale qui fonctionne sur le processeur, sans GPU. Elle lit le texte via eSpeak NG : installez-le aussi, par exemple : sudo pacman -S espeak-ng.",
+    "Preset voice": "Voix prédéfinie",
     "This model needs a compatible training recipe. Capri reference conditioning is used for supported voices.": "Ce modèle nécessite une recette d'entraînement compatible. Le conditionnement de référence Capri est utilisé pour les voix prises en charge.",
     "Training requires reviewed Capri recordings and a compatible GPU.": "L'entraînement nécessite des enregistrements Capri examinés et un GPU compatible.",
     "Downloading voice model…": "Téléchargement du modèle vocal...",

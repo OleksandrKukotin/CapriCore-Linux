@@ -87,6 +87,19 @@
       "installLanguage": "fr"
     },
     {
+      "id": "kokoro-82m-v1.0",
+      "name": "Kokoro 82M · Heart",
+      "repository": "hexgrad/Kokoro-82M",
+      "backend": "kokoro",
+      "languages": ["en"],
+      "voiceIdentity": "preset",
+      "training": null,
+      "devices": ["cpu"],
+      "installLanguage": "en",
+      "downloadBytes": 205679185,
+      "minimumFreeBytes": 335544320
+    },
+    {
       "id": "espeak-ng-system",
       "name": "System voice · eSpeak NG",
       "repository": "espeak-ng/espeak-ng",

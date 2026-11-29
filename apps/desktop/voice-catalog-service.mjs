@@ -36,6 +36,11 @@ import {
   saveBreezeProfile,
 } from './breeze-voice.mjs';
 import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice } from './espeak-voice.mjs';
+import { KOKORO_BACKEND } from './kokoro-voice.mjs';
+import {
+  installKokoroTts,
+  installedKokoroTts,
+} from '../../packages/installer/src/kokoro-tts-install.mjs';
 
 const qwenGpuVersions = { rocm: 'rocm7.2.1' };
 const voiceDefaults = {
@@ -70,6 +75,7 @@ export function voiceRuntimeKind(model) {
   if (model.backend === 'qwen3-tts') return 'qwen3-tts';
   if (model.backend === 'breeze-tts') return 'breeze-tts';
   if (model.backend === ESPEAK_BACKEND) return ESPEAK_BACKEND;
+  if (model.backend === KOKORO_BACKEND) return KOKORO_BACKEND;
   return model.component ?? 'multilingual-v3';
 }
 
@@ -157,7 +163,7 @@ export function selectedVoiceModel(root, language, configRoot = root) {
 
 export function voiceRuntimes(root, model) {
   // Native backends run outside the Python voice worker.
-  if (model.backend === 'breeze-tts' || model.backend === ESPEAK_BACKEND) return [];
+  if (['breeze-tts', ESPEAK_BACKEND, KOKORO_BACKEND].includes(model.backend)) return [];
   if (model.backend !== 'qwen3-tts')
     return [
       {
@@ -213,6 +219,7 @@ export class VoiceCatalogService {
       ),
     ownerStamp = () => processStartedAt(process.pid),
     installBreeze = installBreezeTts,
+    installKokoro = installKokoroTts,
     systemVoice = new EspeakVoice(),
     findUv,
   }) {
@@ -227,6 +234,7 @@ export class VoiceCatalogService {
       prepare,
       ownerStamp,
       installBreeze,
+      installKokoro,
       systemVoice,
       findUv,
     });
@@ -249,6 +257,7 @@ export class VoiceCatalogService {
     try {
       if (model.backend === 'breeze-tts') return Boolean(installedBreezeTts(this.root));
       if (model.backend === ESPEAK_BACKEND) return Boolean(this.systemVoice.executable());
+      if (model.backend === KOKORO_BACKEND) return Boolean(installedKokoroTts(this.root));
       const companion = readVoiceSettings(this.root, { configRoot: this.configRoot });
       const profile = voiceDataPath(this.root, companion.profileDir);
       if (
@@ -359,12 +368,17 @@ export class VoiceCatalogService {
       (item) => item.id === modelId && item.languages.includes(language),
     );
     if (model?.backend === ESPEAK_BACKEND) throw new Error(ESPEAK_MISSING);
+    if (model?.backend === KOKORO_BACKEND) {
+      if (this.root !== this.configRoot)
+        throw new Error('Installation is unavailable in interface verification.');
+      return this.downloadBundle(model, language, this.installKokoro, 'kokoro-download');
+    }
     if (model?.backend === 'breeze-tts') {
       if (acceptLicense !== true) throw new Error('Accept the Breeze TTS 2 model license.');
       if (!breezeSupported) throw new Error('Breeze TTS 2 has no Linux build yet.');
       if (this.root !== this.configRoot)
         throw new Error('Installation is unavailable in interface verification.');
-      return this.downloadBreeze(model, language);
+      return this.downloadBundle(model, language, this.installBreeze, 'breeze-download');
     }
     if (!model || model.backend !== 'qwen3-tts')
       throw new Error('Use Install and enable in Languages for the Chatterbox voice models.');
@@ -467,7 +481,8 @@ export class VoiceCatalogService {
       });
     return this.snapshot();
   }
-  downloadBreeze(model, language) {
+  /** Downloads a self-contained voice (Breeze, Kokoro) with progress and cancel. */
+  downloadBundle(model, language, install, stage) {
     if (this.installed(model)) return this.snapshot();
     const cache = voiceDataPath(this.root, '.runtime/installer');
     mkdirSync(cache, { recursive: true });
@@ -482,7 +497,7 @@ export class VoiceCatalogService {
     this.controller = controller;
     this.publish({
       phase: 'installing',
-      stage: 'breeze-download',
+      stage,
       installingModelId: model.id,
       installingLanguage: language,
       progress: null,
@@ -493,7 +508,7 @@ export class VoiceCatalogService {
     });
     this.task = Promise.resolve()
       .then(() =>
-        this.installBreeze({
+        install({
           root: this.root,
           signal: controller.signal,
           progress: (progress) => this.publish({ progress }),

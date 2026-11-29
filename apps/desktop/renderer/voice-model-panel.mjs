@@ -7,7 +7,7 @@ import {
 } from './local-audio-output.mjs';
 
 const usesVoiceCatalogInstaller = (model) =>
-  model?.backend === 'qwen3-tts' || model?.backend === 'breeze-tts';
+  ['qwen3-tts', 'breeze-tts', 'kokoro'].includes(model?.backend);
 
 export function voiceModelInstallLanguage(model, language) {
   // English Multilingual still needs the shared multilingual weights, not Turbo.
@@ -53,6 +53,7 @@ export class VoiceModelPanel {
       <label for="voice-model-language">Voice language</label><select id="voice-model-language"></select>
       <label for="voice-model-choice">Voice model</label><select id="voice-model-choice"></select>
       <p id="voice-model-details" class="settings-help"></p>
+      <p id="voice-model-kokoro" class="settings-help" data-inline-help hidden>Kokoro is a small neural voice that runs on the CPU with no GPU. It reads text through eSpeak NG, so install that too, for example: sudo pacman -S espeak-ng.</p>
       <p id="voice-model-espeak" class="settings-help" data-inline-help hidden>eSpeak NG is a lightweight system voice that runs on the CPU with no download. Install it with your package manager, for example: sudo pacman -S espeak-ng.</p>
       <div id="voice-model-breeze" hidden>
         <p class="settings-help" data-inline-help>Breeze supports English and Mandarin on Windows x64 with AVX2. Vulkan can use a compatible AMD, NVIDIA or Intel GPU. A graphics driver with Vulkan support is required.</p>
@@ -343,6 +344,7 @@ export class VoiceModelPanel {
     const language = this.get('language').value;
     const breeze = model?.backend === 'breeze-tts';
     const espeak = model?.backend === 'espeak-ng';
+    const kokoro = model?.backend === 'kokoro';
     const breezeUnavailable = breeze && this.value.breezeSupported === false;
     const installing = this.value.phase === 'installing' || this.speech?.phase === 'installing';
     const busy =
@@ -365,9 +367,10 @@ export class VoiceModelPanel {
     // eSpeak NG comes from the system package manager, not a download.
     this.get('install').hidden = Boolean(model?.installed) || espeak;
     this.get('espeak').hidden = !espeak;
+    this.get('kokoro').hidden = !kokoro;
     this.get('install-cancel').hidden = !installing;
     this.get('breeze').hidden = !breeze;
-    this.get('training').hidden = breeze || espeak;
+    this.get('training').hidden = breeze || espeak || kokoro;
     this.get('breeze-terms').hidden = Boolean(model?.installed);
     this.get('breeze-accept').disabled = busy || breezeUnavailable;
     this.get('breeze-import').disabled = busy || breezeUnavailable;
@@ -402,11 +405,13 @@ export class VoiceModelPanel {
       : ' · ' +
         (espeak
           ? this.ui.text('System voice')
-          : model?.training
-            ? this.ui.text('Fine-tuning supported')
-            : model?.voiceIdentity === 'trained-capri-adapter'
-              ? 'LoRA'
-              : this.ui.text('Capri reference voice'));
+          : model?.voiceIdentity === 'preset'
+            ? this.ui.text('Preset voice')
+            : model?.training
+              ? this.ui.text('Fine-tuning supported')
+              : model?.voiceIdentity === 'trained-capri-adapter'
+                ? 'LoRA'
+                : this.ui.text('Capri reference voice'));
     this.get('details').textContent = model
       ? `${model.repository} · ${this.ui.text(model.installed ? 'Installed' : 'Not installed')}${identity} · ${devices.join(' / ')}${model.downloadBytes ? ` · ${this.ui.text('Model weights')} ≈ ${(model.downloadBytes / 1e9).toFixed(2)} GB` : ''}${model.minimumFreeBytes ? ` · ${this.ui.text('Required free space')} ≈ ${(model.minimumFreeBytes / 1e9).toFixed(1)} GB` : ''}${qwen && !rocmInstalled ? '. ' + this.ui.text('CPU speech is experimental and can be slower than real time.') : ''}`
       : '';

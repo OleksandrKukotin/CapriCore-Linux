@@ -9,6 +9,7 @@
     "electron": true,
     "esbuild": true,
     "koffi": false,
+    "onnxruntime-node": false,
     "@google/genai": false,
     "protobufjs": false
   },
@@ -19,6 +20,7 @@
     "@js-temporal/polyfill": "0.5.1",
     "@scoriiu/fenshot": "0.1.5",
     "mathjs": "15.2.0",
+    "onnxruntime-node": "1.31.1",
     "onnxruntime-web": "1.31.1",
     "openclaw": "2026.10.6",
     "pdfjs-dist": "6.5.438"

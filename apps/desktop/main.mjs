@@ -132,7 +132,13 @@ import {
   voiceBackendChanged,
 } from './voice-catalog-service.mjs';
 import { BREEZE_LICENSE_URL, BreezeVoice } from './breeze-voice.mjs';
-import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice } from './espeak-voice.mjs';
+import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice, espeakExecutable } from './espeak-voice.mjs';
+import {
+  KOKORO_BACKEND,
+  KOKORO_MISSING,
+  KOKORO_NEEDS_ESPEAK,
+  KokoroVoice,
+} from './kokoro-voice.mjs';
 import { ModelDeviceService } from './model-device-service.mjs';
 import { VoiceTrainingService } from './voice-training-service.mjs';
 import { ApplicationService } from '../../integrations/desktop-actions/service.mjs';
@@ -1356,7 +1362,10 @@ async function initializeDesktop() {
   };
   const breezeVoice = new BreezeVoice({ root });
   const espeakVoice = new EspeakVoice();
-  const stopNativeVoice = () => Promise.all([breezeVoice.cancel(), espeakVoice.cancel()]);
+  const kokoroVoice = new KokoroVoice({ root });
+  const kokoroSetupMessage = () => (espeakExecutable() ? KOKORO_MISSING : KOKORO_NEEDS_ESPEAK);
+  const stopNativeVoice = () =>
+    Promise.all([breezeVoice.cancel(), espeakVoice.cancel(), kokoroVoice.cancel()]);
   const selectedVoiceBackend = (language) => {
     try {
       return selectedVoiceModel(root, language).backend;
@@ -1369,6 +1378,9 @@ async function initializeDesktop() {
     const backend = selectedVoiceBackend(language);
     if (backend === 'breeze-tts') return breezeVoice;
     if (backend === ESPEAK_BACKEND) return espeakVoice.forLanguage(language);
+    if (backend === KOKORO_BACKEND) return kokoroVoice;
+    // Another voice is selected: free Kokoro's model memory.
+    kokoroVoice.close();
     return null;
   };
   const voice = new VoiceService({
@@ -2999,9 +3011,11 @@ async function initializeDesktop() {
       voice.fail(
         selectedVoiceBackend(voice.language) === ESPEAK_BACKEND
           ? ESPEAK_MISSING
-          : voice.language === 'en'
-            ? ENGLISH_VOICE_SETUP_MESSAGE
-            : 'Multilingual voice is not installed. Open Languages and install multilingual speech.',
+          : selectedVoiceBackend(voice.language) === KOKORO_BACKEND
+            ? kokoroSetupMessage()
+            : voice.language === 'en'
+              ? ENGLISH_VOICE_SETUP_MESSAGE
+              : 'Multilingual voice is not installed. Open Languages and install multilingual speech.',
       );
       return;
     }
@@ -3511,6 +3525,7 @@ async function initializeDesktop() {
       voice.close();
       voice.setReady(false);
       await stopNativeVoice();
+      kokoroVoice.close();
       requestRouter.pause();
       // Keep an already enabled, explicitly authorized CPU microphone available for wake requests.
       if (!microphone.capture) microphone.worker.close();
@@ -5015,6 +5030,7 @@ async function initializeDesktop() {
     chat.cancel();
     voice.close();
     await stopNativeVoice();
+    kokoroVoice.close();
     microphone.close();
     requestRouter.close();
     setBackend('stopping', message);
@@ -5082,6 +5098,7 @@ async function initializeDesktop() {
     chat.cancel();
     voice.close();
     await stopNativeVoice();
+    kokoroVoice.close();
     microphone.close();
     requestRouter.close();
     setBackend('stopping', 'Stopping Capri and freeing model memory…');
@@ -8598,6 +8615,7 @@ async function initializeDesktop() {
       chat.cancel();
       voice.close();
       void stopNativeVoice();
+      kokoroVoice.close();
       microphone.close();
       requestRouter.close();
       saveWindow();
