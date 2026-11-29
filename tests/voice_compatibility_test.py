@@ -7,7 +7,7 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import Mock, MagicMock, patch
 
-from integrations.voice_runtime.compatibility import cuda_preflight, qwen_compute
+from integrations.voice_runtime.compatibility import cuda_preflight
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('voice_selection', ROOT / 'tools/setup/select-voice-runtime.py')
@@ -55,23 +55,6 @@ class VoiceCompatibilityTests(unittest.TestCase):
         self.assertTrue(report['cudaCompute']['kernelReady'])
         self.assertNotIn('datasetReady', report)
         self.assertNotIn('freeVramGiB', report)
-
-    def test_qwen_rocm_uses_verified_bf16_device_and_checks_vram(self):
-        matrix = MagicMock()
-        matrix.__matmul__.return_value.sum.return_value.item.return_value = 4.0
-        torch = NS(
-            version=NS(hip='7.2', cuda=None), bfloat16=object(),
-            eye=Mock(return_value=matrix),
-            cuda=NS(is_available=lambda: True, device_count=lambda: 2,
-                    mem_get_info=lambda device: (1 if device == 'cuda:0' else 8 * 1024 ** 3, 0)),
-        )
-        self.assertEqual(qwen_compute(torch, 'cuda:0', True, 6), ('cuda:1', 'AMD ROCm'))
-        torch.eye.assert_called_once_with(4, device='cuda:1', dtype=torch.bfloat16)
-        with self.assertRaisesRegex(RuntimeError, '6 GiB'):
-            qwen_compute(torch, 'cuda:0', False, 6)
-        self.assertEqual(qwen_compute(torch, 'cuda:0', True, 12)[0], 'cpu')
-        torch.eye.side_effect = RuntimeError('BF16 kernel unavailable')
-        self.assertEqual(qwen_compute(torch, 'cuda:0', True, 6)[0], 'cpu')
 
     def test_generation_matrix_from_pascal_through_blackwell(self):
         # Official NVIDIA capabilities; name fallback is also tested with no CC.

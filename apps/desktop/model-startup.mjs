@@ -61,7 +61,7 @@ export async function startModelServices({
 }) {
   if (voiceFirst && voice) {
     // Keep return order stable (core, recognition, voice). Voice failure must
-    // still allow text; shutdown during voice warmup must not resurrect Qwen.
+    // still allow text; shutdown during voice warmup must not resurrect the language model.
     const voiced = (await Promise.allSettled([Promise.resolve().then(voice)]))[0];
     if (!shouldContinue())
       return [{ status: 'rejected', reason: new Error('Model startup cancelled') }, voiced];

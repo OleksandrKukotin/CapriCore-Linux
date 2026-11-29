@@ -19,10 +19,9 @@ another compatible voice pack** is an advanced option for an existing exported
 pack; it is not a destination folder picker and is not needed for Capri's voice.
 
 Chatterbox requires compatible NVIDIA CUDA hardware or one of the supported AMD ROCm GPUs on Windows 11
-(experimental); it does not support every AMD card. For compatible languages,
-**Hugging Face · Qwen3-TTS (CPU, BETA)** provides a separate CPU voice option using
-Capri's included reference. It needs additional system RAM and may synthesize slower
-than real time. See [speech requirements](../README.md#optional-speech-and-local-components)
+(experimental); it does not support every AMD card. Without one, the CPU voices
+work instead: **Kokoro 82M** for English and the **eSpeak NG system voice** for every
+speech language ([voice guide](desktop-voice.md)). See [speech requirements](../README.md#optional-speech-and-local-components)
 and [AMD voice compatibility](amd-voice.md). Text replies and microphone recognition remain available on other
 supported hardware. English Turbo and the shared multilingual model each contain
 about 3 GB of weights. Setup also budgets for the selected Python/GPU runtime,

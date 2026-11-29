@@ -76,12 +76,11 @@ export class ModelDeviceService {
     } catch {
       /* CPU/Automatic remain selectable; unsupported voice GPUs stay marked. */
     }
-    const qwen = model?.backend === 'qwen3-tts';
     const breeze = model?.backend === 'breeze-tts';
     const voiceProbes = breeze
       ? [Promise.resolve().then(() => this.breezeProbe(this.root))]
       : runtimes.map(({ python, env }) =>
-          Promise.resolve().then(() => this.voiceProbe(this.root, python, { env, qwen })),
+          Promise.resolve().then(() => this.voiceProbe(this.root, python, { env })),
         );
     const inventories = await Promise.allSettled([
       Promise.resolve().then(() => this.languageProbe(this.ollama)),

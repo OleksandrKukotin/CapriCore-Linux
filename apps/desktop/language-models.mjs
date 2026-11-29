@@ -11,11 +11,7 @@ import candidates from '../../config/multilingual-candidates.json' with { type: 
 import multilingual from '../../config/multilingual-runtime.json' with { type: 'json' };
 import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
 import { venvSitePackages } from '../../packages/runtime/src/host/python.mjs';
-import {
-  selectedVoiceModel,
-  voicePython,
-  qwenVoiceFilesInstalled,
-} from './voice-catalog-service.mjs';
+import { selectedVoiceModel, voicePython } from './voice-catalog-service.mjs';
 import {
   readVoiceSettings,
   readTrainingSettings,
@@ -43,7 +39,6 @@ export function speechModelsInstalled(root, language) {
       !existsSync(voicePython(root, model))
     )
       return false;
-    if (model.backend === 'qwen3-tts') return qwenVoiceFilesInstalled(root, root, model);
     if (model.backend === 'chatterbox-turbo') {
       const profile = JSON.parse(readFileSync(path.join(folder, 'voice-profile.json'), 'utf8'));
       const reference = profile.references?.neutral?.file;

@@ -315,7 +315,7 @@ function publicError(error, externalInference = false) {
   if (error.code === 'CAPRI_MODEL_NOT_READY')
     return Object.hasOwn(modelPreparationErrors, error.cause?.code)
       ? modelPreparationErrors[error.cause.code]
-      : 'The local model could not load. Free some memory or choose a smaller Qwen model, then try again.';
+      : 'The local model could not load. Free some memory or choose a smaller language model, then try again.';
   if (error.code === 'CONTEXT_COMPACTION_FAILED')
     return 'Conversation context could not be compacted. Your history is preserved. Try a larger model or clear the current context in settings.';
   if (error.name === 'TimeoutError') return 'Capri took too long to respond. You can try again.';

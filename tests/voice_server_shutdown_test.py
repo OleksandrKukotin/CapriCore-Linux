@@ -69,12 +69,11 @@ class VoiceShutdownTests(unittest.TestCase):
         fake_modules = {
             'torch': torch,
             'integrations.voice_training.dataset': module(ROOT=self.root, write_json=lambda *_: None),
-            'integrations.voice_runtime.model': module(settings=lambda: {'port': self.port, 'engine': 'fixture'}),
+            'integrations.voice_runtime.model': module(settings=lambda: {'port': self.port, 'engine': 'fixture', 'computeDevice': 'cpu'}),
             'integrations.voice_runtime.multilingual': module(VoicePool=Voice),
             'integrations.multilingual': module(LANGUAGES={'en': {'speech': True}}, MissingSpeechModel=type('MissingSpeechModel', (Exception,), {})),
             'integrations.voice_runtime.inference': module(VoiceCancelled=VoiceCancelled, check_cancelled=check_cancelled),
             'integrations.voice_runtime.failure': module(inference_failure=lambda _: {}),
-            'integrations.voice_runtime.catalog': module(selected_voice=lambda _: {'backend': 'qwen3-tts'}),
         }
         source = Path(os.environ.get('CAPRI_VOICE_SERVER_TEST_SOURCE', Path(__file__).resolve().parents[1] / 'integrations/voice_runtime/server.py'))
         spec = importlib.util.spec_from_file_location('integrations.voice_runtime.lifecycle_fixture', source)

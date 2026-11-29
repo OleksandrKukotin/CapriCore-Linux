@@ -34,7 +34,7 @@ without the desktop.
 ## Speech components
 
 Recognition and voice run as Python workers in private environments under
-`.runtime/` (`asr-venv`, `router-venv`, `voice-training-venv`, `qwen-tts-venv`).
+`.runtime/` (`asr-venv`, `router-venv`, `voice-training-venv`).
 Their interpreters are `.runtime/<name>/bin/python`. The Windows setup scripts that
 created these environments were removed; the recipe (pinned Python through `uv`,
 hash-locked `uv pip sync`, index isolation) is documented in

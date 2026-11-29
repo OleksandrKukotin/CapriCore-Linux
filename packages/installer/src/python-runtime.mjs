@@ -17,9 +17,6 @@ export const OWNED_VENVS = Object.freeze([
   'asr-venv',
   'router-venv',
   'voice-training-venv',
-  'qwen-tts-venv',
-  'qwen-tts-cuda-venv',
-  'qwen-tts-rocm-venv',
   'npu-openvino',
 ]);
 

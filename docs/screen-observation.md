@@ -54,7 +54,7 @@ node scripts/verify-screen-observation.mjs --real
 node scripts/verify-screen-capture.mjs
 ```
 
-The Electron tests capture only a generated owned window containing a red square and blue circle. They verify visible access, camera denial, actual selected-source streaming, description transfer into an ordinary chat, no PNG bytes in that chat, stop/release, hide revocation and source loss. The `--real` run uses actual local Qwen for the description and an isolated fake Gateway to inspect text transport; it does not call or modify the owner's shared session. Physical audio is muted and no physical microphone is recorded. Unit tests cover scene changes, rate limits, stale context, input priority, late-result cancellation and tool-free inference.
+The Electron tests capture only a generated owned window containing a red square and blue circle. They verify visible access, camera denial, actual selected-source streaming, description transfer into an ordinary chat, no PNG bytes in that chat, stop/release, hide revocation and source loss. The `--real` run uses the actual local model for the description and an isolated fake Gateway to inspect text transport; it does not call or modify the owner's shared session. Physical audio is muted and no physical microphone is recorded. Unit tests cover scene changes, rate limits, stale context, input priority, late-result cancellation and tool-free inference.
 
 Reports: `logs/screen-observation-verification.json`, `logs/screen-observation-real.json` and `logs/screen-observation-node-tests.txt`. Generated verification profiles are covered by `scripts/clean-cache.mjs`.
 
