@@ -1,6 +1,6 @@
 # Capri — Product Roadmap (Linux)
 
-Updated 2026-11-27 for **CapriCore-Linux**, based on upstream Capri 1.2.2.
+Updated 2026-11-29 for **CapriCore-Linux** 2.0.0-alpha.2, based on upstream Capri 1.2.2.
 
 This page says what Capri should become and how far each part is on Linux. The
 order of the next few tasks is in the [Linux roadmap](docs/linux/roadmap.md).
@@ -24,7 +24,8 @@ exists.
 
 ## Where Capri stands on Linux
 
-- **Desktop.** The Electron companion opens on Wayland (developed on sway) with
+- **Desktop.** The Electron companion opens on Wayland (developed on wlroots
+  compositors, also tested on KDE Plasma 6) with
   animation, teleports, mouth layers, dialogue, compact controls, tray and
   resource monitoring. It moves by its header; its transparent area still
   catches clicks, and resizing is off on Wayland. Out of her frame, Capri
@@ -36,11 +37,16 @@ exists.
   [Claude Code bridge](README.md#chat-through-claude-code-no-model-download).
   Memory recall needs `llama-server` plus the embedding model; without them it
   is switched off. Ordinary history and memory are not encrypted.
-- **Speech.** Setup is ported to Node with a uv-managed Python per component.
-  The recognition lock installs on Linux (CI proves it). The voice, router and
-  Qwen locks are still Windows builds, so voice does not install yet.
-- **Perception and actions.** Scoped file tools work. Screen capture works on
-  wlroots compositors through `grim`. App
+- **Speech.** Capri speaks on the CPU through two voices that need no Python:
+  the eSpeak NG system voice (every speech language, no download) and Kokoro
+  82M (natural English, about 2× real time on a laptop CPU). Both need the
+  `espeak-ng` package. Setup is ported to Node with a uv-managed Python per
+  component. The recognition lock installs on Linux (CI proves it). The
+  Chatterbox voice, router and Qwen locks are still Windows builds.
+  [Voice guide](docs/desktop-voice.md)
+- **Perception and actions.** Scoped file tools work. Screen snapshot and
+  observation work through `grim` on wlroots compositors and Spectacle on KDE
+  Plasma. App
   awareness, app actions (launch, browser drafts, text entry), call audio, the
   virtual camera and sandboxed user tools need a Linux backend.
 - **Scope.** The fork dropped upstream's side features to stay a companion:
@@ -57,14 +63,14 @@ exists.
 - **P1 — Core improvement:** the next user-facing capabilities.
 - **P2 — Expansion:** after dependencies and quality checks are ready.
 
-| Order         | Deliverable                                                                                                                                                                                                                                                                                                                                      | Exit condition                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Now · P0      | Finish the port basics: fast Claude Code chat, a usable Wayland window, installable speech locks, memory recall. [Linux roadmap](docs/linux/roadmap.md)                                                                                                                                                                                          | Chat, voice and recall work on the development machine from a clean checkout.                                                      |
-| Next · P0     | Measure long-chat stalls and move routine compaction out of the reply path. [CAP-07](#cap-07--measured-performance-improvements--ongoing-p0) · [CAP-12A](#cap-12a--responsive-context-compaction--p0)                                                                                                                                            | Local and API chat survive context pressure. Timings separate compaction from provider wait. History survives cancellation.        |
-| Then · P1     | Restore the Windows-era features with Linux backends, most-used first: app launch, screen capture, awareness, load control. [CAP-03](#cap-03--scoped-file-and-application-actions--p1) · [CAP-04](#cap-04--contextual-awareness-and-proactive-conversation--p1) · [CAP-05](#cap-05--optional-screen-and-webcam-perception--p1-screen--p2-webcam) | Each restored feature passes its own capability and privacy checks on wlroots, and its gap on GNOME/KDE is documented.             |
-| Then · P1     | Budgeted recall with free-form tags and memory controls. [CAP-12B](#cap-12b--tagged-long-term-memory--p1)                                                                                                                                                                                                                                        | Capri retrieves the right fact from a crowded category within a fixed prompt budget, with local indexing and per-provider sharing. |
-| Parallel · P0 | Make installing, updating and removing Capri on Linux ordinary. [CAP-14](#cap-14--public-repository-and-distribution--p0) · [CAP-15](#cap-15--install-and-first-run--p0) · [CAP-16](#cap-16--updates-recovery-and-removal--p0)                                                                                                                   | Install, first conversation, update and removal pass on a clean supported distribution without editing JSON.                       |
-| Later · P2    | Click/type computer agent, webcam, more speech backends, remote channels. [CAP-06A](#cap-06a--gpu-cpu-and-npu-voice-backends--p2) · [CAP-13](#cap-13--telegram-parity--p2)                                                                                                                                                                       | Each advertised device, workflow and channel passes its own checks.                                                                |
+| Order         | Deliverable                                                                                                                                                                                                                                                                                                                                               | Exit condition                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Now · P0      | Finish the port basics: fast Claude Code chat, a usable Wayland window, installable speech locks, memory recall. [Linux roadmap](docs/linux/roadmap.md)                                                                                                                                                                                                   | Chat, voice and recall work on the development machine from a clean checkout.                                                      |
+| Next · P0     | Measure long-chat stalls and move routine compaction out of the reply path. [CAP-07](#cap-07--measured-performance-improvements--ongoing-p0) · [CAP-12A](#cap-12a--responsive-context-compaction--p0)                                                                                                                                                     | Local and API chat survive context pressure. Timings separate compaction from provider wait. History survives cancellation.        |
+| Then · P1     | Restore the Windows-era features with Linux backends, most-used first: app launch, awareness, load control, screen capture on GNOME. [CAP-03](#cap-03--scoped-file-and-application-actions--p1) · [CAP-04](#cap-04--contextual-awareness-and-proactive-conversation--p1) · [CAP-05](#cap-05--optional-screen-and-webcam-perception--p1-screen--p2-webcam) | Each restored feature passes its own capability and privacy checks on wlroots, and its gap on GNOME/KDE is documented.             |
+| Then · P1     | Budgeted recall with free-form tags and memory controls. [CAP-12B](#cap-12b--tagged-long-term-memory--p1)                                                                                                                                                                                                                                                 | Capri retrieves the right fact from a crowded category within a fixed prompt budget, with local indexing and per-provider sharing. |
+| Parallel · P0 | Make installing, updating and removing Capri on Linux ordinary. [CAP-14](#cap-14--public-repository-and-distribution--p0) · [CAP-15](#cap-15--install-and-first-run--p0) · [CAP-16](#cap-16--updates-recovery-and-removal--p0)                                                                                                                            | Install, first conversation, update and removal pass on a clean supported distribution without editing JSON.                       |
+| Later · P2    | Click/type computer agent, webcam, more speech backends, remote channels. [CAP-06A](#cap-06a--gpu-cpu-and-npu-voice-backends--p2) · [CAP-13](#cap-13--telegram-parity--p2)                                                                                                                                                                                | Each advertised device, workflow and channel passes its own checks.                                                                |
 
 No item implies support for every compositor, GPU or language. Each advertised
 combination needs its own evidence.
@@ -72,8 +78,7 @@ combination needs its own evidence.
 ## CAP-01 — Optional voice effects · P1
 
 Configurable post-processing on voice playback. The DSP is platform-neutral
-JavaScript; it becomes usable on Linux once a voice installs (see the speech
-locks in the [Linux roadmap](docs/linux/roadmap.md#3-speech)).
+JavaScript, so it applies on Linux to the eSpeak NG and Kokoro voices.
 
 - [x] A clean preset plus subtle cybernetic, radio and holographic presets.
 - [x] Independent intensity, dry/wet, reverb, delay, filtering and glitch frequency.
@@ -147,7 +152,9 @@ Capri currently has nothing to react to. **Needs a Linux backend.**
 Planned sources: `ext-idle-notify-v1` for idle/return,
 `zwlr_foreign_toplevel_manager_v1` for app and fullscreen changes on wlroots,
 systemd-logind for lock/unlock, sleep and shutdown, and MPRIS for media.
-GNOME and KDE do not expose foreign-toplevel; document that gap.
+GNOME and KDE do not expose foreign-toplevel; KDE would need its own source,
+such as KWin's window-management interfaces. Until a backend exists, enabling
+Initiative reports "App awareness could not start".
 
 - [ ] An event pipeline for app/window changes, media, idle/return, lock/unlock, sleep/resume and shutdown. **Needs a Linux backend.**
 - [x] Prefer events over sending screenshots. Use vision only when an event needs it and permission exists.
@@ -173,11 +180,12 @@ settings without separate permission.
 
 The picker, preview, question flow, bounded observation leases, change
 detection, revocation and provenance handling are platform-neutral and kept.
-The frame source was Windows-only. **Needs a Linux backend:** wlr-screencopy
-(`grim`) on wlroots, the ScreenCast portal elsewhere.
+The frame source was Windows-only. On Linux it is wlr-screencopy (`grim`) on
+wlroots and Spectacle on KDE Plasma; GNOME still needs the ScreenCast portal.
 
 - [x] A Linux frame source for one-shot and bounded observation: `grim` on wlroots, monitors only.
-- [ ] The ScreenCast portal for GNOME and KDE, reusing the portal's own picker.
+- [x] KDE Plasma: Spectacle captures the workspace in the background and Capri crops the selected monitor. Mixed monitor scale factors are untested.
+- [ ] The ScreenCast portal for GNOME, reusing the portal's own picker.
 - [x] Explicit choices: one-shot screenshot, selected window or monitor, bounded continuous mode.
 - [x] Capture time and source travel with each observation; stale or unreadable images are reported as such.
 - [x] Frames are ephemeral by default; saving needs a separate choice.
@@ -223,7 +231,9 @@ Shares the speech adapter contract with [CAP-17](#cap-17--hugging-face-model-and
 CAP-06A owns device execution and preserving the trained Capri voice; CAP-17
 supplies Hub packages, other model families and per-language selection.
 
-**State on Linux.** Chatterbox voice needs the CUDA or ROCm voice locks
+**State on Linux.** eSpeak NG and Kokoro 82M run on the CPU in Node, with no
+Python worker; Kokoro uses ONNX Runtime (`onnxruntime-node`). Chatterbox voice
+needs the CUDA or ROCm voice locks
 recompiled for `x86_64-manylinux_2_28`. Accelerated Qwen pins `win_amd64`
 wheels and reports unavailable. The Qwen3-TTS CPU beta needs its lock
 recompiled. The NPU (OpenVINO) setup is not ported. Linux helps here: ROCm and
@@ -333,7 +343,8 @@ direction are documented, and every step passes its checks.
 - [ ] Long conversations, repeated messages, simultaneous channel input and partial tool completion without duplicate actions or stale audio.
 - [x] Wayland: out of her frame only Capri's shape and reply catch clicks, and she roams and teleports again (layer-shell overlay, `capri-overlay embed`).
 - [ ] Wayland window behavior: resizing, multiple monitors, fractional scaling, fullscreen apps and off-screen recovery. The window already moves by its header. [Linux roadmap](docs/linux/roadmap.md#2-companion-window-on-wayland)
-- [ ] Test at least sway and one of GNOME or KDE; record what each compositor allows.
+- [x] Roaming, dragging and screen capture tested on labwc (wlroots) and KDE Plasma 6. KWin sends empty `display-metrics-changed` events, which Capri ignores.
+- [ ] Test GNOME; record what each compositor allows, including window behavior on KDE.
 - [ ] Readable subtitles, usable history, consistent keyboard navigation and screen-reader access where supported (AT-SPI).
 - [ ] Reduced motion, independent glitch intensity, high-contrast text and separate speech/effect volume.
 - [ ] Clear recovery messages and optional redacted diagnostic exports. No secrets, private prompts or screenshots in routine logs.
@@ -506,7 +517,8 @@ or KWallet). [Implementation plan](docs/plans/hugging-face-integration.md)
 - [ ] **CAP-17C — Linux check.** Import, select and chat with a Hub GGUF model end to end on Linux with Vulkan, then CUDA and ROCm builds of `llama-server`.
 - [ ] **CAP-17C — Broader qualification.** Templates, context, tools, vision, switching and recovery for each advertised architecture and quantization.
 - [ ] **CAP-17D — Voice adapters on Linux.** Per-language Chatterbox Turbo, multilingual Chatterbox and Qwen3-TTS CPU adapters, and English Turbo training with audition and rollback. The code exists; it installs once the voice locks are rebuilt for Linux.
-- [ ] **CAP-17D — Broader voice qualification.** Language and device quality and latency; evaluate families such as Kokoro; training recipes only for compatible architectures.
+- [x] **CAP-17D — CPU voices without Python.** The eSpeak NG system voice and Kokoro 82M · Heart (English) through ONNX Runtime in Node.
+- [ ] **CAP-17D — Broader voice qualification.** Language and device quality and latency; more Kokoro voices and languages; training recipes only for compatible architectures.
 - [x] **CAP-17E — Hub access and cloud preset.** Optional gated/private Hub access and a Hugging Face Inference Providers OpenAI-compatible preset.
 - [ ] **CAP-17E — More backends.** HF cloud TTS and an approved local Transformers adapter, with explicit data-sharing choices.
 - [ ] **CAP-17F — Qualification.** Each advertised model, language and device combination, plus clean setup, update, repair, cancellation, offline use and removal.
