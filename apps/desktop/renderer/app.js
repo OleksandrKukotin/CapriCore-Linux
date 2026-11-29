@@ -443,6 +443,40 @@ const guide = new GuideOverlay({
 confirmDialog.dialog.addEventListener('close', () => guide.maybeStart());
 const avatarDetachButton = document.getElementById('avatar-detach');
 let avatarDetachPhase = 'attached';
+// The visible part of the window when it is compact; Capri returns by being dropped on it.
+let windowFootprint;
+let lastPointer = null;
+// Main reads where the pointer entered this window after a drag on Wayland,
+// which is how it learns the window's position there (main/window-origin.mjs).
+for (const type of ['pointerover', 'pointermove'])
+  addEventListener(
+    type,
+    (event) => {
+      lastPointer = { x: event.clientX, y: event.clientY, at: Date.now() };
+    },
+    { capture: true, passive: true },
+  );
+globalThis.capriPointer = () => lastPointer;
+
+/** Outline where Capri can be dropped to return, while she is dragged. */
+function showAvatarDropTarget(visible) {
+  let target = document.getElementById('avatar-drop-target');
+  if (!target) {
+    target = document.createElement('div');
+    target.id = 'avatar-drop-target';
+    target.setAttribute('aria-hidden', 'true');
+    document.body.append(target);
+  }
+  const area = windowFootprint ?? { x: 0, y: 0, width: innerWidth, height: innerHeight };
+  for (const [name, value] of [
+    ['left', area.x],
+    ['top', area.y],
+    ['width', area.width],
+    ['height', area.height],
+  ])
+    target.style[name] = value + 'px';
+  target.hidden = !visible;
+}
 let avatarDetachPending = false;
 let desktopCue;
 let desktopStatus;
@@ -2395,6 +2429,10 @@ function onEvent(event) {
       headpat.react(elements.sprite, renderedFrame?.id, event.tone);
     return;
   }
+  if (event.type === 'avatar.dragging') {
+    showAvatarDropTarget(event.dragging === true);
+    return;
+  }
   if (event.type === 'avatar.detach') {
     replyVisibility.hold('detached', false);
     updateAvatarDetachPhase(event.phase);
@@ -3159,6 +3197,7 @@ function publishRegions() {
     enabled: false,
   };
   const replyMotion = replyChangePending && !modal && !replyMotionPreference.matches;
+  windowFootprint = footprint;
   api.setRegions({ controls, sprite, footprint, replyCollapsed, replyMotion }).catch(() => {});
 }
 
@@ -3552,7 +3591,9 @@ try {
   memoryHUD.configure(snapshot.companion);
   signalFx.configure(snapshot.companion);
   companionPanel.show(snapshot.companion);
-  companionPanel.setWindowPlacement(snapshot.windowSettings?.placement !== false);
+  companionPanel.setWindowPlacement(
+    (snapshot.windowSettings?.avatarPlacement ?? snapshot.windowSettings?.placement) !== false,
+  );
   wakeFeedback.configure(snapshot.companion, () => api.wakeAudio());
   backend = snapshot.backend;
   activeTurnId = snapshot.activeTurnId;

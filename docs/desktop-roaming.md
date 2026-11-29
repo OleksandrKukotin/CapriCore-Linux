@@ -6,6 +6,13 @@ Open **Settings → Avatar interaction → Desktop roaming**.
 - **Time between moves** selects a minimum interval from 30 seconds to 30 minutes. The default is two minutes. Actual pauses vary by up to 20% so movement feels less mechanical.
 - **Roaming monitors** controls where Capri can go. **Current or observed monitor** keeps the existing behavior. **Any monitor** picks another connected monitor when one is available. **Monitor with the pointer** uses the monitor where your pointer is when the next move is due.
 
+On native Wayland, Capri leaves her frame through a layer-shell overlay: build
+it once with `npm run overlay:build` (needs Rust). KDE Plasma and wlroots
+compositors such as labwc, sway and Hyprland support it; on GNOME, or without
+the overlay, roaming is unavailable. Drop Capri on the main window to bring her
+home; its visible part glows while you drag her. Perching on other windows is
+not available on Linux yet.
+
 Roaming uses desktop geometry without capturing the screen or calling a model.
 With screen observation enabled, Capri can also perch on windows covered by the
 existing screen access grant.

@@ -3863,3 +3863,33 @@ body[data-window-resizable] .window-resize {
 :root[data-window-placement='compositor'] .window-resize {
   display: none;
 }
+
+/* Where Capri returns when dropped, shown while she is dragged. */
+#avatar-drop-target {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  box-shadow:
+    0 0 14px var(--cyan),
+    inset 0 0 14px var(--cyan);
+  pointer-events: none;
+  animation: avatar-drop-pulse 900ms ease-in-out infinite alternate;
+}
+#avatar-drop-target[hidden] {
+  display: none;
+}
+@keyframes avatar-drop-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #avatar-drop-target {
+    animation: none;
+  }
+}

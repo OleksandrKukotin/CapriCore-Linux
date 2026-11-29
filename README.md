@@ -10,17 +10,17 @@ Capri is a Linux AI desktop companion powered by OpenClaw. Run a bundled local m
 
 ### Linux status
 
-| Area                                                                                                      | Status                                                                                                                                                                                             |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Text chat through an API connection, including [Claude Code](#chat-through-claude-code-no-model-download) | Works from source; no local model needed                                                                                                                                                           |
-| Local models through llama.cpp                                                                            | Works from source with a system `llama-server`                                                                                                                                                     |
-| Memory recall                                                                                             | Needs `llama-server` and the embedding model; switched off automatically without them                                                                                                              |
-| Hardware probe, VRAM/GPU load, CPU temperature, process load                                              | Works (DRM sysfs, hwmon, `/proc`)                                                                                                                                                                  |
-| Desktop window                                                                                            | Opens and is clickable on Wayland and moves by its header. Its transparent area also catches clicks; resizing, roaming and teleports are off on Wayland                                            |
-| Native avatar overlay                                                                                     | Rust layer-shell surface in [`apps/overlay`](apps/overlay)                                                                                                                                         |
-| Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router, voice and Qwen locks must be recompiled for Linux first. Accelerated Qwen voice is unavailable |
-| Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled ([details](docs/screen-observation.md#on-linux))              |
-| App actions (launch, browser drafts), awareness, call audio, virtual camera, tool sandbox                 | Not ported yet: these report "not available on Linux yet"                                                                                                                                          |
+| Area                                                                                                      | Status                                                                                                                                                                                                                                              |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text chat through an API connection, including [Claude Code](#chat-through-claude-code-no-model-download) | Works from source; no local model needed                                                                                                                                                                                                            |
+| Local models through llama.cpp                                                                            | Works from source with a system `llama-server`                                                                                                                                                                                                      |
+| Memory recall                                                                                             | Needs `llama-server` and the embedding model; switched off automatically without them                                                                                                                                                               |
+| Hardware probe, VRAM/GPU load, CPU temperature, process load                                              | Works (DRM sysfs, hwmon, `/proc`)                                                                                                                                                                                                                   |
+| Desktop window                                                                                            | Opens and is clickable on Wayland and moves by its header. Its transparent area also catches clicks; resizing is off on Wayland                                                                                                                     |
+| Native avatar overlay                                                                                     | Out of her frame, Capri roams, teleports and takes headpats on a Rust layer-shell surface ([`apps/overlay`](apps/overlay), `npm run overlay:build`): KDE Plasma and wlroots compositors. GNOME has no layer-shell, so she stays in the window there |
+| Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router, voice and Qwen locks must be recompiled for Linux first. Accelerated Qwen voice is unavailable                                                  |
+| Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled ([details](docs/screen-observation.md#on-linux))                                                               |
+| App actions (launch, browser drafts), awareness, call audio, virtual camera, tool sandbox                 | Not ported yet: these report "not available on Linux yet"                                                                                                                                                                                           |
 
 ## Changes in this fork
 
@@ -53,8 +53,9 @@ Requirements: an x86-64 Linux desktop and Node.js 24.x with npm. For local model
 memory recall you also need [llama.cpp](https://github.com/ggml-org/llama.cpp)'s
 `llama-server`. On Arch: `pacman -S llama-cpp` plus a GPU backend such as `ggml-vulkan`,
 `ggml-cuda` or `ggml-hip`. Put `llama-server` on `PATH` or set `CAPRI_LLAMA_PATH`.
-Optional: `uv` for speech components and a keyring service
-(GNOME Keyring or KWallet) if you want to save API keys.
+Optional: `uv` for speech components, a keyring service
+(GNOME Keyring or KWallet) if you want to save API keys, and Rust
+(`cargo`) for roaming on Wayland: run `npm run overlay:build` once.
 
 ```sh
 node --version   # v24.x
@@ -253,7 +254,7 @@ alone is about 1 GiB with its models, and a GPU voice 6–9 GiB.
 
 ## Use and development
 
-`npm run desktop` opens the desktop companion. Enter sends; Shift+Enter adds a line. On Windows the header and sprite could be dragged; on Wayland, moving the window is not implemented yet. The diamond toggles signal core. The menu contains languages, audio, appearance and permissions. Interface language is independent of conversation, recognition and voice. Camera support is not implemented. [Desktop guide](docs/desktop.md), [languages](docs/languages.md).
+`npm run desktop` opens the desktop companion. Enter sends; Shift+Enter adds a line. On Wayland the compositor moves the window by its header, and Capri leaves her frame through the layer-shell overlay. The diamond toggles signal core. The menu contains languages, audio, appearance and permissions. Interface language is independent of conversation, recognition and voice. Camera support is not implemented. [Desktop guide](docs/desktop.md), [languages](docs/languages.md).
 
 ```sh
 npm run check

@@ -498,7 +498,7 @@ export class CompanionPanel {
     this.get('wake-play').onclick = () => void this.playWakePreview();
     this.roamingControls = () => {
       const control = this.get('avatar-roam-interval');
-      // Roaming moves the window, which a Wayland client cannot do.
+      // Roaming needs window placement, or the layer-shell overlay on Wayland.
       const placement = this.windowPlacement !== false;
       this.get('avatar-roaming').disabled = !placement;
       this.get('avatar-roaming-unavailable').hidden = placement;
