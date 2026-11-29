@@ -53,9 +53,16 @@ Requirements: an x86-64 Linux desktop and Node.js 24.x with npm. For local model
 memory recall you also need [llama.cpp](https://github.com/ggml-org/llama.cpp)'s
 `llama-server`. On Arch: `pacman -S llama-cpp` plus a GPU backend such as `ggml-vulkan`,
 `ggml-cuda` or `ggml-hip`. Put `llama-server` on `PATH` or set `CAPRI_LLAMA_PATH`.
-Optional: `uv` for speech components, a keyring service
-(GNOME Keyring or KWallet) if you want to save API keys, and Rust
-(`cargo`) for roaming on Wayland: run `npm run overlay:build` once.
+Optional: `espeak-ng` for the eSpeak NG and Kokoro voices (`pacman -S espeak-ng`), `uv`
+for the Python speech components, a keyring service (GNOME Keyring or KWallet) if you want
+to save API keys, and Rust (`cargo`) for roaming on Wayland: run `npm run overlay:build`
+once.
+
+Node.js must be **24.x**: with a newer one, `npm ci` stops with
+`npm error notsup Not compatible with your version of node/npm`. Rolling distributions such as Arch ship a newer `nodejs`, so install 24
+with [`fnm`](https://github.com/Schniz/fnm) or [`nvm`](https://github.com/nvm-sh/nvm)
+(`fnm install 24 && fnm use 24`), or unpack the
+[official tarball](https://nodejs.org/dist/v24.22.1/) and put its `bin` first on `PATH`.
 
 ```sh
 node --version   # v24.x
@@ -73,7 +80,8 @@ memory embedding model; allow several GB of disk space.
 The source tree includes the reviewed Capri sprites and animations, plus a procedural
 fallback avatar. [Detailed setup](docs/installation.md).
 
-Update with `git pull` and `npm ci`, then restart Capri.
+Update with `git pull` and `npm ci`, then restart Capri. Always run `npm ci` after
+pulling: updates can add dependencies, such as `onnxruntime-node` for the Kokoro voice.
 
 ### Chat through Claude Code (no model download)
 
