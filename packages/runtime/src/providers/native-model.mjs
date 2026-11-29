@@ -137,8 +137,8 @@ export async function ensureNativeLanguageModel(
     !existing.capabilities?.includes('thinking')
   )
     throw new Error(
-      'The local Qwen alias must use its native chat template with thinking and tools.',
+      'The local model alias must use its native chat template with thinking and tools.',
     );
   if (definition.files['mmproj.gguf'] && !existing.capabilities.includes('vision'))
-    throw new Error('Native Qwen lost its upstream vision projector');
+    throw new Error('The local model alias lost its upstream vision projector');
 }

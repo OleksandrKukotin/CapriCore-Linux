@@ -21,13 +21,22 @@ import { startLlama } from '../../packages/runtime/src/providers/services.mjs';
 import { LlamaModelStore } from '../../packages/runtime/src/providers/llama-model-store.mjs';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
 import { request } from '../../packages/runtime/src/http.mjs';
-import estimates from '../../config/qwen-download-sizes.json' with { type: 'json' };
+import pinned from '../../config/llama-models.json' with { type: 'json' };
 import { contextChoicesFor } from '../../packages/runtime/src/config/context-policy.mjs';
 import {
   HF_DRAFT_CHAT_ERROR,
   validateImportedProfile,
 } from '../../packages/runtime/src/hardware/imported-model.mjs';
 import languages from '../shared/languages.json' with { type: 'json' };
+/** Weights plus vision projector, as pinned in the bundled catalog. */
+function downloadBytes(model) {
+  const spec = pinned[model];
+  if (!spec) return undefined;
+  if (spec.nativeModel) return spec.nativeModel.bytes + (spec.extraProjector?.bytes ?? 0);
+  return spec.layers
+    .filter(({ mediaType }) => /\.(?:model|projector)$/.test(mediaType))
+    .reduce((sum, { size }) => sum + size, 0);
+}
 export class ModelService {
   constructor({
     rt,
@@ -137,7 +146,7 @@ export class ModelService {
             ),
           installed: Boolean(downloaded),
           upstreamInstalled: Boolean(upstream),
-          sizeBytes: actualSize ?? profile.sizeBytes ?? estimates.models[profile.model],
+          sizeBytes: actualSize ?? profile.sizeBytes ?? downloadBytes(profile.model),
           sizeEstimated: actualSize === null,
           configured: this.config.model === profile.alias,
           active:

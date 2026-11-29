@@ -9,8 +9,8 @@ const { createOllamaStreamFn, buildAssistantMessage } = await import(
   '../node_modules/openclaw/dist/stream.runtime-DVVOeOOt.mjs'
 );
 const model = {
-  id: 'capri-qwen3.5:9b',
-  name: 'Capri Qwen',
+  id: 'gemma4:e4b',
+  name: 'Capri Gemma',
   input: ['text'],
   provider: 'ollama',
   api: 'ollama',

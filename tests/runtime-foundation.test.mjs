@@ -280,12 +280,12 @@ test('portable settings merge a private override without editing public defaults
   const directory = folder();
   writeJsonAtomic(path.join(directory, 'core.json'), defaults);
   writeJsonAtomic(path.join(directory, 'core.local.json'), {
-    model: 'capri-qwen3.5:4b',
+    model: 'gemma4:e4b',
     generation: { temperature: 0.6 },
     cpuThreads: 2,
   });
   const result = loadCoreSettings(directory);
-  assert.equal(result.model, 'capri-qwen3.5:4b');
+  assert.equal(result.model, 'gemma4:e4b');
   assert.equal(result.generation.temperature, 0.6);
   assert.equal(result.generation.repeat_last_n, defaults.generation.repeat_last_n);
   assert.deepEqual(JSON.parse(readFileSync(path.join(directory, 'core.json'), 'utf8')), defaults);

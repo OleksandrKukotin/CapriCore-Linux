@@ -101,7 +101,7 @@ test('Ollama cache aliases are read in place and unsupported Ministral weights a
   const sha = 'a'.repeat(64);
   const blob = path.join(store.blobs, 'sha256-' + sha);
   writeFileSync(blob, 'GGUF fixture');
-  for (const id of ['qwen3.5:2b', 'bge-m3:latest', 'ministral-3:3b']) {
+  for (const id of ['gemma4:e4b', 'bge-m3:latest', 'ministral-3:3b']) {
     const file = store.manifest(id);
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(
@@ -113,23 +113,23 @@ test('Ollama cache aliases are read in place and unsupported Ministral weights a
       }),
     );
   }
-  assert.equal(store.get('capri-qwen3.5:2b').files[0].file, blob);
+  assert.equal(store.get('gemma4:e4b').files[0].file, blob);
   assert.equal(store.get('capri-embed:latest').embedding, true);
   assert.throws(() => store.get('ministral-3:3b'), /missing or incomplete/);
-  await store.pull('qwen3.5:2b', {
+  await store.pull('gemma4:e4b', {
     fetchImpl: () => assert.fail('Do not redownload installed weights'),
   });
-  assert.ok(store.list().some((item) => item.name === 'capri-qwen3.5:2b'));
+  assert.ok(store.list().some((item) => item.name === 'gemma4:e4b'));
   assert.throws(() => store.get('../private'), /Invalid local model name/);
 });
 
-test('a Qwen registry outage preserves the DNS diagnosis after all four retries', async (t) => {
+test('a registry outage preserves the DNS diagnosis after all four retries', async (t) => {
   const root = mkdtempSync(path.join(tmpdir(), 'capri-registry-dns-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const store = new LlamaModelStore(root);
   let attempts = 0;
   await assert.rejects(
-    store.pull('qwen3.5:9b', {
+    store.pull('gemma4:12b', {
       fetchImpl: async () => {
         attempts++;
         throw new Error('private upstream URL', { cause: { code: 'ENOTFOUND' } });
@@ -149,8 +149,8 @@ test('an Ollama v2 Capri model alias reuses local GGUF files after switching eng
   const root = mkdtempSync(path.join(tmpdir(), 'capri-llama-v2-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const store = new LlamaModelStore(root);
-  const alias = 'capri-qwen3.5:2b';
-  const folder = path.join(root, 'data/models/manifests-v2/ollama.com/library/capri-qwen3.5');
+  const alias = 'capri-companion:2b';
+  const folder = path.join(root, 'data/models/manifests-v2/ollama.com/library/capri-companion');
   const digest = 'a'.repeat(64);
   const file = path.join(store.blobs, 'sha256-' + digest);
   mkdirSync(folder, { recursive: true });

@@ -1,77 +1,15 @@
 {
-  "qwen3.5:0.8b": {
+  "gemma3:1b": {
     "layers": [
       {
-        "mediaType": "application/vnd.ollama.image.projector",
-        "digest": "sha256:5ba2eb9bf28c5b5ff7a705f07bd9269f0f2dbd6cb2b4c46d5f98ed8d15d18883",
-        "size": 207346304
-      },
-      {
         "mediaType": "application/vnd.ollama.image.model",
-        "digest": "sha256:889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f",
-        "size": 811843520
+        "digest": "sha256:2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef",
+        "size": 806058400
       },
       {
         "mediaType": "application/vnd.ollama.image.license",
-        "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
-        "size": 11343
-      }
-    ]
-  },
-  "qwen3.5:2b": {
-    "layers": [
-      {
-        "mediaType": "application/vnd.ollama.image.projector",
-        "digest": "sha256:5ddf560e34046fd958b2576324f2a9b57d70f297afe6526958d60a23f3bfc20b",
-        "size": 671372768
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.model",
-        "digest": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
-        "size": 2012012448
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.license",
-        "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
-        "size": 11343
-      }
-    ]
-  },
-  "qwen3.5:4b": {
-    "layers": [
-      {
-        "mediaType": "application/vnd.ollama.image.projector",
-        "digest": "sha256:e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
-        "size": 675569120
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.model",
-        "digest": "sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
-        "size": 2648593216
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.license",
-        "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
-        "size": 11343
-      }
-    ]
-  },
-  "qwen3.5:9b": {
-    "layers": [
-      {
-        "mediaType": "application/vnd.ollama.image.projector",
-        "digest": "sha256:f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
-        "size": 921704832
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.model",
-        "digest": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
-        "size": 5629109120
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.license",
-        "digest": "sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
-        "size": 11343
+        "digest": "sha256:dd084c7d92a3c1c14cc09ae77153b903fd2024b64a100a0cc8ec9316063d2dbc",
+        "size": 8432
       }
     ]
   },
@@ -115,6 +53,44 @@
         "mediaType": "application/vnd.ollama.image.license",
         "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
         "size": 11355
+      }
+    ]
+  },
+  "gemma4:e4b": {
+    "layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "size": 5493439296
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.projector",
+        "digest": "sha256:4cb21b935cd7e79daed76f3154e82f2f160ad7a9d8d22cb5f14c7b93d5fb38ba",
+        "size": 991552256
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2",
+        "size": 11355
+      }
+    ]
+  },
+  "gemma4:12b": {
+    "layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391",
+        "size": 7381383680
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.projector",
+        "digest": "sha256:0cb0cd0a5c499d92942caa22fe5abb98f6e8874868d590e2b094ece4ac8e6d28",
+        "size": 175115616
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "size": 10174
       }
     ]
   },

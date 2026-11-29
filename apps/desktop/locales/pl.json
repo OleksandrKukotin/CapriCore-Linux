@@ -204,7 +204,6 @@
     "Checking speech components…": "Sprawdzanie komponentów mowy...",
     "Checking voice files…": "Sprawdzanie plików głosu…",
     "Choom, your reminder: {text}": "Choom, Twoje przypomnienie: {text}",
-    "Choose Qwen model": "Wybierz model Qwen",
     "Choose a Qwen model for this PC.": "Wybierz model Qwen dla tego komputera.",
     "Choose a folder Capri may read": "Wybierz folder, który Capri może czytać",
     "Choose a folder…": "Wybierz folder…",
@@ -644,8 +643,6 @@
     "Quiet hours start (0–23)": "Początek godzin ciszy (0–23)",
     "Quit Capri?": "Zakończyć Capri?",
     "Quit and unload models": "Wyjście i rozładowanie modeli",
-    "Qwen model": "Model Qwen",
-    "Qwen model…": "Model Qwen…",
     "RECEIVING": "OBIERANIE",
     "REQUEST RECEIVED": "OBIJMIJONO",
     "Radio filtering": "Filtrowanie radiowe",
@@ -2460,7 +2457,9 @@
     "Vertical": "Pionowy",
     "Horizontal": "Poziomy",
     "I could not verify that YouTube opened. Check the page in the browser.": "Nie udało mi się potwierdzić, że YouTube się otworzył. Sprawdź stronę w przeglądarce.",
-    "No supported browser was found to open YouTube.": "Nie znaleziono obsługiwanej przeglądarki do otwarcia YouTube."
+    "No supported browser was found to open YouTube.": "Nie znaleziono obsługiwanej przeglądarki do otwarcia YouTube.",
+    "Language model…": "Model językowy…",
+    "Choose language model": "Wybierz model językowy"
   },
   "audit": {
     "sourceRevision": "d80aa25032f8f3882663423f7a4ae90fffdf5f26c0c834b6dace1bf6a7fb6ce3",

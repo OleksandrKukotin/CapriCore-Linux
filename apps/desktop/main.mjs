@@ -5183,7 +5183,7 @@ async function initializeDesktop() {
         },
       },
       {
-        label: 'Qwen model…',
+        label: 'Language model…',
         click: () => {
           restoreCompanion();
           emit({ type: 'open-models' });

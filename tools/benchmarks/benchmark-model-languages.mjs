@@ -48,9 +48,11 @@ export function benchmarkSummary(corpus, results) {
     );
     return false;
   });
-  const models = MODEL_CHOICES.map(({ id, model }) => {
+  // Models added after the last run stay unmeasured and get no language picks.
+  const measuredChoices = MODEL_CHOICES.filter(({ id }) => Object.hasOwn(results.models, id));
+  const models = measuredChoices.map(({ id, model }) => {
     const tested = results.models[id];
-    assert.equal(tested?.tag, model, 'Missing benchmark model ' + id);
+    assert.equal(tested?.tag, model, 'Benchmark model changed: ' + id);
     assert.match(tested.digest, /^[a-f0-9]{64}$/i);
     assert.equal(typeof tested.quantization, 'string');
     return { id, tag: model, digest: tested.digest, quantization: tested.quantization };
@@ -73,16 +75,19 @@ export function benchmarkSummary(corpus, results) {
   }
   // Only recommend complete passes for the selected language. Use coverage
   // across the suite to break a tie between models that both passed it.
-  const ranked = MODEL_CHOICES.map((choice, index) => ({
-    choice,
-    index,
-    coverage: measured.filter(({ id }) => scores[id][index] === corpus.languages[id].length).length,
-  })).sort(
-    (a, b) =>
-      b.coverage - a.coverage ||
-      a.choice.recommendedVramGiB - b.choice.recommendedVramGiB ||
-      results.models[a.choice.id].bytes - results.models[b.choice.id].bytes,
-  );
+  const ranked = measuredChoices
+    .map((choice, index) => ({
+      choice,
+      index,
+      coverage: measured.filter(({ id }) => scores[id][index] === corpus.languages[id].length)
+        .length,
+    }))
+    .sort(
+      (a, b) =>
+        b.coverage - a.coverage ||
+        a.choice.recommendedVramGiB - b.choice.recommendedVramGiB ||
+        results.models[a.choice.id].bytes - results.models[b.choice.id].bytes,
+    );
   const recommendations = Object.fromEntries(
     measured
       .map(({ id }) => [

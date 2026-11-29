@@ -3,7 +3,19 @@
 Open **Settings → Language model**. The same choices are available on the hardware step of Installation Wizard.
 The menu is available after installation, including when the current core is offline.
 
-Choose Qwen3.5 0.8B, 2B, 4B or 9B, or **Ministral 3 3B (BETA)** and **Gemma 4 E2B (BETA)**. Their upstream capabilities are described in the [Ministral catalog](https://ollama.com/library/ministral-3:3b) and [Gemma catalog](https://ollama.com/library/gemma4:e2b).
+Choose one of four tiers, recommended from your hardware, or the optional **Gemma 4 E2B (BETA)**:
+
+| Tier     | Model          | Tools | Vision | Thinking |
+| -------- | -------------- | ----- | ------ | -------- |
+| minimal  | Gemma 3 1B     | no    | no     | no       |
+| balanced | Ministral 3 3B | yes   | yes    | no       |
+| desktop  | Gemma 4 E4B    | yes   | yes    | yes      |
+| quality  | Gemma 4 12B    | yes   | yes    | yes      |
+
+Their upstream capabilities are described in the [Gemma 3](https://ollama.com/library/gemma3),
+[Ministral 3](https://ollama.com/library/ministral-3) and [Gemma 4](https://ollama.com/library/gemma4)
+catalogs. Capri does not bundle Chinese chat models such as Qwen. A saved Qwen3.5 selection moves to the
+tier it occupied, and Settings asks you to prepare the new model before the next chat.
 
 The installer and Settings show up to two recommended models for the selected
 **conversation language** and the detected RAM and dedicated VRAM. Changing the
@@ -11,7 +23,9 @@ language preserves your model selection. The regular hardware guidance stays
 available for custom languages and combinations with insufficient evidence.
 
 The [benchmark results](../packages/runtime/src/hardware/model-language-benchmark.json) record the model
-digests and scores for six models across all 100 built-in conversation languages.
+digests and scores for the measured models across all 100 built-in conversation languages.
+Ministral 3 3B and Gemma 4 E2B are measured; Gemma 3 1B, Gemma 4 E4B and Gemma 4 12B have not
+been run yet, so they get no language recommendations until the benchmark is repeated.
 Each model answered two synthetic prompts per language on local Ollama, one about
 word meaning and one about a count that changes. A recommendation requires
 passing both prompts in that language. Ties favor models that passed both prompts
@@ -26,10 +40,8 @@ shows hardware-dependent RAM guidance, and recommends a profile based on detecte
 Each choice includes its model-file size in decimal GB (1 GB = 1,000,000,000 bytes).
 **Downloaded** marks weights present on disk, including Capri native aliases; it does
 not mean the model is currently loaded in RAM/VRAM. Downloaded sizes come from the
-local Ollama inventory. Missing sizes use **≈** estimates from the
-[official Qwen3.5 tag catalog](https://ollama.com/library/qwen3.5/tags), recorded in
-`config/qwen-download-sizes.json`. Upstream updates and backend variants can change
-the estimate. RAM/VRAM consumption is separate and depends on inference settings.
+local model inventory. Missing sizes use **≈** estimates from the pinned weights and
+vision projectors in `config/llama-models.json`. RAM/VRAM consumption is separate and depends on inference settings.
 If Ollama cannot be reached, the panel reports that downloaded state cannot be checked.
 Choices below the supported RAM threshold are disabled. GPU acceleration is selected
 by Ollama, not guaranteed by a model label; CPU inference remains slower for large models.
@@ -98,7 +110,7 @@ configuration preservation/rollback, stale-selection buttons and compact layout 
 language model. Run `node tools/verify/verify-models-layout.mjs` for screenshots.
 
 Local conversation compaction normally uses a structured model-generated summary.
-If a managed Capri/Qwen model produces an invalid summary, the compactor can recover
+If a bundled local model produces an invalid summary, the compactor can recover
 with bounded, role-labelled excerpts from the original conversation instead. The
 candidate still passes the native context-budget and quality checks, including the
 pending request and exact identifiers. Rejected generated prose is not reused.

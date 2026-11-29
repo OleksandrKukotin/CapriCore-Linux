@@ -26,7 +26,7 @@ While waiting for the name, up to three short prefixes per utterance can be chec
 
 Packet limits, capture tokens and utterance revisions bound memory and reject stale results. Stopping capture cancels queued work and invalidates in-flight results. Audio remains in RAM; partial speech is discarded on stop. The device opens only after the user enables the microphone. Permission is restricted to audio from the trusted companion main frame; camera access remains denied. Device enumeration does not open a stream, and explicitly chosen devices use exact IDs rather than silently switching to a different microphone.
 
-The command parser remains strict: Leave that, Copy that file, negations and quoted examples are not rewritten into screenshot requests. No Qwen pass guesses what the owner meant. Contextual decoding can still make mistakes, especially with noise or clipped consonants; synthetic checks do not establish accuracy for an individual microphone or accent. `decodingMethod: "greedy_search"` explicitly disables beam vocabulary biasing if evaluating another profile.
+The command parser remains strict: Leave that, Copy that file, negations and quoted examples are not rewritten into screenshot requests. No language-model pass guesses what the owner meant. Contextual decoding can still make mistakes, especially with noise or clipped consonants; synthetic checks do not establish accuracy for an individual microphone or accent. `decodingMethod: "greedy_search"` explicitly disables beam vocabulary biasing if evaluating another profile.
 
 ## Models and provenance
 
@@ -43,7 +43,7 @@ For repeatable command checks, run `powershell.exe -NoProfile -ExecutionPolicy B
 - `.runtime/asr-venv/Scripts/python.exe -m unittest discover -s tests -p '*asr*test.py' -v` checks silence, bounds, internal wake probes, resumed-speech invalidation, cancellation and failure without weaker fallback.
 - `.runtime/asr-venv/Scripts/python.exe scripts/verify-asr.py` uses a public reference with an inserted one-second hesitation. Report: `logs/asr-en-verification.json`.
 - `npm run verify:microphone` checks real CPU ASR, AudioWorklet, IPC, final-only UI, shared-session delivery and device release using Electron's fake microphone and isolated history.
-- `npm run verify:wake` checks the name, feedback and expansion from core with generated/public audio. It never uses the owner's physical microphone or Qwen.
+- `npm run verify:wake` checks the name, feedback and expansion from core with generated/public audio. It never uses the owner's physical microphone or the language model.
 - `npm run verify:audio-inputs` checks device selection and persistence in an isolated profile.
 
 In one Windows CPU benchmark, the public 6.6-second English reference with a one-second inserted pause decoded in about 0.30 seconds after VAD endpointing. This excludes waiting for the end-of-speech pause and downstream reply generation. A small fixture does not establish word-error rate or guarantee latency for arbitrary voices, accents, noise or longer turns.

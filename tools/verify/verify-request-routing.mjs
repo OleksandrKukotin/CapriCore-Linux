@@ -1,4 +1,4 @@
-/** Real classifier -> Gateway -> Qwen -> selected voice, in disposable sessions. */
+/** Real classifier -> Gateway -> local model -> selected voice, in disposable sessions. */
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
@@ -51,7 +51,7 @@ const before = await digest();
 const report = {
   timestamp: new Date().toISOString(),
   realCpuClassifier: true,
-  realQwen: true,
+  realLocalModel: true,
   realSelectedVoice: true,
   conditions:
     'Two paired fresh-session dialogue probes, alternating order; the first pair can include unprimed system-prefix work. Then sequential fast/normal turns in one session. Audio readiness before renderer playback. Owner data excluded.',

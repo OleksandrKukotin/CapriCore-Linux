@@ -172,8 +172,8 @@ export class CompanionPanel {
           </section>
         </section>
         <section data-companion-tab="settings" class="settings-stack" hidden>
-          <section class="settings-card" data-companion-group="Qwen model">
-          <h3>Qwen model</h3><div class="settings-actions"><button type="button" id="companion-models">Choose Qwen model</button></div>
+          <section class="settings-card" data-companion-group="Language model">
+          <h3>Language model</h3><div class="settings-actions"><button type="button" id="companion-models">Choose language model</button></div>
           </section>
           <section class="settings-card" data-companion-group="Updates">
           <h3>Updates</h3><div class="settings-actions"><button type="button" id="companion-updates">Check for updates</button></div>

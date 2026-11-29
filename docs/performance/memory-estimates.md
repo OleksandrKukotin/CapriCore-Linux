@@ -5,6 +5,22 @@ ranges for normal resident operation with the selected components enabled, not
 download sizes, Windows commit limits or peak loading allocations. Speech still
 starts disabled. Loading, long audio and image processing may peak higher.
 
+## Current text models
+
+Capri's bundled text models changed after this calibration: the Qwen3.5 rows below
+describe the old tiers and stay as the record of that run. The current figures in
+`config/memory-estimates.json` come from one llama.cpp measurement and file sizes:
+
+| Model            | Basis                                                                       |
+| ---------------- | --------------------------------------------------------------------------- |
+| Gemma 4 E2B      | Measured: 2.9 GiB VRAM, 2.4 GiB RSS at 32K on an RX 9070 (llama.cpp b12317) |
+| Gemma 4 E4B, 12B | Scaled from Gemma 4 E2B by weight and projector size; not measured          |
+| Gemma 3 1B       | Carried over from the similarly sized Qwen3.5 0.8B range; not measured      |
+| Ministral 3 3B   | Unchanged from its earlier estimate                                         |
+
+Llama.cpp keeps Gemma 4's per-layer embeddings in system RAM, which is why its
+VRAM use is well below its download size.
+
 ## Calibration
 
 Separate local processes used cached pinned models, one conversation at 32K,
@@ -50,9 +66,10 @@ resident consumption. Other unmeasured model/recognition ranges remain conservat
 - Native labels preserve tenths of a GiB. The previous integer overload rounded
   values such as 6.7–14.8 into 7.0–15.0, including the remaining-memory figures.
 
-For example, Qwen 9B with Russian recognition/voice and the CPU classifier, on a
-12 GiB card with 10.5 GiB free, estimates **6.7–14.8 GiB RAM** and
-**7.6–9.8 GiB VRAM**. That includes CPU acoustic decoding at the upper bound;
+For example, Gemma 4 E4B with recognition, voice and the CPU classifier, on a
+12 GiB card with 10.5 GiB free, estimates **8.9–17.5 GiB RAM** and
+**6.1–8.8 GiB VRAM**. With Qwen 9B, the same setup estimated 6.7–14.8 GiB RAM and
+7.6–9.8 GiB VRAM. That includes CPU acoustic decoding at the upper bound;
 it no longer adds a full 12 GiB CPU model simply because of a small GPU shortage.
 Profile hardware recommendations are unchanged and remain distinct from a memory
 consumption estimate.

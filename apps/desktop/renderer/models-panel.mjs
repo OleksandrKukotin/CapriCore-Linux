@@ -191,7 +191,7 @@ export class ModelsPanel {
       .map((id) => profiles.find((profile) => profile.id === id))
       .filter((profile) => profile?.supported && profile.source !== 'huggingface');
     const name = (profile) =>
-      (profile.family ?? 'Qwen3.5') +
+      (profile.family ?? profile.model) +
       (profile.source === 'huggingface'
         ? ''
         : ' · ' + (profile.model.split(':')[1]?.toUpperCase() ?? profile.model));

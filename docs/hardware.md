@@ -17,7 +17,7 @@ Model weights use dedicated VRAM when Ollama fully offloads inference to a
 supported GPU. CPU inference stores them in RAM; partial offload uses both.
 The GPU-path system RAM targets and the more conservative CPU-fallback targets
 are separate: see the model and optional-component tables in [README](../README.md#hardware-profiles).
-For example, 16 GiB RAM with a supported 12 GiB GPU is eligible for Qwen 9B.
+For example, 16 GiB RAM with a supported 12 GiB GPU is eligible for Gemma 4 12B.
 The CPU fallback target of 32 GiB RAM is not imposed on that GPU configuration.
 Voice, recognition, other apps and the selected context may still make the
 combined selection too large for currently free memory.
@@ -86,4 +86,4 @@ Cold agent warmup is allowed 180 seconds on those slower setups; a failed warmup
 is reported as a failed startup stage. Diagnostic session metadata includes the
 failure phase and timing without conversation text.
 
-Actual text offload depends on installed backends and drivers: see [Ollama hardware support](https://docs.ollama.com/gpu), [CPU/GPU placement](https://docs.ollama.com/faq#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu) and [context memory use](https://docs.ollama.com/context-length). Model variants are in the [Qwen3.5 catalog](https://ollama.com/library/qwen3.5/tags). AI-engine versions were not upgraded for this memory-planning change.
+Actual text offload depends on installed backends and drivers: see [Ollama hardware support](https://docs.ollama.com/gpu), [CPU/GPU placement](https://docs.ollama.com/faq#how-can-i-tell-if-my-model-was-loaded-onto-the-gpu) and [context memory use](https://docs.ollama.com/context-length). Bundled models and their pinned weights are listed in [models.md](models.md). AI-engine versions were not upgraded for this memory-planning change.

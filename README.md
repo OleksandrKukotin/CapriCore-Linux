@@ -37,7 +37,7 @@ Upstream release notes up to 1.2.2 are in [docs/releases](docs/releases).
 
 ## What Capri can do
 
-- **Choose your inference.** Use bundled Qwen3.5 models, BETA Gemma/Ministral alternatives, compatible Hugging Face GGUF imports, or saved OpenAI-compatible API connections. Switch from the Local/API control without clearing the conversation.
+- **Choose your inference.** Use bundled Gemma and Ministral models, compatible Hugging Face GGUF imports, or saved OpenAI-compatible API connections. Switch from the Local/API control without clearing the conversation.
 - **Reserve resources.** The Local menu has a live [CPU/GPU load control](docs/local-model-load.md), enabled at 85% by default. GPU utilization is an adaptive target; brief peaks remain possible.
 - **Talk and remember.** Text chat, optional local speech recognition and voice, independent language settings, communication styles, searchable memory facts and a local document knowledge base.
 - **Live on the desktop.** Animated expressions and mouth layers, headpats, lightning teleports, window-edge poses, floating dialogue, compact controls, tray mode, themes and resource monitoring.
@@ -217,14 +217,17 @@ These planning figures cover one conversation with **32K context** and the
 bundled quantizations. VRAM figures describe model consumption, while system RAM
 targets describe total PC capacity. They do not include optional speech.
 
-| Text model            | Estimated model VRAM in use | System RAM target with a suitable GPU | Conservative CPU-fallback RAM target |
-| --------------------- | --------------------------- | ------------------------------------- | ------------------------------------ |
-| Qwen3.5 0.8B          | 1.3–2.2 GiB                 | 8 GiB                                 | 8 GiB                                |
-| Qwen3.5 2B            | 2.8–4 GiB                   | 8 GiB                                 | 16 GiB                               |
-| Qwen3.5 4B            | 4–6 GiB                     | 12 GiB                                | 24 GiB                               |
-| Qwen3.5 9B            | 7–10 GiB                    | 16 GiB                                | 32 GiB                               |
-| Ministral 3 3B (BETA) | 3.5–6 GiB                   | 12 GiB                                | 16 GiB                               |
-| Gemma 4 E2B (BETA)    | 8–12 GiB                    | 16 GiB                                | 24 GiB                               |
+| Text model         | Estimated model VRAM in use | System RAM target with a suitable GPU | Conservative CPU-fallback RAM target |
+| ------------------ | --------------------------- | ------------------------------------- | ------------------------------------ |
+| Gemma 3 1B         | 1.2–2 GiB                   | 8 GiB                                 | 8 GiB                                |
+| Ministral 3 3B     | 3.5–6 GiB                   | 12 GiB                                | 16 GiB                               |
+| Gemma 4 E4B        | 4.5–6.5 GiB                 | 12 GiB                                | 24 GiB                               |
+| Gemma 4 12B        | 8–10 GiB                    | 16 GiB                                | 32 GiB                               |
+| Gemma 4 E2B (BETA) | 3–4.5 GiB                   | 8 GiB                                 | 16 GiB                               |
+
+Gemma 3 1B is text only: it has no tools or vision, so file and app actions and
+screen descriptions need one of the larger models. Capri does not bundle Chinese chat
+models such as Qwen; earlier Qwen selections move to the matching tier above.
 
 GPU acceleration uses the installed llama.cpp Vulkan backend and a compatible driver. A card
 needs additional headroom for the display, other applications and any GPU voice.
@@ -302,11 +305,11 @@ Choose Neutral, Romantic, Business or Wild under **Companion settings → Conver
 Styles apply to the next reply and retain your editable Personality. Simple replies
 are brief by default. [Communication styles](docs/communication-styles.md).
 
-Choose **Language model** in Settings to download and switch between Qwen3.5
-0.8B, 2B, 4B and 9B, or the BETA Gemma 4 E2B and Ministral 3 3B choices. The menu shows
+Choose **Language model** in Settings to download and switch between Gemma 3 1B,
+Ministral 3 3B, Gemma 4 E4B and Gemma 4 12B, or the BETA Gemma 4 E2B. The menu shows
 separate RAM/VRAM estimates for each choice. [Model selection](docs/models.md).
 
-Optional inference routes include [external AI providers](docs/external-api.md), local Hugging Face GGUF imports, and the bundled Qwen3.5, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, CPU Qwen3-TTS (BETA), or an optional [external voice API](docs/external-tts.md). [AMD speech requirements](docs/amd-voice.md).
+Optional inference routes include [external AI providers](docs/external-api.md), local Hugging Face GGUF imports, and the bundled Gemma 3, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, CPU Qwen3-TTS (BETA), or an optional [external voice API](docs/external-tts.md). [AMD speech requirements](docs/amd-voice.md).
 
 ## Privacy and safety
 

@@ -58,8 +58,8 @@ try {
             new Response(
               JSON.stringify({
                 models: [
-                  { name: 'qwen3.5:0.8b', size: 1200000123 },
-                  { name: 'qwen3.5:2b', size: 2700000123 },
+                  { name: 'gemma3:1b', size: 810000123 },
+                  { name: 'ministral-3:3b', size: 4100000123 },
                 ],
               }),
             ),

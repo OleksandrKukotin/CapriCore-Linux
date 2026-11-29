@@ -22,7 +22,7 @@ const hardware = {
 
 test('alternative families are staged with actual capabilities and do not overwrite the current model', async () => {
   for (const [id, model, capabilities] of [
-    ['ministral-3-3b', 'ministral-3:3b', ['tools', 'vision']],
+    ['desktop', 'gemma4:e4b', ['tools', 'vision', 'thinking']],
     ['gemma4-e2b', 'gemma4:e2b', ['tools', 'vision', 'thinking']],
   ]) {
     let prepared;
@@ -116,32 +116,31 @@ test('context can increase and decrease, survives model switching, preserves his
     assert.throws(() => saveContextWindow({ root: base, rt, contextTokens }), /Unsupported/);
   assert.equal(readFileSync(path.join(rt.workspace, 'MEMORY.md'), 'utf8'), 'keep my memory');
 });
-test('model file sizes prefer Ollama inventory, recognize native aliases and estimate missing models', async () => {
+test('model file sizes prefer Ollama inventory and estimate missing models from the catalog', async () => {
   const service = new ModelService({
     ...dependencies,
     inventory: async () => ({
       models: [
-        { name: 'qwen3.5:9b', size: 6550825550 },
-        { name: 'capri-qwen3.5:9b', size: 6550925550 },
-        { name: 'capri-qwen3.5:4b', size: 3400000100 },
-        { name: 'qwen3.5:2b', size: -1 },
+        { name: 'gemma4:12b', size: 7556499296 },
+        { name: 'gemma4:e4b', size: 6484991552 },
+        { name: 'ministral-3:3b', size: -1 },
       ],
     }),
   });
   const { profiles } = await service.catalog();
   const quality = profiles.find((p) => p.id === 'quality');
-  assert.equal(quality.sizeBytes, 6550825550);
+  assert.equal(quality.sizeBytes, 7556499296);
   assert.equal(quality.sizeEstimated, false);
   assert.equal(quality.installed, true);
   const desktop = profiles.find((p) => p.id === 'desktop');
   assert.equal(desktop.installed, true);
-  assert.equal(desktop.upstreamInstalled, false);
-  assert.equal(desktop.sizeBytes, 3400000100);
+  assert.equal(desktop.upstreamInstalled, true);
+  assert.equal(desktop.sizeBytes, 6484991552);
   assert.equal(desktop.sizeEstimated, false);
   for (const id of ['minimal', 'balanced']) {
     const profile = profiles.find((p) => p.id === id);
     assert.equal(profile.sizeEstimated, true);
-    assert.ok(profile.sizeBytes > 1e9);
+    assert.ok(profile.sizeBytes > 5e8);
   }
   assert.equal(profiles.find((p) => p.id === 'minimal').installed, false);
 });
@@ -157,8 +156,8 @@ test('API routing retains the configured local model without falsely marking it 
     const service = new ModelService({
       ...dependencies,
       rt,
-      config: { ...config, model: 'capri-qwen3.5:4b' },
-      inventory: async () => ({ models: [{ name: 'capri-qwen3.5:4b', size: 3400000100 }] }),
+      config: { ...config, model: 'gemma4:e4b' },
+      inventory: async () => ({ models: [{ name: 'gemma4:e4b', size: 6484991552 }] }),
       ensure: async () =>
         assert.fail('Inspecting the configured model must not start local services'),
       pull: async () => assert.fail('Inspecting the configured model must not download weights'),
@@ -173,7 +172,7 @@ test('API routing retains the configured local model without falsely marking it 
     assert.equal(configured.installed, true);
     assert.equal(snapshot.profiles.filter((profile) => profile.configured).length, 1);
     assert.equal(snapshot.profiles.filter((profile) => profile.active).length, apiSelected ? 0 : 1);
-    assert.equal(snapshot.current, 'capri-qwen3.5:4b');
+    assert.equal(snapshot.current, 'gemma4:e4b');
     assert.equal(rt.remote, remote);
     assert.equal(rt.remote.enabled, enabled);
     assert.equal(service.prepared, null);
@@ -205,10 +204,10 @@ test('switching from API uses an isolated local runtime and rolls back a failed 
   const localRuntime = { ...rt, remote: { enabled: false }, inferenceUrl: rt.ollamaUrl };
   const change = saveModelProfile({ root: base, rt: localRuntime, id: 'desktop', hardware });
   const saved = JSON.parse(readFileSync(rt.configPath, 'utf8'));
-  assert.equal(saved.agents.defaults.model.primary, 'ollama/capri-qwen3.5:4b');
+  assert.equal(saved.agents.defaults.model.primary, 'ollama/gemma4:e4b');
   assert.equal(saved.models.providers.ollama.baseUrl, rt.ollamaUrl);
   assert.notEqual(saved.models.providers.ollama.baseUrl, rt.inferenceUrl);
-  assert.equal(loadCoreSettings(path.join(base, 'config')).model, 'capri-qwen3.5:4b');
+  assert.equal(loadCoreSettings(path.join(base, 'config')).model, 'gemma4:e4b');
   assert.equal(rt.remote, remote);
   assert.equal(rt.remote.enabled, true);
   assert.equal(rt.inferenceUrl, 'http://127.0.0.1:18893');
@@ -249,7 +248,7 @@ test('model catalog marks memory limits and caches the hardware probe', async ()
   assert.equal(service.snapshot().current, config.model);
   await assert.rejects(service.prepare('arbitrary:remote'), /Unknown/);
 });
-test('preparing a cached Qwen passes the chosen inference profile and never downloads weights', async () => {
+test('preparing a cached model passes the chosen inference profile and never downloads weights', async () => {
   let chosen;
   const service = new ModelService({
     ...dependencies,
@@ -258,14 +257,15 @@ test('preparing a cached Qwen passes the chosen inference profile and never down
       acceleration: 'cpu',
       generation: { temperature: 0.9, repeat_last_n: 400 },
     },
-    inventory: async () => ({ models: [{ name: 'qwen3.5:4b' }] }),
+    inventory: async () => ({ models: [{ name: 'gemma4:e4b' }] }),
     pull: async () => assert.fail('Already cached'),
     native: async (_rt, value) => {
       chosen = value;
     },
+    describe: async () => ({ capabilities: ['completion', 'tools', 'vision', 'thinking'] }),
   });
   assert.equal((await service.prepare('desktop')).phase, 'ready');
-  assert.equal(chosen.model, 'capri-qwen3.5:4b');
+  assert.equal(chosen.model, 'gemma4:e4b');
   assert.equal(chosen.cpuThreads, 4);
   assert.equal(chosen.acceleration, 'cpu');
   assert.equal(chosen.generation.temperature, 0.9);
@@ -310,7 +310,7 @@ test('a cancelled model download preserves the running model and cannot be appli
 test('the streaming model pull cancels its own HTTP request promptly', async () => {
   const controller = new AbortController();
   let reads = 0;
-  const pulling = pullModel({ ollamaUrl: 'http://127.0.0.1:11435' }, 'qwen3.5:2b', {
+  const pulling = pullModel({ ollamaUrl: 'http://127.0.0.1:11435' }, 'gemma3:1b', {
     signal: controller.signal,
     emit: () => {},
     fetchImpl: async (_url, options) =>
@@ -360,11 +360,11 @@ test('profile persistence updates only inference fields and rolls back a failed 
   writeFileSync(path.join(rt.workspace, 'MEMORY.md'), 'private memory');
   const change = saveModelProfile({ root: base, rt, id: 'desktop', hardware });
   const current = loadCoreSettings(path.join(base, 'config'));
-  assert.equal(current.model, 'capri-qwen3.5:4b');
+  assert.equal(current.model, 'gemma4:e4b');
   assert.equal(current.generation.temperature, 0.97);
   assert.equal(current.customFlag, 'preserve');
   const saved = JSON.parse(readFileSync(rt.configPath, 'utf8'));
-  assert.equal(saved.agents.defaults.model.primary, 'ollama/capri-qwen3.5:4b');
+  assert.equal(saved.agents.defaults.model.primary, 'ollama/gemma4:e4b');
   assert.deepEqual(saved.agents.defaults.model.fallbacks, ['custom/provider']);
   assert.deepEqual(saved.plugins, gateway.plugins);
   assert.deepEqual(saved.tools, gateway.tools);

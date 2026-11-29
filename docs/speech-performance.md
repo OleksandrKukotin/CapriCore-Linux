@@ -20,7 +20,7 @@ cannot terminate the next voice start, and a quick unmute/preview can win before
 termination begins. This does not change voice weights, quality or language.
 
 Before sending a conversation request, the desktop checks whether the selected
-Qwen context is resident in Ollama. A missing/expired context is primed with one
+The language model's context stays resident. A missing/expired context is primed with one
 token through the local provider, without OpenClaw tools or conversation writes.
 A resident context is kept intact. This preparation has a separate diagnostic
 phase and shares the existing total turn deadline; the first-text timer starts
