@@ -6,11 +6,11 @@
       "edits": [
         {
           "before": "const requestBody = replacement === void 0 ? body : replacement;",
-          "after": "const requestBody = replacement === void 0 ? body : replacement;\n\t\t\t\t// Capri: apply the delivery phase after provider payload policies.\n\t\t\t\tif (/^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {\n\t\t\t\t\trequestBody.think = false;\n\t\t\t\t\trequestBody.stream = false;\n\t\t\t\t\trequestBody.options = { ...requestBody.options, temperature: 0.2, presence_penalty: 0 };\n\t\t\t\t}"
+          "after": "const requestBody = replacement === void 0 ? body : replacement;\n\t\t\t\t// Capri: apply the delivery phase after provider payload policies.\n\t\t\t\tif (/^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {\n\t\t\t\t\trequestBody.think = false;\n\t\t\t\t\trequestBody.stream = false;\n\t\t\t\t\trequestBody.options = { ...requestBody.options, temperature: 0.2, presence_penalty: 0 };\n\t\t\t\t}"
         },
         {
           "before": "const thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || \"\";",
-          "after": "let thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\t// Capri: an explicit final-answer protocol was misclassified by native thinking parsing.\n\tconst delivered = /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";\n\tif (delivered) thinking = \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || delivered;"
+          "after": "let thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\t// Capri: an explicit final-answer protocol was misclassified by native thinking parsing.\n\tconst delivered = /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";\n\tif (delivered) thinking = \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || delivered;"
         },
         {
           "before": "\t\t\t\t// Capri: apply the delivery phase after provider payload policies.",
@@ -42,18 +42,18 @@
         }
       ],
       "beforeSha256": "8e67d97372d384f2f493a3fd9277e04c60fd09d94af495ec45a2b78f0b182fba",
-      "afterSha256": "3d5863754df017ab926bc635b473b3a7b96e6c95b0fd6cea5068939722d55eca",
+      "afterSha256": "938de5aa4b4b503f7b45d76677020953ed672975b2eeaabe77e6b9fabda93ebc",
       "upgrades": [
         {
           "beforeSha256": "3058230b7cdc17e327edd40b5b6e743006d7b87ffaa153f806851653c2c26ae3",
           "edits": [
             {
               "before": "const requestBody = replacement === void 0 ? body : replacement;\n\t\t\t\t// Capri: apply the delivery phase after provider payload policies.\n\t\t\t\tif (model.id === \"capri-qwen3.5:9b\" && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {\n\t\t\t\t\trequestBody.think = false;\n\t\t\t\t\trequestBody.stream = false;\n\t\t\t\t\trequestBody.options = { ...requestBody.options, temperature: 0.2, presence_penalty: 0 };\n\t\t\t\t}",
-              "after": "const requestBody = replacement === void 0 ? body : replacement;\n\t\t\t\t// Capri: apply the delivery phase after provider payload policies.\n\t\t\t\tif (/^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {\n\t\t\t\t\trequestBody.think = false;\n\t\t\t\t\trequestBody.stream = false;\n\t\t\t\t\trequestBody.options = { ...requestBody.options, temperature: 0.2, presence_penalty: 0 };\n\t\t\t\t}"
+              "after": "const requestBody = replacement === void 0 ? body : replacement;\n\t\t\t\t// Capri: apply the delivery phase after provider payload policies.\n\t\t\t\tif (/^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {\n\t\t\t\t\trequestBody.think = false;\n\t\t\t\t\trequestBody.stream = false;\n\t\t\t\t\trequestBody.options = { ...requestBody.options, temperature: 0.2, presence_penalty: 0 };\n\t\t\t\t}"
             },
             {
               "before": "let thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\t// Capri: an explicit final-answer protocol was misclassified by native thinking parsing.\n\tconst delivered = modelInfo.id === \"capri-qwen3.5:9b\" && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";\n\tif (delivered) thinking = \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || delivered;",
-              "after": "let thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\t// Capri: an explicit final-answer protocol was misclassified by native thinking parsing.\n\tconst delivered = /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";\n\tif (delivered) thinking = \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || delivered;"
+              "after": "let thinking = modelInfo.reasoning === false ? \"\" : response.message.thinking ?? response.message.reasoning ?? \"\";\n\t// Capri: an explicit final-answer protocol was misclassified by native thinking parsing.\n\tconst delivered = /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";\n\tif (delivered) thinking = \"\";\n\tif (thinking) content.push({\n\t\ttype: \"thinking\",\n\t\tthinking\n\t});\n\tconst rawText = response.message.content || delivered;"
             },
             {
               "before": "\t\t\t\t// Capri: apply the delivery phase after provider payload policies.",
@@ -192,13 +192,26 @@
               "after": "\t\t\t\tlet response = capriRawResponse;\n\t\t\t\ttry { response = capriTiming?.response(capriRawResponse) ?? capriRawResponse; } catch {}\n\t\t\t\ttry {\n\t\t\t\t\tawait notifyProviderHttpResponse({"
             }
           ]
+        },
+        {
+          "beforeSha256": "3d5863754df017ab926bc635b473b3a7b96e6c95b0fd6cea5068939722d55eca",
+          "edits": [
+            {
+              "before": "\tconst delivered = /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";",
+              "after": "\tconst delivered = /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(modelInfo.id) && !response.message.content && !response.message.tool_calls?.length && /^\\[avatar:[a-z][a-z0-9_-]{0,39}\\]/.test(thinking) ? thinking : \"\";"
+            },
+            {
+              "before": "\t\t\t\tif (/^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {",
+              "after": "\t\t\t\tif (/^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(model.id) && ollamaMessages.at(-1)?.role === \"tool\" && requestBody && typeof requestBody === \"object\") {"
+            }
+          ]
         }
       ]
     },
     {
       "file": "dist/builtin-openclaw-CcrkVuBH.mjs",
       "beforeSha256": "01d794f0a8e1eb2407d9ee54973c77c2ed73b0a366a6b38a750f1d634920d5aa",
-      "afterSha256": "d6441d3d47c3a7f22987ec4f0fe6fd6b50406a6ffb65330b7c5d9584f7348120",
+      "afterSha256": "ad42e2f824d1473050dbd2d1ce6b91f321c320d25b1a49a345c6024895d4a034",
       "upgrades": [
         {
           "beforeSha256": "736ba7ebd5a014cfc92c5bd618222f6ebb469b2dae6027f49d24e7c0f60b2101",
@@ -209,7 +222,7 @@
             },
             {
               "before": "\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,",
-              "after": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(params.model.id),\n\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,"
+              "after": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(params.model.id),\n\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,"
             },
             {
               "before": "\t\t\t\t\treturn cancelCompaction(\"Compaction safeguard finalized summary failed quality checks.\");",
@@ -292,6 +305,15 @@
               "after": "\t\t// Capri: an authenticated dialogue mask intentionally exposes zero tools.\n\t\t// Keep the empty-list error for missing plugins and unrelated agents.\n\t\tconst capriDialogueOnly = attempt.agentId === \"capri\" && Array.isArray(attempt.toolsAllow) && attempt.toolsAllow.length === 0;\n\t\tconst emptyExplicitToolAllowlistError = attempt.forceRestartSafeTools || capriChatOnly || capriDialogueOnly ? null : buildEmptyExplicitToolAllowlistError({"
             }
           ]
+        },
+        {
+          "beforeSha256": "d6441d3d47c3a7f22987ec4f0fe6fd6b50406a6ffb65330b7c5d9584f7348120",
+          "edits": [
+            {
+              "before": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(params.model.id),",
+              "after": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(params.model.id),"
+            }
+          ]
         }
       ],
       "edits": [
@@ -305,7 +327,7 @@
         },
         {
           "before": "\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,",
-          "after": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(params.model.id),\n\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,"
+          "after": "\t\t\tcapriLocalCompaction: params.agentId === \"capri\" && params.model?.provider === \"ollama\" && /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(params.model.id),\n\t\t\tidentifierPolicy: compactionCfg?.identifierPolicy,"
         },
         {
           "before": "\t\t\t\t\treturn cancelCompaction(\"Compaction safeguard finalized summary failed quality checks.\");",
@@ -932,11 +954,11 @@
     {
       "file": "dist/agent-settings-CZ8x5-4D.mjs",
       "beforeSha256": "e32c8097683c5a718289d2d5b82526439874548485225e15dbe5759f5ee791a8",
-      "afterSha256": "148f5d7c93ec7262e8c1c562b4fde7bcdc574cb76111a97fa2689e2785313b35",
+      "afterSha256": "637c95b26364e4aaa4516e3d3148fa8cfef6b3df79db74bb58666b2f285bd239",
       "edits": [
         {
           "before": "\tconst requestedReserveTokens = Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);",
-          "after": "\t// The single-agent Capri local profile caps output at 2048 tokens. Reserving\n\t// a quarter of a 16k window needlessly compacts even an empty tool turn.\n\tconst capriPrimary = params.cfg?.agents?.defaults?.model?.primary;\n\tconst capriOnly = /^ollama\\/capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;\n\tconst capriModel = capriOnly ? params.cfg?.models?.providers?.ollama?.models?.find(model => `ollama/${model.id}` === capriPrimary) : void 0;\n\tconst localOutputTokens = capriModel ? toPositiveInt(capriModel.maxTokens) : void 0;\n\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);"
+          "after": "\t// The single-agent Capri local profile caps output at 2048 tokens. Reserving\n\t// a quarter of a 16k window needlessly compacts even an empty tool turn.\n\tconst capriPrimary = params.cfg?.agents?.defaults?.model?.primary;\n\tconst capriOnly = /^ollama\\/(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;\n\tconst capriModel = capriOnly ? params.cfg?.models?.providers?.ollama?.models?.find(model => `ollama/${model.id}` === capriPrimary) : void 0;\n\tconst localOutputTokens = capriModel ? toPositiveInt(capriModel.maxTokens) : void 0;\n\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);"
         },
         {
           "before": "//#region src/agents/agent-settings.ts",
@@ -953,7 +975,7 @@
           "edits": [
             {
               "before": "\t// The single-agent Capri local profile caps output at 2048 tokens. Reserving\n\t// a quarter of a 16k window needlessly compacts even an empty tool turn.\n\tconst capriOnly = params.cfg?.agents?.defaults?.model?.primary === \"ollama/capri-qwen3.5:9b\" && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;\n\tconst capriModel = capriOnly ? params.cfg?.models?.providers?.ollama?.models?.find(model => model.id === \"capri-qwen3.5:9b\") : void 0;\n\tconst localOutputTokens = capriModel ? toPositiveInt(capriModel.maxTokens) : void 0;\n\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);",
-              "after": "\t// The single-agent Capri local profile caps output at 2048 tokens. Reserving\n\t// a quarter of a 16k window needlessly compacts even an empty tool turn.\n\tconst capriPrimary = params.cfg?.agents?.defaults?.model?.primary;\n\tconst capriOnly = /^ollama\\/capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;\n\tconst capriModel = capriOnly ? params.cfg?.models?.providers?.ollama?.models?.find(model => `ollama/${model.id}` === capriPrimary) : void 0;\n\tconst localOutputTokens = capriModel ? toPositiveInt(capriModel.maxTokens) : void 0;\n\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);"
+              "after": "\t// The single-agent Capri local profile caps output at 2048 tokens. Reserving\n\t// a quarter of a 16k window needlessly compacts even an empty tool turn.\n\tconst capriPrimary = params.cfg?.agents?.defaults?.model?.primary;\n\tconst capriOnly = /^ollama\\/(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;\n\tconst capriModel = capriOnly ? params.cfg?.models?.providers?.ollama?.models?.find(model => `ollama/${model.id}` === capriPrimary) : void 0;\n\tconst localOutputTokens = capriModel ? toPositiveInt(capriModel.maxTokens) : void 0;\n\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);"
             },
             {
               "before": "//#region src/agents/agent-settings.ts",
@@ -975,6 +997,15 @@
             {
               "before": "\tconst requestedReserveTokens = localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);",
               "after": "\tconst turnOutputTokens = localTurnOutputBudget(params.model, { agentId: params.agentId, thinkingLevel: params.thinkLevel });\n\tconst requestedReserveTokens = turnOutputTokens !== void 0 ? Math.max(1024, turnOutputTokens) : localOutputTokens && localOutputTokens <= 2048 ? Math.max(1024, localOutputTokens) : Math.max(currentReserveTokens, DEFAULT_AGENT_COMPACTION_RESERVE_TOKENS_FLOOR);"
+            }
+          ]
+        },
+        {
+          "beforeSha256": "148f5d7c93ec7262e8c1c562b4fde7bcdc574cb76111a97fa2689e2785313b35",
+          "edits": [
+            {
+              "before": "\tconst capriOnly = /^ollama\\/capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;",
+              "after": "\tconst capriOnly = /^ollama\\/(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(capriPrimary ?? \"\") && Object.keys(params.cfg?.agents?.entries ?? {}).length === 1 && params.cfg.agents.entries.capri;"
             }
           ]
         }

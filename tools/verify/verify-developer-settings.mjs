@@ -54,7 +54,7 @@ writeFileSync(
   [
     record('provider_request', 340, 'provider', {
       requestId,
-      modelId: 'capri-qwen3.5:4b',
+      modelId: 'gemma4:e4b',
       inputCharacters: 16000,
     }),
     record('provider_first_token', 1650, 'provider', { requestId }),

@@ -202,7 +202,6 @@
     "Checking speech components…": "Checking speech components…",
     "Checking voice files…": "Checking voice files…",
     "Choom, your reminder: {text}": "Choom, your reminder: {text}",
-    "Choose Qwen model": "Choose Qwen model",
     "Choose a Qwen model for this PC.": "Choose a Qwen model for this PC.",
     "Choose a folder Capri may read": "Choose a folder Capri may read",
     "Choose a folder…": "Choose a folder…",
@@ -642,8 +641,6 @@
     "Quiet hours start (0–23)": "Quiet hours start (0–23)",
     "Quit Capri?": "Quit Capri?",
     "Quit and unload models": "Quit and unload models",
-    "Qwen model": "Qwen model",
-    "Qwen model…": "Qwen model…",
     "RECEIVING": "RECEIVING",
     "REQUEST RECEIVED": "REQUEST RECEIVED",
     "Radio filtering": "Radio filtering",
@@ -2458,6 +2455,8 @@
     "Vertical": "Vertical",
     "Horizontal": "Horizontal",
     "I could not verify that YouTube opened. Check the page in the browser.": "I could not verify that YouTube opened. Check the page in the browser.",
-    "No supported browser was found to open YouTube.": "No supported browser was found to open YouTube."
+    "No supported browser was found to open YouTube.": "No supported browser was found to open YouTube.",
+    "Language model…": "Language model…",
+    "Choose language model": "Choose language model"
   }
 }

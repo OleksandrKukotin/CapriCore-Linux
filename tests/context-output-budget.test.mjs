@@ -23,12 +23,11 @@ const { createOllamaStreamFn } = await import(
 );
 
 const aliases = [
-  'capri-qwen3.5:0.8b',
-  'capri-qwen3.5:2b',
-  'capri-qwen3.5:4b',
-  'capri-qwen3.5:9b',
-  'gemma4:e2b',
+  'gemma3:1b',
   'ministral-3:3b',
+  'gemma4:e2b',
+  'gemma4:e4b',
+  'gemma4:12b',
   'capri-hf-0123456789abcdef01234567:latest',
 ];
 const model = (id = 'gemma4:e2b') => ({
@@ -37,7 +36,7 @@ const model = (id = 'gemma4:e2b') => ({
   provider: 'ollama',
   api: 'ollama',
   input: ['text'],
-  reasoning: id !== 'ministral-3:3b',
+  reasoning: !['gemma3:1b', 'ministral-3:3b'].includes(id),
   maxTokens: 8192,
   contextWindow: 32768,
   params: { num_ctx: 32768, temperature: 0.4 },

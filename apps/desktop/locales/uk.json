@@ -204,7 +204,6 @@
     "Checking speech components…": "Перевірка компонентів мовлення…",
     "Checking voice files…": "Перевірка файлів голосу…",
     "Choom, your reminder: {text}": "Чум, ваше нагадування: {text}",
-    "Choose Qwen model": "Оберіть модель Qwen",
     "Choose a Qwen model for this PC.": "Оберіть модель Qwen для цього ПК.",
     "Choose a folder Capri may read": "Виберіть папку, яку Capri може читати",
     "Choose a folder…": "Виберіть папку…",
@@ -481,7 +480,7 @@
     "Keep Capri open during installation. You can close this panel and return to view progress.": "Тримайте Capri відкритим під час встановлення. Ви можете закрити цю панель і повернутися до перегляду прогресу.",
     "Keep Capri visible": "Залишати Capri видимим",
     "LISTENING": "СЛУХАЮ",
-    "Language model": "Мова моделі",
+    "Language model": "Мовна модель",
     "Local": "Локально",
     "Language name": "Назва мови",
     "Language settings could not be saved.": "Не вдалося зберегти налаштування мови.",
@@ -644,8 +643,6 @@
     "Quiet hours start (0–23)": "Початок тихого часу (0–23)",
     "Quit Capri?": "Вийти з Capri?",
     "Quit and unload models": "Вихід та видалення моделей",
-    "Qwen model": "Модель Qwen",
-    "Qwen model…": "Модель Qwen…",
     "RECEIVING": "Отримання",
     "REQUEST RECEIVED": "ЗАПИТ ОТРИМАНО",
     "Radio filtering": "Радіофільтрація",
@@ -2460,7 +2457,9 @@
     "Vertical": "Вертикальне",
     "Horizontal": "Горизонтальне",
     "I could not verify that YouTube opened. Check the page in the browser.": "Не вдалося підтвердити, що YouTube відкрився. Перевір сторінку в браузері.",
-    "No supported browser was found to open YouTube.": "Не знайдено підтримуваного браузера для відкриття YouTube."
+    "No supported browser was found to open YouTube.": "Не знайдено підтримуваного браузера для відкриття YouTube.",
+    "Language model…": "Мовна модель…",
+    "Choose language model": "Оберіть мовну модель"
   },
   "audit": {
     "sourceRevision": "d80aa25032f8f3882663423f7a4ae90fffdf5f26c0c834b6dace1bf6a7fb6ce3",

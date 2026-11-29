@@ -65,7 +65,6 @@
     "verify:audio-inputs": "node tools/verify/verify-audio-inputs.mjs",
     "verify:dialogue": "node tools/verify/verify-dialogue-style.mjs",
     "configure:dialogue": "node tools/configuration/configure-dialogue.mjs",
-    "configure:performance": "node tools/configuration/configure-performance.mjs",
     "configure:context": "node tools/configuration/configure-context.mjs",
     "verify:visuals": "node tools/verify/verify-visuals.mjs",
     "build:sprites": "node tools/assets/build-sprite-catalog.mjs",

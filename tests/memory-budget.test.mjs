@@ -164,7 +164,7 @@ test('a small VRAM shortage adds proportional spill instead of a full second CPU
     gpus: [{ ...hardware.gpus[0], freeVramMiB: freeGiB * 1024 }],
   });
   const full = estimateMemoryBudget(quality, host(12));
-  const small = estimateMemoryBudget(quality, host(7.75));
+  const small = estimateMemoryBudget(quality, host(10.25));
   assert.equal(small.offload, true);
   assert.equal(small.vram.exceedsAvailable, true);
   assert(small.ram.estimate[1] > full.ram.estimate[1]);
@@ -181,7 +181,7 @@ test('a small VRAM shortage adds proportional spill instead of a full second CPU
 test('optimized 32K voice planning follows CPU decoder fallback rather than falsely rejecting the screenshot configuration', () => {
   const s = {
     ...selection,
-    profile: 'quality',
+    profile: 'desktop',
     recognition: true,
     router: true,
     voiceMode: 'bundled',
@@ -193,8 +193,8 @@ test('optimized 32K voice planning follows CPU decoder fallback rather than fals
     gpus: [{ memoryKind: 'dedicated', vramMiB: 12288, freeVramMiB: 10.5 * 1024 }],
   };
   const budget = estimateMemoryBudget(s, h);
-  assert.deepEqual(budget.ram.estimate, [6.7, 14.8]);
-  assert.deepEqual(budget.vram.estimate, [7.6, 9.8]);
+  assert.deepEqual(budget.ram.estimate, [8.9, 17.5]);
+  assert.deepEqual(budget.vram.estimate, [6.1, 8.8]);
   assert.equal(budget.offload, false);
   assert.equal(budget.ram.exceedsAvailable, false);
   assert.equal(budget.vram.exceedsAvailable, false);

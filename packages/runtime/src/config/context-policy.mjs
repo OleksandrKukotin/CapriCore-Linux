@@ -19,13 +19,12 @@ export function validateContextChoice(value, config = {}) {
   if (!contextChoicesFor(config).includes(value)) throw new Error('Unsupported context window.');
   return value;
 }
-export const isManagedCapriModel = (model) => /^capri-qwen3[.]5:(?:0[.]8|2|4|9)b$/.test(model);
+/** Bundled local models: the hardware tiers and the optional Gemma 4 E2B. */
+export const isManagedCapriModel = (model) =>
+  /^(?:gemma3:1b|ministral-3:3b|gemma4:(?:e2b|e4b|12b))$/.test(model ?? '');
 
 const localCompanionModel = (model) =>
-  isManagedCapriModel(model) ||
-  model === 'ministral-3:3b' ||
-  model === 'gemma4:e2b' ||
-  /^capri-hf-[a-f0-9]{24}:latest$/.test(model ?? '');
+  isManagedCapriModel(model) || /^capri-hf-[a-f0-9]{24}:latest$/.test(model ?? '');
 const positiveTokens = (value) => (Number.isSafeInteger(value) && value > 0 ? value : undefined);
 
 /** Reserve only this turn's output; stored model/context/provider settings stay intact. */

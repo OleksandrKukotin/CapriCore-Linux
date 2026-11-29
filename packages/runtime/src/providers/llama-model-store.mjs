@@ -174,7 +174,6 @@ export class LlamaModelStore {
   }
   upstream(name) {
     if (name === 'capri-embed:latest') return 'bge-m3:latest';
-    if (name.startsWith('capri-qwen3.5:')) return name.slice('capri-'.length);
     return name;
   }
   hubModel(name) {
@@ -312,9 +311,6 @@ export class LlamaModelStore {
     const names = new Set([
       ...Object.keys(pinned),
       this.embeddingModel,
-      ...Object.keys(pinned)
-        .filter((name) => name.startsWith('qwen3.5:'))
-        .map((name) => 'capri-' + name),
       ...this.pendingImports.keys(),
     ]);
     const dirs = (folder, type) => {

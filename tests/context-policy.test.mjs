@@ -46,18 +46,18 @@ test('context policy scales recent history conservatively and rejects invalid ha
     assert.throws(() => localContextPolicy(tokens));
 });
 
-for (const size of ['0.8b', '2b', '4b', '9b'])
-  test(`the local Capri ${size} profile reserves its real output budget`, () => {
+for (const id of ['gemma3:1b', 'ministral-3:3b', 'gemma4:e2b', 'gemma4:e4b', 'gemma4:12b'])
+  test(`the local Capri ${id} profile reserves its real output budget`, () => {
     const cfg = {
       agents: {
         defaults: {
-          model: { primary: `ollama/capri-qwen3.5:${size}` },
+          model: { primary: `ollama/${id}` },
           compaction: { keepRecentTokens: 2048 },
         },
         entries: { capri: {} },
       },
       models: {
-        providers: { ollama: { models: [{ id: `capri-qwen3.5:${size}`, maxTokens: 2048 }] } },
+        providers: { ollama: { models: [{ id, maxTokens: 2048 }] } },
       },
     };
     const overrides = [];
@@ -78,7 +78,7 @@ test('all hardware profiles fit the full companion prompt and old managed settin
   assert.ok(PROFILES.every((profile) => profile.contextTokens >= 32768));
   const base = JSON.parse(readFileSync(new URL('../config/core.json', import.meta.url)));
   assert.equal(
-    validateCoreSettings({ ...base, model: 'capri-qwen3.5:2b', contextTokens: 8192 }).contextTokens,
+    validateCoreSettings({ ...base, model: 'ministral-3:3b', contextTokens: 8192 }).contextTokens,
     32768,
   );
   assert.equal(validateCoreSettings({ ...base, contextTokens: 16384 }).contextTokens, 32768);
@@ -101,7 +101,7 @@ test('context migration preserves custom inference options, permissions, memory 
         ollama: {
           models: [
             {
-              id: 'capri-qwen3.5:2b',
+              id: 'ministral-3:3b',
               contextWindow: 262144,
               contextTokens: 8192,
               params: { num_ctx: 8192, temperature: 0.77 },
@@ -114,16 +114,16 @@ test('context migration preserves custom inference options, permissions, memory 
     tools: { allow: ['memory_search'] },
   };
   const permissions = JSON.stringify([config.plugins, config.tools]);
-  assert.equal(ensureManagedContext(config, 'capri-qwen3.5:2b', 16384), true);
+  assert.equal(ensureManagedContext(config, 'ministral-3:3b', 16384), true);
   const model = config.models.providers.ollama.models[0];
   assert.equal(model.params.num_ctx, 32768);
   assert.equal(model.contextWindow, 32768);
   assert.equal(model.params.temperature, 0.77);
   assert.equal(config.agents.defaults.compaction.memoryFlush.enabled, true);
   assert.equal(JSON.stringify([config.plugins, config.tools]), permissions);
-  assert.equal(ensureManagedContext(config, 'capri-qwen3.5:2b', 16384), false);
+  assert.equal(ensureManagedContext(config, 'ministral-3:3b', 16384), false);
   model.contextWindow = model.contextTokens = model.params.num_ctx = 32768;
-  ensureManagedContext(config, 'capri-qwen3.5:2b', 16384);
+  ensureManagedContext(config, 'ministral-3:3b', 16384);
   assert.equal(model.params.num_ctx, 32768);
   assert.equal(ensureManagedContext(config, model.id, 16384, true), true);
   assert.deepEqual(
@@ -152,7 +152,7 @@ test('foreground Capri preflight skips optional memory extraction without changi
 
 test('existing 32K installations receive early compaction without resetting memory or inference', () => {
   const model = {
-    id: 'capri-qwen3.5:9b',
+    id: 'gemma4:12b',
     contextTokens: 32768,
     contextWindow: 32768,
     params: { num_ctx: 32768 },

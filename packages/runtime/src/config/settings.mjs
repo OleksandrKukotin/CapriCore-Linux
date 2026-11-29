@@ -8,6 +8,7 @@ import {
 } from './context-policy.mjs';
 import { deviceSettingsFile, readModelDevices } from '../model-device-settings.mjs';
 import { cpuExecutionProfile } from '../hardware/cpu-execution.mjs';
+import { migrateRetiredModel } from './retired-models.mjs';
 
 export function generationParams(value = { temperature: 0.85, repeat_last_n: 512 }) {
   if (
@@ -116,7 +117,7 @@ export function loadCoreSettings(directory = path.join(root, 'config')) {
   };
   const base = read(path.join(directory, 'core.json')),
     file = path.join(directory, 'core.local.json'),
-    local = existsSync(file) ? read(file) : {};
+    local = migrateRetiredModel(existsSync(file) ? read(file) : {});
   return cpuExecutionProfile(
     validateCoreSettings({
       ...base,

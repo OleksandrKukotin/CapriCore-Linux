@@ -41,10 +41,9 @@ test('each built-in conversation language has measured results or a measured bas
     benchmark.corpusSha256,
     createHash('sha256').update(JSON.stringify(corpus)).digest('hex'),
   );
-  assert.deepEqual(
-    benchmark.models.map(({ id, tag }) => [id, tag]),
-    MODEL_CHOICES.map(({ id, model }) => [id, model]),
-  );
+  // Every measured model is a current choice with the same weights tag.
+  for (const { id, tag } of benchmark.models)
+    assert.equal(MODEL_CHOICES.find((choice) => choice.id === id)?.model, tag, id);
   assert.ok(benchmark.models.every(({ digest }) => /^[a-f0-9]{64}$/.test(digest)));
   for (const id of ids) {
     const cases = corpus.languages[id];

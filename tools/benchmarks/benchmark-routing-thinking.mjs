@@ -1,4 +1,4 @@
-/** Research-only A/B: identical Capri interface, Qwen low/off, isolated sessions.
+/** Research-only A/B: identical Capri interface, local model thinking low/off, isolated sessions.
  * Does not install a router, change owner settings or write memories.
  */
 import assert from 'node:assert/strict';
@@ -66,7 +66,7 @@ const report = {
 
 function save() {
   writeFileSync(
-    path.join(root, 'logs/request-routing-qwen-benchmark.json'),
+    path.join(root, 'logs/request-routing-thinking-benchmark.json'),
     JSON.stringify(report, null, 2),
   );
 }

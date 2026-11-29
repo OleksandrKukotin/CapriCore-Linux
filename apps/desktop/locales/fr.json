@@ -204,7 +204,6 @@
     "Checking speech components…": "Vérification des composants de la parole…",
     "Checking voice files…": "Vérification des fichiers vocaux…",
     "Choom, your reminder: {text}": "Choom, votre rappel : {text}",
-    "Choose Qwen model": "Choisir un modèle Qwen",
     "Choose a Qwen model for this PC.": "Choisir un modèle Qwen pour cet ordinateur.",
     "Choose a folder Capri may read": "Choisir un dossier que Capri peut lire",
     "Choose a folder…": "Choisir un dossier…",
@@ -644,8 +643,6 @@
     "Quiet hours start (0–23)": "Début des heures de calme (0–23)",
     "Quit Capri?": "Quitter Capri ?",
     "Quit and unload models": "Quitter et libérer la mémoire des modèles",
-    "Qwen model": "Modèle Qwen",
-    "Qwen model…": "Modèle Qwen…",
     "RECEIVING": "RÉCEPTION",
     "REQUEST RECEIVED": "REQUÊTE REÇUE",
     "Radio filtering": "Filtrage radio",
@@ -2469,7 +2466,9 @@
     "Check the pieces and confirm the side to move": "Vérifie les pièces et confirme le trait",
     "Switch to the window with the chessboard": "Passe à la fenêtre contenant l’échiquier",
     "Confirm the diagram or import a complete FEN": "Confirme le diagramme ou importe un FEN complet",
-    "Drag a square around the chessboard. Esc cancels.": "Trace un carré autour de l’échiquier. Échap annule."
+    "Drag a square around the chessboard. Esc cancels.": "Trace un carré autour de l’échiquier. Échap annule.",
+    "Language model…": "Modèle de langage…",
+    "Choose language model": "Choisir le modèle de langage"
   },
   "audit": {
     "sourceRevision": "d80aa25032f8f3882663423f7a4ae90fffdf5f26c0c834b6dace1bf6a7fb6ce3",
