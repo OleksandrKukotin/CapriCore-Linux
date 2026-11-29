@@ -1,7 +1,7 @@
 # CapriCore-Linux roadmap
 
-What comes next for the Linux fork, in rough order. Updated 2026-11-26, after
-PR #1 (Linux port) and PR #2 (test suite and CI) were merged.
+What comes next for the Linux fork, in rough order. Updated 2026-11-29, after
+the 2.0.0-alpha.2 release.
 
 The [product roadmap](../../ROADMAP.md) has the longer-term epics and their Linux
 status. The [Windows heritage](windows-heritage.md) page has the design rules and the
@@ -9,9 +9,14 @@ planned Linux mechanism for each feature. This page tracks the order of work.
 
 ## Where things stand
 
-- Capri starts on Arch Linux with sway (Wayland) and chats through the
+- Capri runs on Arch Linux under Wayland: developed on wlroots compositors
+  (sway, labwc) and also tested on KDE Plasma 6. She chats through local models
+  on `llama-server` or the
   [Claude Code bridge](../../README.md#chat-through-claude-code-no-model-download),
-  with no model download.
+  roams on the layer-shell overlay, and sees the screen through `grim` on
+  wlroots or Spectacle on KDE.
+- She speaks through the eSpeak NG and Kokoro 82M CPU voices, which need no
+  Python ([voice guide](../desktop-voice.md)).
 - CI runs on Ubuntu and passes in about 2 minutes: 2109 JS tests, the Python
   unit tests, the recognition lock install and the ASR tests.
 - Speech setup is ported to Node (`node tools/setup/setup.mjs`), but most Python
@@ -63,6 +68,8 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 
 ### 3. Speech
 
+- [x] CPU voices without Python: the eSpeak NG system voice and Kokoro 82M
+      (English, ONNX Runtime in Node). Both need `espeak-ng`.
 - [ ] Recognition: the existing `asr-requirements.lock.txt` installs on Linux
       (CI proved it). Try `node tools/setup/setup.mjs recognition` on a real
       machine.
@@ -83,8 +90,11 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 
 ### 4. Memory recall
 
-- [ ] Install `llama-cpp` with a GPU backend and the embedding model when a good
-      connection is available, then confirm memory search turns itself back on.
+- [x] With `llama-cpp` and `ggml-vulkan` from Arch plus `npm run models:pull`,
+      memory search turns itself back on (checked on KDE Plasma with an AMD GPU).
+- [ ] With `llama-server` installed but the embedding model missing, Capri stays
+      offline with `CAPRI_MEMORY_MODEL_MISSING`. Fall back to running without
+      memory recall, as without `llama-server`, and say how to fix it.
 
 ### 5. Cleanup
 
@@ -119,7 +129,7 @@ each is in the heritage doc.
 | Call audio, system-audio music detection | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
 | CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
 | User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
-| App awareness events                     | `ext-idle-notify-v1` and `zwlr_foreign_toplevel_manager_v1`  | [Awareness](windows-heritage.md#awareness-events--p1)                                                 |
+| App awareness events (blocks Initiative) | `ext-idle-notify-v1`, foreign-toplevel; KDE needs its own    | [Awareness](windows-heritage.md#awareness-events--p1)                                                 |
 | Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
 | Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
 | Virtual camera                           | v4l2loopback                                                 | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |
