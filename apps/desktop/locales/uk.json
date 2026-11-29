@@ -1385,6 +1385,8 @@
     "Choose reviewed Capri recordings (metadata.csv and WAV)": "Оберіть переглянуті записи Capri (metadata.csv та WAV)",
     "Fine-tuning supported": "Підтримка тонкого налаштування",
     "Capri reference voice": "Capri референсний голос",
+    "eSpeak NG is a lightweight system voice that runs on the CPU with no download. Install it with your package manager, for example: sudo pacman -S espeak-ng.": "eSpeak NG — легкий системний голос, що працює на процесорі й не потребує завантаження. Установіть його менеджером пакетів, наприклад: sudo pacman -S espeak-ng.",
+    "System voice": "Системний голос",
     "This model needs a compatible training recipe. Capri reference conditioning is used for supported voices.": "Ця модель потребує су рецепт тренування. Використовується референсне налаштування Capri для підтримуваних голосів.",
     "Training requires reviewed Capri recordings and a compatible GPU.": "Тренування вимагає переглянутих записів Capri та суміжної GPU.",
     "Downloading voice model…": "Завантаження голосової моделі…",

@@ -119,6 +119,7 @@ const STATES = new Set([
   'qwen3-tts',
   'qwen3-tts-ru-lora',
   'breeze-tts',
+  'espeak-ng',
   'native',
   'wgc',
   'dxgi',

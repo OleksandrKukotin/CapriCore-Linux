@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { installedBreezeTts } from '../../packages/installer/src/breeze-tts-install.mjs';
 import { loadBreezeProfile } from './breeze-voice.mjs';
+import { ESPEAK_BACKEND, espeakExecutable } from './espeak-voice.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import parakeet from '../../config/asr-model-upstream.json' with { type: 'json' };
 import detector from '../../config/asr-vad-upstream.json' with { type: 'json' };
@@ -30,6 +31,7 @@ export function speechModelsInstalled(root, language) {
     const model = selectedVoiceModel(root, language);
     if (model.backend === 'breeze-tts')
       return Boolean(installedBreezeTts(root) && loadBreezeProfile(root));
+    if (model.backend === ESPEAK_BACKEND) return Boolean(espeakExecutable());
     const voice = readVoiceSettings(root);
     const folder = path.resolve(root, voice.profileDir);
     if (

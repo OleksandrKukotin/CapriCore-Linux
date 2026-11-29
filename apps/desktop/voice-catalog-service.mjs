@@ -35,6 +35,7 @@ import {
   prepareBreezeProfile,
   saveBreezeProfile,
 } from './breeze-voice.mjs';
+import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice } from './espeak-voice.mjs';
 
 const qwenGpuVersions = { rocm: 'rocm7.2.1' };
 const voiceDefaults = {
@@ -68,6 +69,7 @@ export function voiceRuntimeKind(model) {
   if (model.backend === 'chatterbox-turbo') return 'turbo';
   if (model.backend === 'qwen3-tts') return 'qwen3-tts';
   if (model.backend === 'breeze-tts') return 'breeze-tts';
+  if (model.backend === ESPEAK_BACKEND) return ESPEAK_BACKEND;
   return model.component ?? 'multilingual-v3';
 }
 
@@ -154,7 +156,8 @@ export function selectedVoiceModel(root, language, configRoot = root) {
 }
 
 export function voiceRuntimes(root, model) {
-  if (model.backend === 'breeze-tts') return [];
+  // Native backends run outside the Python voice worker.
+  if (model.backend === 'breeze-tts' || model.backend === ESPEAK_BACKEND) return [];
   if (model.backend !== 'qwen3-tts')
     return [
       {
@@ -184,7 +187,7 @@ export function voiceRuntime(root, model, deviceKey = 'auto') {
 }
 
 export function voicePython(root, model) {
-  return voiceRuntime(root, model).python;
+  return voiceRuntime(root, model)?.python;
 }
 
 /** Cross-family switches must restart Python; its dependency sets are isolated. */
@@ -210,6 +213,7 @@ export class VoiceCatalogService {
       ),
     ownerStamp = () => processStartedAt(process.pid),
     installBreeze = installBreezeTts,
+    systemVoice = new EspeakVoice(),
     findUv,
   }) {
     Object.assign(this, {
@@ -223,6 +227,7 @@ export class VoiceCatalogService {
       prepare,
       ownerStamp,
       installBreeze,
+      systemVoice,
       findUv,
     });
     this.models = readJson(path.join(configRoot, 'config/tts-catalog.json')).models;
@@ -243,6 +248,7 @@ export class VoiceCatalogService {
   installed(model) {
     try {
       if (model.backend === 'breeze-tts') return Boolean(installedBreezeTts(this.root));
+      if (model.backend === ESPEAK_BACKEND) return Boolean(this.systemVoice.executable());
       const companion = readVoiceSettings(this.root, { configRoot: this.configRoot });
       const profile = voiceDataPath(this.root, companion.profileDir);
       if (
@@ -300,6 +306,8 @@ export class VoiceCatalogService {
       throw new Error(BREEZE_PROFILE_ERROR);
     this.applying = true;
     try {
+      // Fails before saving when eSpeak has no voice for this language.
+      if (model.backend === ESPEAK_BACKEND) await this.systemVoice.prepare(language);
       await this.beforeChange();
       const languages = readVoiceSelections(this.root, this.models);
       languages[language] = modelId;
@@ -350,6 +358,7 @@ export class VoiceCatalogService {
     const model = this.models.find(
       (item) => item.id === modelId && item.languages.includes(language),
     );
+    if (model?.backend === ESPEAK_BACKEND) throw new Error(ESPEAK_MISSING);
     if (model?.backend === 'breeze-tts') {
       if (acceptLicense !== true) throw new Error('Accept the Breeze TTS 2 model license.');
       if (!breezeSupported) throw new Error('Breeze TTS 2 has no Linux build yet.');

@@ -85,6 +85,40 @@
       "training": null,
       "devices": ["cpu", "cuda", "rocm"],
       "installLanguage": "fr"
+    },
+    {
+      "id": "espeak-ng-system",
+      "name": "System voice · eSpeak NG",
+      "repository": "espeak-ng/espeak-ng",
+      "backend": "espeak-ng",
+      "languages": [
+        "en",
+        "ar",
+        "zh",
+        "da",
+        "nl",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "he",
+        "hi",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "no",
+        "pl",
+        "pt",
+        "pt-BR",
+        "es",
+        "sw",
+        "sv",
+        "tr"
+      ],
+      "voiceIdentity": "system",
+      "training": null,
+      "devices": ["cpu"]
     }
   ]
 }
