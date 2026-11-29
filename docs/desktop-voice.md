@@ -1,56 +1,189 @@
-# Голос Capri в компаньоне Windows
+# Capri's voice on the Linux desktop
 
-Компаньон озвучивает новые английские ответы через локальную Chatterbox Turbo и выбранный LoRA-адаптер. Текущий локальный профиль `capri-en-v1` экспортирован после выбора пользователем дообученного варианта A из первых двух пар сравнения. Голосовые материалы и экспорт находятся в `data/`, не поставляются с открытым кодом.
+Capri can speak her replies aloud. Speech is optional and off by default: text
+chat works without any voice installed, and a voice failure is never reported as
+a language-model failure.
 
-У нового набора нейтральная стойка меняет формы рта по RMS настоящего воспроизведения и закрывает его в паузах. Это анимация по амплитуде, без фонемного распознавания. Другие позы сохраняют выбранное выражение: кадр стоящего персонажа не подменяет сидящий ради движения рта. Во время жеста поцелуя формы рта не накладываются поверх руки.
+## Choosing a voice
 
-Кнопка динамика в верхней панели включает и выключает речь; выбор сохраняется. Кнопка остановки или Esc останавливает воспроизведение и отменяет очередь речи. Новое сообщение также прерывает предыдущую озвучку. Пока Capri говорит после завершения текстового ответа, доступны и отправка нового сообщения, и остановка речи. Сохранённая история при запуске повторно не озвучивается.
+Pick a voice per language in **Settings → Language model → Voice models**: choose the
+**Voice language**, then the **Voice model**, and press **Use this voice model**.
 
-Синтез использует FP32 и те же параметры, что при прослушивании образцов: без квантования голосовой модели, изменения тембра, компрессии или перевода в MP3. T3 работает на CUDA. При достаточной свободной видеопамяти декодер также работает на CUDA; кодировщики референса остаются на CPU. Фраза передаётся как mono Float32 PCM 24 kHz через локальный сервис и IPC в Web Audio. Звук новых ответов не записывается на диск.
+| Voice                              | Runs on            | Download | Languages            | Status on Linux                                        |
+| ---------------------------------- | ------------------ | -------- | -------------------- | ------------------------------------------------------ |
+| **Kokoro 82M · Heart**             | CPU                | ~205 MB  | English              | Works, about 2× real time on a 4-core laptop CPU       |
+| **System voice · eSpeak NG**       | CPU                | none     | all speech languages | Works. Install `espeak-ng` with your package manager   |
+| Capri · Chatterbox Turbo           | CUDA / ROCm or CPU | yes      | English              | Needs the voice lock recompiled for Linux (see README) |
+| Capri · Chatterbox Multilingual v3 | CUDA / ROCm or CPU | yes      | many                 | Needs the multilingual lock recompiled for Linux       |
+| Capri · Qwen3-TTS 0.6B (BETA)      | CPU                | ~2.5 GB  | 10                   | Works, but slower than real time on most CPUs          |
+| Voice API (Settings → Voice API)   | remote provider    | none     | provider's           | Works; sends reply text to the provider                |
+| Breeze TTS 2 (BETA)                | Vulkan / CPU       | ~2.6 GB  | English, Mandarin    | No Linux build yet                                     |
 
-Это генерация **по целым предложениям**, а не нативная потоковая выдача аудиотокенов: голос начинает говорить, пока LLM дописывает ответ, однако каждое предложение сначала синтезируется целиком. Границы — точка, вопросительный и восклицательный знаки, точка с запятой и многоточие; запятые и двоеточия не разрывают фразу. Учтены десятичные числа, сокращения и закрывающие кавычки. Принудительных разрезов через 48/128 символов больше нет. Последний незаконченный фрагмент отправляется только после завершения текста. Первая длинная фраза может начать звучать позже; ожидание следующего аудио теперь приходится на границу предложений. Локальный сервис принимает предложения до 1 200 символов; сохраняются ограничения времени и числа звуковых токенов модели. Слишком длинная фраза не режется посередине и не обрезается молча: озвучка сообщает об ограничении, полный текст остаётся доступен. Остановка отправляет отмену конкретного запроса: она проверяется между токенами и шагами акустической модели. Уже выполняющийся CUDA kernel завершается перед отменой. Код вслух не читается. Звёздочки и эмодзи запрещены инструкциями и удаляются из новых ответов до показа и озвучки; слова внутри случайных звёздочек сохраняются и произносятся.
+Without a GPU to spare, for example on battery, use **Kokoro** for a natural
+voice or **eSpeak NG** when you want no download at all. eSpeak sounds robotic,
+but it starts instantly and draws almost no power.
 
-## Ускорение
+## Kokoro voice
 
-Субтитры автоматически следуют за воспроизведением: длительность каждого готового PCM-фрагмента известна из количества звуковых отсчётов. Целые предложения упаковываются по фактической ширине страницы, а переключение между предложениями происходит при старте соответствующего звука. Для одного длинного предложения время визуальных переходов приблизительно распределяется по длине частей; точного выравнивания каждого слова нет. Уже сгенерированный следующий звук не перелистывает страницу заранее. Ручная пауза и чтение истории временно отключают следование, возобновление возвращает к текущей позиции. При выключенной озвучке остаётся автоматический таймер чтения. Проверки: `tests/desktop-subtitles.test.mjs`, `tests/desktop-voice.test.mjs`, `node scripts/verify-speech-subtitles.mjs`; последний использует настоящий звуковой таймер Electron с искусственным PCM, без LLM/TTS, микрофона, физического звука и истории владельца.
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) is a small neural
+text-to-speech model (Apache-2.0). Capri speaks with its `af_heart` voice, a
+warm American English female voice. It runs on the CPU only, with no GPU and no
+Python: [ONNX Runtime](https://onnxruntime.ai/) runs the model inside the
+desktop app.
 
-В `config/companion-voice.json` доступны `mergeAdapter`, `cudaGraph` и `decoderDevice` (`auto`, `cpu`, `cuda:0`). По умолчанию адаптер один раз объединяется с весами в оперативной памяти, а цикл генерации использует CUDA Graph. Экспортированные веса на диске не изменяются. При запуске граф сравнивается с обычным forward; если проверка или захват не удались, используется обычный FP32-режим. Сервис объявляет готовность после прогрева на постоянном рабочем потоке. TF32 отключён.
+1. Install eSpeak NG (see below). Kokoro uses it to turn text into phonemes.
+2. In **Voice models**, choose **Kokoro 82M · Heart** and press **Download voice
+   model**. It downloads about 205 MB: the fp16 model and the voice styles from
+   the [kokoro-onnx release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0),
+   each checked against the size and SHA-256 pinned in
+   `config/kokoro-tts-upstream.json`. Files go to `data/speech/kokoro/`.
+3. Press **Use this voice model**.
 
-Режим `auto` проверяет свободную физическую VRAM с учётом WDDM, прежде чем переносить декодер. При нехватке памяти декодер возвращается на CPU. Qwen и CUDA-контекст голоса продолжают занимать VRAM: для тяжёлой игры используйте **Quit and unload models** или `stop.cmd`.
+Speed depends on your CPU. On a 4-core Ryzen 5 3550H it makes speech about twice
+as fast as it plays, so Capri starts talking two or three seconds after the first
+sentence is written and then keeps up. The first line after Capri starts also
+loads the model, about two seconds more. Inference uses one thread per physical
+core and runs in a worker thread, so the app stays responsive while Kokoro is
+busy.
 
-`preloadModels` и `keepAlive` в `config/core.json` управляют прогревом и удержанием моделей. Первый запуск включает подготовку OpenClaw в отдельной технической сессии, которая затем удаляется; история пользователя не сбрасывается. Прогрев Ollama использует те же настройки контекста, что рабочий диалог, и пропускается для уже загруженных моделей. Подробные замеры и ограничения: [performance.md](performance.md).
+The model stays in memory while Kokoro is the selected voice: about 300 MB, rising to about 400 MB while it speaks.
+Choosing another voice, **Quit and unload models**, or quitting Capri frees it.
 
-Существующий `data/openclaw/openclaw.json` автоматически не перезаписывается: если там у модели явно задан `params.keep_alive`, согласуйте его с `keepAlive` (для постоянного удержания — `-1`) и перезапустите службы. Локальная рабочая конфигурация уже согласована.
+How text becomes speech, in `apps/desktop/kokoro-phonemes.mjs` and
+`kokoro-voice.mjs`: eSpeak NG turns the text into IPA phonemes the way the
+Python `kokoro-onnx` package does, punctuation included. Those phonemes map to
+token ids, and the model renders them with the voice's style for that length.
+Lines longer than 510 tokens are split at sentences, then clauses, then words,
+and joined with a short pause. The Node output is identical to `kokoro-onnx` for
+the same text, except for one stress mark on a lone function word such as "what"
+after punctuation: espeak's command-line tool stresses it, its library does not.
 
-## Установка и профиль
+## eSpeak NG system voice
 
-1. Установите зависимости через `node tools/setup/setup.mjs voice` и подготовьте свой датасет по `voice-training.md`.
-2. После обучения и прослушивания экспортируйте выбранный checkpoint:
+eSpeak NG is a formant synthesizer: it builds speech from rules instead of a
+neural model, so there are no weights to download and nothing touches the GPU.
 
-   ```bat
-   voice.cmd export --adapter RUN_ID/epoch-006 --name capri-en-v1
+1. Install it: `sudo pacman -S espeak-ng` (Debian/Ubuntu: `sudo apt install espeak-ng`,
+   Fedora: `sudo dnf install espeak-ng`).
+2. In **Voice models**, choose **System voice · eSpeak NG** for each language you
+   want it to speak and press **Use this voice model**. It shows as installed as
+   soon as `espeak-ng` is on your `PATH`; there is no download button.
+3. Turn voice on with the speaker button in the top bar.
+
+If eSpeak NG has no voice for a language, selecting it fails with a message and
+the previous choice stays. Capri's speech languages map to eSpeak voices as
+follows: English uses `en-us` (falling back to `en-gb`), Mandarin `cmn`,
+Norwegian `nb`, Brazilian Portuguese `pt-br`, French `fr-fr`; the others use
+eSpeak's voice of the same code.
+
+Capri speaks with eSpeak's female `f5` variant. The adapter lives in
+`apps/desktop/espeak-voice.mjs`. Each line is sent to `espeak-ng` through
+standard input, so spoken text never appears in the process list. Its 22.05 kHz
+output is resampled to the 24 kHz PCM the player expects. Lines are limited to
+1,200 characters and 45 seconds of audio, the same limits as the other voices.
+No audio is written to disk.
+
+## Playback and controls
+
+- The speaker button in the top bar turns speech on and off; the choice is saved.
+- The stop button or **Esc** stops playback and drops the speech queue. A new
+  message also interrupts the previous reply. While Capri is still speaking
+  after the text has finished, you can both send a new message and stop speech.
+- Saved history is not read aloud again at startup.
+- Code is never read aloud. Asterisks and emoji are removed from new replies
+  before they are shown or spoken; words inside stray asterisks are kept.
+- In the neutral standing pose the mouth follows the loudness (RMS) of the audio
+  actually playing and closes in pauses. This is amplitude animation, not
+  phoneme recognition. Other poses keep their chosen expression.
+
+### Sentence-by-sentence synthesis
+
+Speech is generated **one whole sentence at a time**, not streamed as audio
+tokens. Capri starts speaking while the language model is still writing, but
+each sentence is synthesized in full before it plays. Sentences end at `.`, `?`,
+`!`, `;` and `…`; commas and colons do not split them. Decimal numbers,
+abbreviations and closing quotes are handled. The last unfinished fragment is
+sent only once the text is complete. A sentence too long for the voice is not cut
+in the middle or silently truncated: Capri reports the limit, and the full text
+stays on screen.
+
+### Subtitles
+
+Subtitles follow playback. The length of every PCM chunk is known from its
+sample count, so the page turns when the matching sentence starts to sound.
+Within one long sentence the timing of each part is estimated from its length;
+there is no per-word alignment. Manual pause and scrolling through history
+suspend following; resuming jumps back to the current line. With speech off,
+subtitles fall back to a reading timer.
+
+## Local Chatterbox service
+
+The Chatterbox voices run in a local Python service from
+`integrations/voice_runtime/`, using `.runtime/voice-training-venv/`. Capri
+starts it on demand. eSpeak NG, Breeze and the Voice API do not use it.
+
+- It listens on `127.0.0.1:8101`. Its token is kept in
+  `data/speech/companion-voice-token`. Every request, including health checks,
+  needs the token, and requests carrying an `Origin` header are refused. Neither
+  the token nor local paths reach the renderer.
+- The pinned base model and the hashes of the adapter and reference are checked
+  at startup.
+- It handles one request at a time; a concurrent request gets `409`. Stop
+  cancels the specific request, checked between tokens and acoustic-model steps.
+- Synthesis uses FP32 with no quantization, timbre change or compression. Audio
+  travels as mono Float32 PCM at 24 kHz over IPC to Web Audio.
+
+`config/companion-voice.json` controls it:
+
+| Key             | Meaning                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `profileDir`    | Exported voice profile to speak with                                                                                            |
+| `decoderDevice` | `auto`, `cpu` or `cuda:0`. `auto` moves the decoder to the GPU only when enough VRAM is free, and keeps it on the CPU otherwise |
+| `mergeAdapter`  | Merge the LoRA adapter into the weights once, in memory. Exported files on disk are not changed                                 |
+| `cudaGraph`     | Capture the generation loop as a CUDA Graph. It is checked against a normal forward pass at startup, with FP32 as fallback      |
+
+The service reports ready only after warming up. To free its memory before a
+game or other heavy work, use **Quit and unload models** or `npm stop`. Hiding
+Capri to the tray leaves the service running.
+
+### Your own trained profile
+
+1. Install the voice environment with `node tools/setup/setup.mjs voice` and
+   prepare a dataset as described in [voice training](voice-training.md).
+2. After training and listening, export the checkpoint you chose:
+
+   ```sh
+   .runtime/voice-training-venv/bin/python -m integrations.voice_training \
+     export --adapter RUN_ID/epoch-006 --name capri-en-v1
    ```
 
-   Для экспериментального датасета с автоматическими расшифровками укажите его конфигурацию перед командой: `voice.cmd --config data/voices/capri/en/first-run.local.json export ...`.
+   For a dataset with its own configuration, pass `--config <file>` before
+   `export`.
 
-3. Укажите каталог экспорта в `config/companion-voice.json`. Компаньон запускается через `capri.cmd` и поднимает сервис автоматически. Без локального профиля остаются доступны текстовые ответы; ошибка голоса не выдаётся за ошибку LLM.
+3. Point `profileDir` in `config/companion-voice.json` at the export.
 
-Сервис `integrations/voice_runtime/` использует `.runtime/voice-training-venv/`; дополнительных пакетов не требует. Адрес — `127.0.0.1:8101`, токен хранится отдельно в `data/speech/companion-voice-token`. Все запросы, включая health, требуют авторизации; запросы с Origin отклоняются. Токен и локальные пути не передаются renderer. Проверяются закреплённая базовая модель, хеш адаптера и референса. Вычисления выполняются по одному запросу; параллельный запрос получает 409.
+## Voice in calls
 
-`stop.cmd` и **Quit and unload models** останавливают новый голосовой сервис и освобождают его видеопамять. `status.cmd` показывает активный профиль. Скрытие окна в трей оставляет сервисы работающими.
+Routing Capri's voice into a call app (a virtual microphone) is not available on
+Linux yet. The planned mechanism is a PipeWire null sink and its monitor source;
+see the [roadmap](linux/roadmap.md#later-features-not-ported-yet).
 
-## Голос в звонке
+## Verification
 
-1. Включите микрофон Capri и выберите физическое устройство ввода в настройках микрофона.
-2. В **Settings → Voice calls** выберите сторону воспроизведения виртуального аудиокабеля и нажмите **Enable call output**. Если установлена пара Steam, выберите устройство воспроизведения **Steam Streaming Microphone**.
-3. В приложении звонка выберите сторону записи того же кабеля в качестве микрофона. Для пары Steam это **Microphone (Steam Streaming Microphone)**. Для прослушивания звонка оставьте наушники или колонки. [Документация Steam об аудиоустройствах Remote Play](https://help.steampowered.com/en/wizard/HelpWithGameIssue/?appid=353380&issueid=352&return_nodeid=208%2F1000&nodeid=209)
-
-При включённом **Share my microphone with the call** кабель передаёт выбранный микрофон. К нему добавляются реплики, отправленные через **Speak in call**. **Ask Capri in call** предлагает модели выбрать между локальным и общим ответом и доступна после включения **Allow Capri to choose where to speak**.
-
-Кнопка **Include system audio** добавляет звук Windows к распознаванию речи. С **Wake from system audio** имя Capri в звонке также открывает голосовой ввод. Распознанная команда остаётся в черновике, который отправляет пользователь.
-
-## Проверка
-
-`tests/desktop-voice.test.mjs` проверяет обработку потокового текста, сохранение слов внутри случайного выделения, отсутствие чтения кода, запуск во время загрузки модели, отмену устаревших ответов и порядок PCM-воспроизведения. `scripts/verify-companion-voice.mjs` делает короткий настоящий запрос в отдельной сессии, синтезирует его и проверяет запуск воспроизведения в Electron, остановку и переключение звука. Отчёт — `logs/companion-voice-integration.json`. Эта проверка не оценивает естественность или сходство голоса.
-
-`npm run benchmark:latency` измеряет три настоящих ответа OpenClaw → выбранный голос. Время подготовки служб указано отдельно, начало PCM фиксируется до передачи в renderer. Технические сессии удаляются после проверки. `tests/voice_runtime_test.py` запускается в окружении обучения и проверяет объединение LoRA, отмену и возврат декодера на CPU.
+- `tests/kokoro-voice.test.mjs`: phonemes against `kokoro-onnx`'s output for 20
+  tricky lines (numbers, quotes, brackets, abbreviations), batch splitting,
+  reading voice styles from numpy archives, the worker protocol, cancellation and
+  the installer.
+- `tests/espeak-voice.test.mjs`: voice mapping, decoding eSpeak's piped WAV,
+  stdin-only text, cancellation, and a real synthesis run when `espeak-ng` is
+  installed.
+- `tests/desktop-voice.test.mjs`: streaming text handling, words kept inside
+  stray emphasis, code not read aloud, stale replies cancelled, PCM playback order.
+- `tests/desktop-subtitles.test.mjs` and `node tools/verify/verify-speech-subtitles.mjs`:
+  subtitles against Electron's real audio clock, using synthetic PCM.
+- `node tools/verify/verify-companion-voice.mjs`: a short real request through
+  the selected local voice, played back in Electron, with stop and mute. It
+  reports to `logs/companion-voice-integration.json` and does not judge how
+  natural the voice sounds.
+- `npm run benchmark:latency`: three real replies from the model to the voice,
+  with service start-up timed separately.

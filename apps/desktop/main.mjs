@@ -132,6 +132,13 @@ import {
   voiceBackendChanged,
 } from './voice-catalog-service.mjs';
 import { BREEZE_LICENSE_URL, BreezeVoice } from './breeze-voice.mjs';
+import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice, espeakExecutable } from './espeak-voice.mjs';
+import {
+  KOKORO_BACKEND,
+  KOKORO_MISSING,
+  KOKORO_NEEDS_ESPEAK,
+  KokoroVoice,
+} from './kokoro-voice.mjs';
 import { ModelDeviceService } from './model-device-service.mjs';
 import { VoiceTrainingService } from './voice-training-service.mjs';
 import { ApplicationService } from '../../integrations/desktop-actions/service.mjs';
@@ -955,7 +962,7 @@ async function initializeDesktop() {
     voiceStartController?.abort();
     voice.close();
     voice.setReady(false);
-    await breezeVoice.cancel();
+    await stopNativeVoice();
     await voiceStartPromise?.catch(() => {});
     if (!verification) await stopManaged('companion-voice');
   };
@@ -1354,13 +1361,27 @@ async function initializeDesktop() {
     return speechModelsInstalled(root, language);
   };
   const breezeVoice = new BreezeVoice({ root });
-  const nativeVoice = (language) => {
-    if (language === 'off') return null;
+  const espeakVoice = new EspeakVoice();
+  const kokoroVoice = new KokoroVoice({ root });
+  const kokoroSetupMessage = () => (espeakExecutable() ? KOKORO_MISSING : KOKORO_NEEDS_ESPEAK);
+  const stopNativeVoice = () =>
+    Promise.all([breezeVoice.cancel(), espeakVoice.cancel(), kokoroVoice.cancel()]);
+  const selectedVoiceBackend = (language) => {
     try {
-      return selectedVoiceModel(root, language).backend === 'breeze-tts' ? breezeVoice : null;
+      return selectedVoiceModel(root, language).backend;
     } catch {
       return null;
     }
+  };
+  const nativeVoice = (language) => {
+    if (language === 'off') return null;
+    const backend = selectedVoiceBackend(language);
+    if (backend === 'breeze-tts') return breezeVoice;
+    if (backend === ESPEAK_BACKEND) return espeakVoice.forLanguage(language);
+    if (backend === KOKORO_BACKEND) return kokoroVoice;
+    // Another voice is selected: free Kokoro's model memory.
+    kokoroVoice.close();
+    return null;
   };
   const voice = new VoiceService({
     url: companionVoiceUrl(),
@@ -2988,9 +3009,13 @@ async function initializeDesktop() {
       !speechModelsInstalled(root, voice.language)
     ) {
       voice.fail(
-        voice.language === 'en'
-          ? ENGLISH_VOICE_SETUP_MESSAGE
-          : 'Multilingual voice is not installed. Open Languages and install multilingual speech.',
+        selectedVoiceBackend(voice.language) === ESPEAK_BACKEND
+          ? ESPEAK_MISSING
+          : selectedVoiceBackend(voice.language) === KOKORO_BACKEND
+            ? kokoroSetupMessage()
+            : voice.language === 'en'
+              ? ENGLISH_VOICE_SETUP_MESSAGE
+              : 'Multilingual voice is not installed. Open Languages and install multilingual speech.',
       );
       return;
     }
@@ -3499,7 +3524,8 @@ async function initializeDesktop() {
       metadataRpc.stop();
       voice.close();
       voice.setReady(false);
-      await breezeVoice.cancel();
+      await stopNativeVoice();
+      kokoroVoice.close();
       requestRouter.pause();
       // Keep an already enabled, explicitly authorized CPU microphone available for wake requests.
       if (!microphone.capture) microphone.worker.close();
@@ -5003,7 +5029,8 @@ async function initializeDesktop() {
     metadataRpc.stop();
     chat.cancel();
     voice.close();
-    await breezeVoice.cancel();
+    await stopNativeVoice();
+    kokoroVoice.close();
     microphone.close();
     requestRouter.close();
     setBackend('stopping', message);
@@ -5070,7 +5097,8 @@ async function initializeDesktop() {
     metadataRpc.stop();
     chat.cancel();
     voice.close();
-    await breezeVoice.cancel();
+    await stopNativeVoice();
+    kokoroVoice.close();
     microphone.close();
     requestRouter.close();
     setBackend('stopping', 'Stopping Capri and freeing model memory…');
@@ -7288,7 +7316,8 @@ async function initializeDesktop() {
       wakeLanguage: () => (voice.language === 'off' ? 'en' : voice.language),
       wakeIdentity: () => {
         if (externalTts.config.enabled) return JSON.stringify(externalTts.config);
-        if (nativeVoice(voice.language)) return breezeVoice.identity();
+        const native = nativeVoice(voice.language);
+        if (native) return native.identity();
         const config = companionVoiceSettings();
         try {
           return (
@@ -7394,7 +7423,7 @@ async function initializeDesktop() {
       }),
       voiceHealth: () =>
         nativeVoice(voice.language) && !externalTts.config.enabled
-          ? { ready: voice.ready, activeEngine: 'breeze-tts' }
+          ? { ready: voice.ready, activeEngine: selectedVoiceBackend(voice.language) }
           : request(`${companionVoiceUrl()}/health`, {
               headers: companionVoiceHeaders(),
               timeout: 2500,
@@ -8585,7 +8614,8 @@ async function initializeDesktop() {
       settingsHost?.destroy();
       chat.cancel();
       voice.close();
-      void breezeVoice.cancel();
+      void stopNativeVoice();
+      kokoroVoice.close();
       microphone.close();
       requestRouter.close();
       saveWindow();
