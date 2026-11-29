@@ -44,8 +44,7 @@ export function estimateMemoryBudget(selection, hardware) {
   if (selection.recognition)
     add(estimates[english ? 'recognitionEnglish' : 'recognitionMultilingual']);
   if (selection.router) add(estimates.router);
-  if (selection.voiceMode === 'qwen') add(estimates.voiceQwenCpu);
-  else if (selection.voiceMode && selection.voiceMode !== 'off') {
+  if (selection.voiceMode && selection.voiceMode !== 'off') {
     const voice = estimates[english ? 'voiceEnglish' : 'voiceMultilingual'];
     if (!gpu) add({ ram: voice.cpuRam, vram: [0, 0] });
     else {

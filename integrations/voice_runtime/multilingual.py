@@ -155,25 +155,22 @@ class VoicePool:
         selected = selected_voice(language)
         if self.config.get('validateTurbo'):
             selected = dict(backend='chatterbox-turbo')
-        if language == 'zh' and self.language != 'zh' and selected['backend'] != 'qwen3-tts':
+        if language == 'zh' and self.language != 'zh':
             # Selected-language installations may omit Chinese-only data.
             verified_model('chinese')
-        qwen = selected['backend'] == 'qwen3-tts'
         component = selected.get('component', 'tts')
         kind = ('turbo' if selected['backend'] == 'chatterbox-turbo' else
-                'qwen3-tts' if qwen else selected.get('component', 'multilingual-v3'))
+                selected.get('component', 'multilingual-v3'))
         if kind != self.kind:
             # Verify optional weights before releasing a working English backend.
             if selected['backend'] == 'chatterbox-multilingual-v3':
                 verified_model(component)
-            if qwen:
-                from .qwen import QwenVoice
             self.voice = None
             self.kind = None
             gc.collect()
             torch.cuda.empty_cache()
             self.voice = (CapriVoice(self.config) if kind == 'turbo' else
-                          QwenVoice(self.config) if qwen else MultilingualVoice(self.config, component))
+                          MultilingualVoice(self.config, component))
             self.kind = kind
         self.language = language
         check_cancelled(cancelled)
@@ -194,9 +191,6 @@ class VoicePool:
         compute = self.config.get('computeDevice', 'cuda:0')
         precision = ('float16-t3/float32-decoder'
                      if self.kind in {'multilingual-v3', 'tts-pt-br'} and compute != 'cpu' else 'float32')
-        if self.kind in {'qwen3-tts', 'qwen3-tts-ru-lora'} and voice is not None:
-            compute = voice.decoder_device
-            precision = voice.precision
         return dict(activeEngine=self.kind, language=self.language, decoderDevice=getattr(voice, 'decoder_device', None),
                     computeDevice=compute,
                     decoderReason=getattr(voice, 'decoder_reason', None),

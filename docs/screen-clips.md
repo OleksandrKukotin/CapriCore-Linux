@@ -2,7 +2,7 @@
 
 With the microphone enabled, say **Capri, clip that** (or **Hey, Capri, clip that**). The usual wake gate and accurate final speech recognition still apply. You can also type the command. Variants include “clip this”, “clip it”, “take a screenshot” and “save a screen shot”. Questions, quotations, negations and extra unrelated instructions do not silently trigger a capture.
 
-The command runs locally without asking Qwen to plan an action or analyse the image. It saves one PNG, then Capri confirms **Clipped it.** through the normal subtitles and voice, if voice replies are enabled. **Open** and **Folder** buttons appear above the input. The native menu also offers **Open screenshots folder**. Open buttons only access generated PNG IDs or this fixed folder, not arbitrary paths.
+The command runs locally without asking the language model to plan an action or analyse the image. It saves one PNG, then Capri confirms **Clipped it.** through the normal subtitles and voice, if voice replies are enabled. **Open** and **Folder** buttons appear above the input. The native menu also offers **Open screenshots folder**. Open buttons only access generated PNG IDs or this fixed folder, not arbitrary paths.
 
 ## Source and files
 

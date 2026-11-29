@@ -101,30 +101,22 @@ export function parseVoiceDevices(text) {
     return value ? [value] : [];
   });
 }
-export async function probeVoiceDevices(
-  root,
-  python,
-  { env = {}, qwen = false, runImpl = run } = {},
-) {
+export async function probeVoiceDevices(root, python, { env = {}, runImpl = run } = {}) {
   if (!python || !existsSync(python)) return [];
   try {
-    const result = await runImpl(
-      python,
-      ['-m', 'integrations.voice_runtime.device_inventory', ...(qwen ? ['--qwen'] : [])],
-      {
-        cwd: root,
-        env: {
-          ...unrestrictedDeviceEnvironment(process.env),
-          ...env,
-          PYTHONUTF8: '1',
-          PYTHONDONTWRITEBYTECODE: '1',
-        },
-        windowsHide: true,
-        timeout: 15000,
-        maxBuffer: 65536,
-        encoding: 'utf8',
+    const result = await runImpl(python, ['-m', 'integrations.voice_runtime.device_inventory'], {
+      cwd: root,
+      env: {
+        ...unrestrictedDeviceEnvironment(process.env),
+        ...env,
+        PYTHONUTF8: '1',
+        PYTHONDONTWRITEBYTECODE: '1',
       },
-    );
+      windowsHide: true,
+      timeout: 15000,
+      maxBuffer: 65536,
+      encoding: 'utf8',
+    });
     return parseVoiceDevices(result.stdout);
   } catch {
     return [];
@@ -150,12 +142,12 @@ export async function voiceDeviceLaunch(
   root,
   python,
   runtimeEnv,
-  { probe = probeVoiceDevices, qwen = false } = {},
+  { probe = probeVoiceDevices } = {},
 ) {
   const id = voiceDevicePreference(readModelDevices(root).voice);
   const selected = resolveModelDevice(
     id,
-    id === 'auto' || id === 'cpu' ? [] : await probe(root, python, { env: runtimeEnv, qwen }),
+    id === 'auto' || id === 'cpu' ? [] : await probe(root, python, { env: runtimeEnv }),
   );
   return {
     key: id,

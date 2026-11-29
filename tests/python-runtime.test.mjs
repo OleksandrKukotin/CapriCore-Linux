@@ -229,13 +229,3 @@ test('AMD voice uses Python 3.12 and retries one HIP adapter at a time', async (
   assert.equal(sync.includes('--torch-backend'), false);
   assert.equal(sync.includes('--pytorch-profile'), false);
 });
-
-test('accelerated Qwen voice is switched off until Linux wheels are pinned', async () => {
-  const root = folder();
-  const tools = fakePythonToolchain(root);
-  const setup = speechSetup({ root, execute: tools.execute, findUv: tools.findUv });
-  await assert.rejects(setup.qwen({ rocm: true }), {
-    code: 'CAPRI_PLATFORM_UNAVAILABLE',
-  });
-  assert.equal(tools.commands.length, 0);
-});

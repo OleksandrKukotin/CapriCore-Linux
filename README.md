@@ -18,7 +18,7 @@ Capri is a Linux AI desktop companion powered by OpenClaw. Run a bundled local m
 | Hardware probe, VRAM/GPU load, CPU temperature, process load                                              | Works (DRM sysfs, hwmon, `/proc`)                                                                                                                                                                                                                   |
 | Desktop window                                                                                            | Opens and is clickable on Wayland and moves by its header. Its transparent area also catches clicks; resizing is off on Wayland                                                                                                                     |
 | Native avatar overlay                                                                                     | Out of her frame, Capri roams, teleports and takes headpats on a Rust layer-shell surface ([`apps/overlay`](apps/overlay), `npm run overlay:build`): KDE Plasma and wlroots compositors. GNOME has no layer-shell, so she stays in the window there |
-| Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router, voice and Qwen locks must be recompiled for Linux first. Accelerated Qwen voice is unavailable                                                  |
+| Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router and Chatterbox voice locks must be recompiled for Linux first. eSpeak NG and Kokoro speak on the CPU now                                         |
 | Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled ([details](docs/screen-observation.md#on-linux))                                                               |
 | App actions (launch, browser drafts), awareness, call audio, virtual camera, tool sandbox                 | Not ported yet: these report "not available on Linux yet"                                                                                                                                                                                           |
 
@@ -117,12 +117,11 @@ environment under `.runtime/`:
 node tools/setup/setup.mjs recognition [en|fast-multi|multi]
 node tools/setup/setup.mjs voice [--profile auto|legacy|blackwell|amd]
 node tools/setup/setup.mjs multilingual --language <code>
-node tools/setup/setup.mjs qwen
 node tools/setup/setup.mjs router
 ```
 
 `recognition` uses a lock that already installs on Linux (CI checks it). The
-router, voice, multilingual and Qwen locks were compiled for Windows; until they
+router, voice and multilingual locks were compiled for Windows; until they
 are recompiled for Linux, those commands will not complete.
 
 For a voice that needs no Python, no download and no GPU, install eSpeak NG from
@@ -204,11 +203,8 @@ memory before downloading. Local models need no cloud API account; gated Hub
 repositories may require accepting their license and providing an HF token.
 
 For **voice**, the supported adapters include Chatterbox Turbo (English),
-Chatterbox Multilingual, **Qwen3-TTS 0.6B Base (CPU, BETA)** and the
-**Kokoro 82M** (CPU, about 205 MB) and the **eSpeak NG system voice** (CPU, no
-download). Qwen3-TTS adds an
-estimated **4–8 GiB RAM**, needs no dedicated VRAM for synthesis and may run slower
-than real time. Language availability depends on the adapter. Downloading an
+Chatterbox Multilingual, **Kokoro 82M** (CPU, about 205 MB) and the
+**eSpeak NG system voice** (CPU, no download). Language availability depends on the adapter. Downloading an
 arbitrary Hub TTS model does not make it compatible or guarantee Capri's voice.
 
 ### Hardware profiles
@@ -245,21 +241,20 @@ Capri's process working sets, separately from total system usage.
 
 ### Optional speech and local components
 
-| Enabled component                       | Additional RAM estimate | Additional VRAM estimate |
-| --------------------------------------- | ----------------------- | ------------------------ |
-| English Chatterbox voice                | 2–4 GiB                 | 2.5–4 GiB                |
-| Multilingual Chatterbox voice (BETA)    | 3–6 GiB                 | 3–6 GiB                  |
-| Hugging Face Qwen3-TTS CPU voice (BETA) | 4–8 GiB                 | 0 GiB                    |
-| English recognition on CPU              | 1–3 GiB                 | 0 GiB                    |
-| Multilingual recognition on CPU         | 2–5 GiB                 | 0 GiB                    |
-| CPU request classifier                  | 0.1–0.5 GiB             | 0 GiB                    |
+| Enabled component                    | Additional RAM estimate | Additional VRAM estimate |
+| ------------------------------------ | ----------------------- | ------------------------ |
+| English Chatterbox voice             | 2–4 GiB                 | 2.5–4 GiB                |
+| Multilingual Chatterbox voice (BETA) | 3–6 GiB                 | 3–6 GiB                  |
+| English recognition on CPU           | 1–3 GiB                 | 0 GiB                    |
+| Multilingual recognition on CPU      | 2–5 GiB                 | 0 GiB                    |
+| CPU request classifier               | 0.1–0.5 GiB             | 0 GiB                    |
 
 The app/core and transient memory retrieval have a separate planning allowance of
 **2–4 GiB RAM** and approximately **0.2–1.2 GiB graphics memory**. A discrete GPU
 is not required for the interface. Larger context, images and model loading can
 increase peaks. These ranges are estimates, not measured guarantees or download
 sizes. Chatterbox voice uses NVIDIA CUDA or experimental support for selected
-supported AMD ROCm GPUs; Qwen3-TTS provides the separate CPU voice option.
+supported AMD ROCm GPUs; Kokoro and eSpeak NG are the CPU voice options.
 See [AMD voice requirements](docs/amd-voice.md) and [hardware policy](docs/hardware.md).
 
 **Settings → API connections → AI apps and ChatGPT plan** can discover installed
@@ -309,7 +304,7 @@ Choose **Language model** in Settings to download and switch between Gemma 3 1B,
 Ministral 3 3B, Gemma 4 E4B and Gemma 4 12B, or the BETA Gemma 4 E2B. The menu shows
 separate RAM/VRAM estimates for each choice. [Model selection](docs/models.md).
 
-Optional inference routes include [external AI providers](docs/external-api.md), local Hugging Face GGUF imports, and the bundled Gemma 3, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, CPU Qwen3-TTS (BETA), or an optional [external voice API](docs/external-tts.md). [AMD speech requirements](docs/amd-voice.md).
+Optional inference routes include [external AI providers](docs/external-api.md), local Hugging Face GGUF imports, and the bundled Gemma 3, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, the Kokoro or eSpeak NG CPU voices, or an optional [external voice API](docs/external-tts.md). [AMD speech requirements](docs/amd-voice.md).
 
 ## Privacy and safety
 

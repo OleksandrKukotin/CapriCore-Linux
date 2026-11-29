@@ -16,8 +16,7 @@ GPL-3.0-only applies to project-owned code. LICENSE contains the full license te
 | AMD ROCm                               | Optional SDK/PyTorch voice packages; individual AMD/upstream licenses                                                                                          |
 | Discord                                | Optional local RPC integration; no Discord client or account credential is redistributed                                                                       |
 | VB-CABLE                               | Optional unmodified VB-Audio driver, downloaded from its official host only after the user requests installation; separate donationware license                |
-| Qwen models                            | Optional weights and their model-card/license terms                                                                                                            |
-| Qwen3-TTS                              | Optional Apache-2.0 `qwen-tts` runtime and pinned Qwen3-TTS-12Hz-0.6B-Base weights; retain upstream notices                                                    |
+| Qwen 2.5 (NPU catalog)                 | Listed for the NPU path, which is not available on Linux; model-card/license terms                                                                             |
 | Chatterbox                             | Pinned optional vendor source; retain vendor LICENSE                                                                                                           |
 | Sherpa-ONNX, Parakeet, Whisper, Silero | Optional ASR/VAD manifests and upstream terms                                                                                                                  |
 | PyTorch and Python packages            | Locked optional environments and individual licenses                                                                                                           |
@@ -46,8 +45,6 @@ applies to its inference runtime. Model weights are separate downloads listed in
 is from Mistral AI's Apache-2.0 model repository.
 
 Reviewed security backports modify minimatch and glob code shipped with OpenClaw/npm while retaining their upstream license and copyright notices. The exact changes and checksums are included in [the security backport manifest](config/dependency-security-patches.json), with [scope and verification notes](docs/security-backports.md). Original version numbers remain truthful; version-based audit warnings are not suppressed.
-
-The optional Qwen speech adapter installs its own CPU runtime from the hash-locked `config/requirements-qwen-tts.lock`. The [upstream code license](https://github.com/QwenLM/Qwen3-TTS/blob/main/LICENSE) and the [pinned model card](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/blob/5d83992436eae1d760afd27aff78a71d676296fc/README.md) specify Apache-2.0. `config/qwen-tts-upstream.json` records the exact model revision and artifact hashes. No Qwen weights, user reference recordings or trained candidates are embedded in the Capri source release. Hugging Face discovery also shows other repositories; their individual model-card and license terms apply, and availability on the Hub does not grant rights to recordings or voice identity.
 
 A publisher can explicitly build a setup executable with a separate trained voice artifact using --voice-pack. That artifact contains only the runtime adapter, configuration and reference audio, with a VOICE_PACK_MANIFEST.json and VOICE-PACK-NOTICE.md. It remains outside the source export and outside the code license. Base Chatterbox weights are obtained separately from the pinned upstream repository. Packaging records provenance; it does not assert permission for third-party source recordings or performances.
 

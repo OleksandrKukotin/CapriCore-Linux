@@ -42,7 +42,7 @@ exists.
   82M (natural English, about 2× real time on a laptop CPU). Both need the
   `espeak-ng` package. Setup is ported to Node with a uv-managed Python per
   component. The recognition lock installs on Linux (CI proves it). The
-  Chatterbox voice, router and Qwen locks are still Windows builds.
+  Chatterbox voice and router locks are still Windows builds.
   [Voice guide](docs/desktop-voice.md)
 - **Perception and actions.** Scoped file tools work. Screen snapshot and
   observation work through `grim` on wlroots compositors and Spectacle on KDE
@@ -234,9 +234,8 @@ supplies Hub packages, other model families and per-language selection.
 **State on Linux.** eSpeak NG and Kokoro 82M run on the CPU in Node, with no
 Python worker; Kokoro uses ONNX Runtime (`onnxruntime-node`). Chatterbox voice
 needs the CUDA or ROCm voice locks
-recompiled for `x86_64-manylinux_2_28`. Accelerated Qwen pins `win_amd64`
-wheels and reports unavailable. The Qwen3-TTS CPU beta needs its lock
-recompiled. The NPU (OpenVINO) setup is not ported. Linux helps here: ROCm and
+recompiled for `x86_64-manylinux_2_28`. The Qwen3-TTS voice was removed with
+the other Chinese models. The NPU (OpenVINO) setup is not ported. Linux helps here: ROCm and
 CUDA are first-class on Linux, and PyTorch ships official ROCm wheels.
 
 **Preserve the voice first.** The English voice is the pinned Chatterbox Turbo
@@ -516,7 +515,7 @@ or KWallet). [Implementation plan](docs/plans/hugging-face-integration.md)
 - [x] **CAP-17C — Local language models.** Import complete GGUF sets and optional projectors through the managed host; select, cancel, repair and remove.
 - [ ] **CAP-17C — Linux check.** Import, select and chat with a Hub GGUF model end to end on Linux with Vulkan, then CUDA and ROCm builds of `llama-server`.
 - [ ] **CAP-17C — Broader qualification.** Templates, context, tools, vision, switching and recovery for each advertised architecture and quantization.
-- [ ] **CAP-17D — Voice adapters on Linux.** Per-language Chatterbox Turbo, multilingual Chatterbox and Qwen3-TTS CPU adapters, and English Turbo training with audition and rollback. The code exists; it installs once the voice locks are rebuilt for Linux.
+- [ ] **CAP-17D — Voice adapters on Linux.** Per-language Chatterbox Turbo and multilingual Chatterbox adapters, and English Turbo training with audition and rollback. The code exists; it installs once the voice locks are rebuilt for Linux.
 - [x] **CAP-17D — CPU voices without Python.** The eSpeak NG system voice and Kokoro 82M · Heart (English) through ONNX Runtime in Node.
 - [ ] **CAP-17D — Broader voice qualification.** Language and device quality and latency; more Kokoro voices and languages; training recipes only for compatible architectures.
 - [x] **CAP-17E — Hub access and cloud preset.** Optional gated/private Hub access and a Hugging Face Inference Providers OpenAI-compatible preset.

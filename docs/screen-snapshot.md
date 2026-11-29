@@ -4,7 +4,7 @@ For the separately enabled periodic mode, see [screen-observation.md](screen-obs
 On Linux, read [its Linux section](screen-observation.md#on-linux) first: capture uses
 `grim`, offers monitors only, and the model that reads the image may be Claude.
 
-Open Menu → Screen snapshot…, choose one window or monitor, press Capture once, inspect the preview and enter a question. Ask Capri sends that one image to the already selected local Qwen vision model. The reply uses the normal subtitles, avatar and selected English voice. Start an ordinary conversation first if this is a new installation; the text-only commit requires an existing shared session.
+Open Menu → Screen snapshot…, choose one window or monitor, press Capture once, inspect the preview and enter a question. Ask Capri sends that one image to the selected local vision model. The reply uses the normal subtitles, avatar and selected English voice. Start an ordinary conversation first if this is a new installation; the text-only commit requires an existing shared session.
 
 Nothing is captured on startup. Source enumeration requests zero-sized thumbnails and no window icons; it lists names without collecting preview images from other sources. The actual display-media request is bound to the selected source, current trusted main frame and a user gesture. A missing/expired source fails rather than falling back to the whole monitor. The REC indicator appears while the selected-source stream is active. Frames are resized to at most 1280×720.
 
@@ -27,6 +27,6 @@ node scripts/verify-visual-context.mjs
 node scripts/verify-vision-model.mjs
 ```
 
-Native/Electron tests capture only a generated owned window with a red square and blue circle, verify real pixels, source binding, stream release, camera denial and preview cleanup. The real dialogue test uses an isolated Gateway/profile, actual local Qwen, shared-history commit and ordinary-agent recall. The optional voice check also verifies the selected trained voice packets and Web Audio playback with physical output muted. Tests never capture the user's desktop content. Synthetic-image inference produced first text in about 4.58 seconds on this PC; that is one visual test, not a universal first-audio guarantee. Private reports are under `logs/`.
+Native/Electron tests capture only a generated owned window with a red square and blue circle, verify real pixels, source binding, stream release, camera denial and preview cleanup. The real dialogue test uses an isolated Gateway/profile, the actual local model, shared-history commit and ordinary-agent recall. The optional voice check also verifies the selected trained voice packets and Web Audio playback with physical output muted. Tests never capture the user's desktop content. Synthetic-image inference produced first text in about 4.58 seconds on this PC; that is one visual test, not a universal first-audio guarantee. Private reports are under `logs/`.
 
 For an existing developer installation, run `node scripts/configure-perception.mjs` and restart Gateway/desktop. The normal initializer includes the plugin for new installations. This changes context plumbing only; it grants no screen/camera access.

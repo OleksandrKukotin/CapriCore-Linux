@@ -113,12 +113,6 @@ function ttsCompatibility(repository) {
       status: 'curated',
       message: 'Use the Capri language settings for the pinned multilingual voice.',
     };
-  if (/^Qwen\/Qwen3-TTS-12Hz-(?:0\.6B|1\.7B)-/.test(repository))
-    return {
-      adapter: 'qwen3-tts',
-      status: 'experimental',
-      message: 'Requires a compatible Qwen TTS voice runtime and language profile.',
-    };
   return {
     adapter: null,
     status: 'unsupported',

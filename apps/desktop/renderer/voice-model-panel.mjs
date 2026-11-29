@@ -6,8 +6,14 @@ import {
   createAudioOutputContext,
 } from './local-audio-output.mjs';
 
-const usesVoiceCatalogInstaller = (model) =>
-  ['qwen3-tts', 'breeze-tts', 'kokoro'].includes(model?.backend);
+const usesVoiceCatalogInstaller = (model) => ['breeze-tts', 'kokoro'].includes(model?.backend);
+
+/** The CPU voice to offer when a GPU voice cannot run: Kokoro, else eSpeak NG. */
+function cpuAlternative(models, language) {
+  const usable = (backend) =>
+    models.find((item) => item.backend === backend && item.languages.includes(language));
+  return usable('kokoro') ?? usable('espeak-ng');
+}
 
 export function voiceModelInstallLanguage(model, language) {
   // English Multilingual still needs the shared multilingual weights, not Turbo.
@@ -66,8 +72,6 @@ export class VoiceModelPanel {
         </div>
       </div>
       <div class="settings-actions"><button id="voice-model-install" type="button">Download voice model</button><button id="voice-model-install-cancel" type="button" hidden>Cancel download</button><button id="voice-model-select" type="button">Use this voice model</button></div>
-      <div id="voice-model-rocm-actions" class="settings-actions" hidden><button id="voice-model-rocm" type="button">Install AMD ROCm acceleration</button></div>
-      <p id="voice-model-rocm-help" class="settings-help" hidden></p>
       <p id="voice-model-install-status" role="status" aria-live="polite"></p>
       <button id="voice-model-cpu-alternative" type="button" data-untranslated hidden></button>
       <div id="voice-model-training">
@@ -97,12 +101,7 @@ export class VoiceModelPanel {
     this.get('choice').onchange = () => this.details();
     this.get('breeze-accept').onchange = () => this.details();
     this.get('cpu-alternative').onclick = () => {
-      const model = this.value.models.find(
-        (item) =>
-          item.backend === 'qwen3-tts' &&
-          item.devices.includes('cpu') &&
-          item.languages.includes(this.get('language').value),
-      );
+      const model = cpuAlternative(this.value.models, this.get('language').value);
       if (!model) return;
       this.get('choice').value = model.id;
       this.details();
@@ -124,9 +123,6 @@ export class VoiceModelPanel {
       language: this.get('language').value,
     });
     action('select', async () => this.show(await api.selectVoiceModel(selection())));
-    action('rocm', async () =>
-      this.show(await api.installVoiceModel({ ...selection(), rocm: true })),
-    );
     action('breeze-license', () => api.openBreezeLicense());
     action('breeze-import', async () => {
       this.importingBreezeVoice = true;
@@ -383,23 +379,8 @@ export class VoiceModelPanel {
           : 'Import a .breeze voice profile to use this model.',
       { name },
     );
-    const qwen = model?.backend === 'qwen3-tts';
-    const rocmInstalled = qwen && this.value.qwenRocmReady;
-    const rocmOffered = qwen && this.value.qwenRocmSupported;
-    this.get('rocm-actions').hidden = !model?.installed || !rocmOffered || rocmInstalled;
-    this.get('rocm').disabled = busy;
-    this.get('rocm-help').hidden = !rocmInstalled && !rocmOffered;
-    this.get('rocm-help').textContent = this.ui.text(
-      rocmInstalled
-        ? 'AMD ROCm is installed. Select a Radeon GPU or Automatic in Model devices.'
-        : 'AMD ROCm requires Windows 11, a supported Radeon GPU, a compatible AMD driver and 12 GiB of free disk space.',
-    );
     this.get('import').disabled = busy;
-    const devices = qwen
-      ? ['CPU', ...(rocmInstalled ? ['AMD ROCm'] : [])]
-      : breeze
-        ? ['Vulkan', 'CPU']
-        : model?.devices;
+    const devices = breeze ? ['Vulkan', 'CPU'] : model?.devices;
     const identity = breeze
       ? ''
       : ' · ' +
@@ -413,7 +394,7 @@ export class VoiceModelPanel {
                 ? 'LoRA'
                 : this.ui.text('Capri reference voice'));
     this.get('details').textContent = model
-      ? `${model.repository} · ${this.ui.text(model.installed ? 'Installed' : 'Not installed')}${identity} · ${devices.join(' / ')}${model.downloadBytes ? ` · ${this.ui.text('Model weights')} ≈ ${(model.downloadBytes / 1e9).toFixed(2)} GB` : ''}${model.minimumFreeBytes ? ` · ${this.ui.text('Required free space')} ≈ ${(model.minimumFreeBytes / 1e9).toFixed(1)} GB` : ''}${qwen && !rocmInstalled ? '. ' + this.ui.text('CPU speech is experimental and can be slower than real time.') : ''}`
+      ? `${model.repository} · ${this.ui.text(model.installed ? 'Installed' : 'Not installed')}${identity} · ${devices.join(' / ')}${model.downloadBytes ? ` · ${this.ui.text('Model weights')} ≈ ${(model.downloadBytes / 1e9).toFixed(2)} GB` : ''}${model.minimumFreeBytes ? ` · ${this.ui.text('Required free space')} ≈ ${(model.minimumFreeBytes / 1e9).toFixed(1)} GB` : ''}`
       : '';
     const trainable = model?.id === 'chatterbox-turbo' && language === 'en';
     this.get('approve-train').hidden = !trainable;
@@ -435,55 +416,34 @@ export class VoiceModelPanel {
       checking: 'Checking speech components…',
       python: 'Preparing speech installer…',
       'voice-pack': 'Preparing Capri’s included voice…',
-      dependencies: install.rocm
-        ? 'Unpacking and installing AMD ROCm packages…'
-        : 'Installing voice dependencies…',
-      'rocm-prepare': 'Checking cached AMD ROCm packages…',
-      'rocm-connect': 'Connecting to the AMD ROCm package source…',
-      'rocm-download': 'Downloading AMD ROCm packages…',
-      'rocm-retry': 'AMD ROCm download interrupted. Retrying…',
+      dependencies: 'Installing voice dependencies…',
       'voice-runtime': 'Installing voice dependencies…',
       'voice-models': 'Downloading multilingual voice…',
-      verify: install.rocm ? 'Verifying AMD ROCm acceleration…' : 'Checking voice files…',
+      verify: 'Checking voice files…',
     };
     this.get('install-status').textContent = this.ui.text(
       install.error ??
         (install.phase === 'installing'
           ? (stages[install.stage] ?? 'Downloading voice model…')
           : install.phase === 'ready'
-            ? install.rocm
-              ? 'AMD ROCm is installed.'
-              : 'Voice model installed.'
+            ? 'Voice model installed.'
             : ''),
     );
     const progress = voiceModelInstallProgress(install);
     if (progress !== null) {
       const { received, total } = install.progress;
-      if (
-        (install.rocm || breeze) &&
-        Number.isSafeInteger(received) &&
-        Number.isSafeInteger(total)
-      ) {
+      if (breeze && Number.isSafeInteger(received) && Number.isSafeInteger(total)) {
         const format = new Intl.NumberFormat(this.ui.language, { maximumFractionDigits: 2 });
         this.get('install-status').textContent +=
           ` ${format.format(received / 2 ** 30)} / ${format.format(total / 2 ** 30)} GiB`;
       }
       if (progress >= 1) this.get('install-status').textContent += ` · ${Math.floor(progress)}%`;
     }
+    const alternative = cpuAlternative(this.value.models, language);
     this.get('cpu-alternative').textContent =
-      this.ui.text('Voice model') + ' · Qwen3-TTS · CPU (BETA)';
-    this.get('cpu-alternative').title = this.ui.text(
-      'CPU speech is experimental and can be slower than real time.',
-    );
+      this.ui.text('Voice model') + ' · ' + (alternative?.name ?? '');
     this.get('cpu-alternative').hidden =
-      busy ||
-      install.errorCode !== 'CAPRI_VOICE_GPU_UNSUPPORTED' ||
-      !this.value.models.some(
-        (item) =>
-          item.backend === 'qwen3-tts' &&
-          item.devices.includes('cpu') &&
-          item.languages.includes(language),
-      );
+      busy || install.errorCode !== 'CAPRI_VOICE_GPU_UNSUPPORTED' || !alternative;
   }
   speechStatus(value) {
     this.speech = value;

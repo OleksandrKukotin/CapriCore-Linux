@@ -20,7 +20,7 @@ export function contextUsage(session, { model, contextTokens }) {
   };
 }
 
-/** A shared read-only probe. It never wakes Qwen, runs inference or reads chat
+/** A shared read-only probe. It never wakes the language model, runs inference or reads chat
  * content. Failures are bounded and backed off independently of RAM/VRAM reads.
  */
 export class ContextSampler {

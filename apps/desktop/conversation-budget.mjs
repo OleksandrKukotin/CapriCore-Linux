@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-/** Loading weights does not prime Qwen's conversation cache. Vision, restart and
+/** Loading weights does not prime the model's conversation cache. Vision, restart and
  * keep-alive eviction can all require a full prefill of an existing conversation.
  * This is a bounded planning allowance, not a claim that generation will be fast.
  */

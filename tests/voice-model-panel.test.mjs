@@ -7,7 +7,7 @@ import {
   voiceModelInstallProgress,
 } from '../apps/desktop/renderer/voice-model-panel.mjs';
 
-const qwen = { id: 'qwen', backend: 'qwen3-tts' };
+const kokoro = { id: 'kokoro-82m-v1.0', backend: 'kokoro' };
 const breeze = { id: 'breeze-tts-2-q4-k', backend: 'breeze-tts' };
 const chatterbox = {
   id: 'multilingual',
@@ -25,9 +25,9 @@ test('French multilingual downloads use French while English still requests shar
 test('voice installation errors belong to their selected backend and language', () => {
   const catalog = {
     phase: 'error',
-    installingModelId: 'qwen',
+    installingModelId: 'kokoro-82m-v1.0',
     installingLanguage: 'fr',
-    error: 'Qwen failed',
+    error: 'Kokoro failed',
     progress: 0,
   };
   const speech = {
@@ -37,12 +37,12 @@ test('voice installation errors belong to their selected backend and language', 
     errorCode: 'CAPRI_VOICE_GPU_UNSUPPORTED',
   };
   assert.equal(voiceModelInstallState(catalog, speech, chatterbox, 'fr'), speech);
-  assert.equal(voiceModelInstallState(catalog, speech, qwen, 'fr'), catalog);
+  assert.equal(voiceModelInstallState(catalog, speech, kokoro, 'fr'), catalog);
   assert.deepEqual(voiceModelInstallState(catalog, speech, breeze, 'fr'), { phase: 'idle' });
   const breezeFailure = { ...catalog, installingModelId: breeze.id, installingLanguage: 'zh' };
   assert.equal(voiceModelInstallState(breezeFailure, speech, breeze, 'zh'), breezeFailure);
   assert.deepEqual(voiceModelInstallState(catalog, speech, chatterbox, 'de'), { phase: 'idle' });
-  assert.deepEqual(voiceModelInstallState(catalog, speech, qwen, 'de'), { phase: 'idle' });
+  assert.deepEqual(voiceModelInstallState(catalog, speech, kokoro, 'de'), { phase: 'idle' });
   assert.equal(voiceModelInstallProgress(catalog), null, 'A stale 0% must not follow an error.');
 });
 
@@ -50,7 +50,7 @@ test('running voice installations remain visible and accept both installer progr
   const catalog = { phase: 'installing', progress: 25 };
   const speech = { phase: 'installing', progress: { received: 2, total: 8 } };
   assert.equal(voiceModelInstallState(catalog, {}, chatterbox, 'fr'), catalog);
-  assert.equal(voiceModelInstallState({ phase: 'idle' }, speech, qwen, 'fr'), speech);
+  assert.equal(voiceModelInstallState({ phase: 'idle' }, speech, kokoro, 'fr'), speech);
   for (const progress of [25, { received: 2, total: 8 }, { completed: 2, total: 8 }])
     assert.equal(voiceModelInstallProgress({ phase: 'installing', progress }), 25);
   assert.equal(voiceModelInstallProgress({ phase: 'installing', progress: { total: 8 } }), null);
