@@ -2451,6 +2451,7 @@
     "Language model…": "Language model…",
     "Choose language model": "Choose language model",
     "Windows ran out of committed memory while loading the voice. Enable a system-managed paging file, close memory-heavy apps, or choose a smaller language model, then restart Capri. Text replies remain available.": "Windows ran out of committed memory while loading the voice. Enable a system-managed paging file, close memory-heavy apps, or choose a smaller language model, then restart Capri. Text replies remain available.",
-    "Largest bundled model. Uses more memory; voice needs additional resources.": "Largest bundled model. Uses more memory; voice needs additional resources."
+    "Largest bundled model. Uses more memory; voice needs additional resources.": "Largest bundled model. Uses more memory; voice needs additional resources.",
+    "Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri.": "Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri."
   }
 }

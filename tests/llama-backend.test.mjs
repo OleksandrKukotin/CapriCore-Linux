@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, truncateSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -101,7 +101,7 @@ test('Ollama cache aliases are read in place and unsupported Ministral weights a
   const sha = 'a'.repeat(64);
   const blob = path.join(store.blobs, 'sha256-' + sha);
   writeFileSync(blob, 'GGUF fixture');
-  for (const id of ['gemma4:e4b', 'bge-m3:latest', 'ministral-3:3b']) {
+  for (const id of ['gemma4:e4b', 'ministral-3:3b']) {
     const file = store.manifest(id);
     mkdirSync(path.dirname(file), { recursive: true });
     writeFileSync(
@@ -114,13 +114,43 @@ test('Ollama cache aliases are read in place and unsupported Ministral weights a
     );
   }
   assert.equal(store.get('gemma4:e4b').files[0].file, blob);
-  assert.equal(store.get('capri-embed:latest').embedding, true);
   assert.throws(() => store.get('ministral-3:3b'), /missing or incomplete/);
   await store.pull('gemma4:e4b', {
     fetchImpl: () => assert.fail('Do not redownload installed weights'),
   });
   assert.ok(store.list().some((item) => item.name === 'gemma4:e4b'));
   assert.throws(() => store.get('../private'), /Invalid local model name/);
+});
+
+test('the memory model is a pinned GGUF without a projector and resolves through its alias', async (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), 'capri-memory-model-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const store = new LlamaModelStore(root);
+  assert.throws(() => store.get('capri-memory:latest'), /missing or incomplete/);
+  const requested = [];
+  await assert.rejects(
+    store.pull('capri-memory:latest', {
+      fetchImpl: async (url) => {
+        requested.push(String(url));
+        throw new Error('offline fixture', { cause: { code: 'ENOTFOUND' } });
+      },
+    }),
+  );
+  assert.ok(requested.length > 0);
+  assert.ok(requested.every((url) => url.includes('embeddinggemma-300M-Q8_0.gguf')));
+  const pinned = JSON.parse(readFileSync(new URL('../config/llama-models.json', import.meta.url)));
+  const spec = pinned['embeddinggemma:300m'].nativeModel;
+  mkdirSync(store.blobs, { recursive: true });
+  const blob = path.join(store.blobs, 'sha256-' + spec.sha256);
+  writeFileSync(blob, '');
+  truncateSync(blob, spec.bytes);
+  const model = store.get('capri-memory:latest');
+  assert.equal(model.upstream, 'embeddinggemma:300m');
+  assert.equal(model.embedding, true);
+  assert.deepEqual(
+    model.files.map(({ projector }) => projector),
+    [false],
+  );
 });
 
 test('a registry outage preserves the DNS diagnosis after all four retries', async (t) => {

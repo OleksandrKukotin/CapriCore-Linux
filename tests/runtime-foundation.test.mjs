@@ -258,12 +258,12 @@ test('profile migration changes inference without dropping memory, tools, permis
 });
 test('model planning is side-effect free and CLI command names never become model names', () => {
   assert.deepEqual(modelPlan(defaults, ['--plan']), {
-    models: [defaults.upstreamModel, 'bge-m3:latest'],
+    models: [defaults.upstreamModel, 'embeddinggemma:300m'],
     preview: true,
   });
   assert.throws(() => modelPlan(defaults, ['../bad model']));
   assert.deepEqual(modelPlan(defaults, ['--embedding-only', '--plan']), {
-    models: ['bge-m3:latest'],
+    models: ['embeddinggemma:300m'],
     preview: true,
     embeddingOnly: true,
   });
@@ -274,7 +274,10 @@ test('model planning is side-effect free and CLI command names never become mode
     windowsHide: true,
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(JSON.parse(result.stdout).models, [settings.upstreamModel, 'bge-m3:latest']);
+  assert.deepEqual(JSON.parse(result.stdout).models, [
+    settings.upstreamModel,
+    'embeddinggemma:300m',
+  ]);
 });
 test('portable settings merge a private override without editing public defaults', () => {
   const directory = folder();

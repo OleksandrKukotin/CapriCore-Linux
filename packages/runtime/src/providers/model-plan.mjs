@@ -16,7 +16,7 @@ export function modelPlan(settings, args = []) {
         : selected.length
           ? selected
           : [settings.upstreamModel ?? settings.model]),
-      'bge-m3:latest',
+      'embeddinggemma:300m',
     ]),
   ];
   if (

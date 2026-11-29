@@ -2453,7 +2453,8 @@
     "Language model…": "Мовна модель…",
     "Choose language model": "Оберіть мовну модель",
     "Windows ran out of committed memory while loading the voice. Enable a system-managed paging file, close memory-heavy apps, or choose a smaller language model, then restart Capri. Text replies remain available.": "Windows під час завантаження голосу вичерпано виділену пам’ять. Увімкніть керований системою файл підкачки, закрийте програми, що займають багато пам’яті, або виберіть меншу мовну модель, а потім перезапустіть Capri. Текстові відповіді залишаються доступними.",
-    "Largest bundled model. Uses more memory; voice needs additional resources.": "Найбільша вбудована модель. Використовує більше пам’яті; голосу потрібні додаткові ресурси."
+    "Largest bundled model. Uses more memory; voice needs additional resources.": "Найбільша вбудована модель. Використовує більше пам’яті; голосу потрібні додаткові ресурси.",
+    "Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri.": "Ваші збережені дані збережено. Завантажте модель пам’яті командою npm run models:pull -- --embedding-only, а потім перезапустіть Capri."
   },
   "audit": {
     "sourceRevision": "d80aa25032f8f3882663423f7a4ae90fffdf5f26c0c834b6dace1bf6a7fb6ce3",

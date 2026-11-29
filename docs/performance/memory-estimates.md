@@ -21,6 +21,10 @@ describe the old tiers and stay as the record of that run. The current figures i
 Llama.cpp keeps Gemma 4's per-layer embeddings in system RAM, which is why its
 VRAM use is well below its download size.
 
+Memory embeddings now use EmbeddingGemma 300M (Q8_0), measured at 0.42 GiB RSS on
+the CPU, against 1.19 GiB for the bge-m3 runner below. The base allowance was left
+unchanged, so it is now more conservative.
+
 ## Calibration
 
 Separate local processes used cached pinned models, one conversation at 32K,
@@ -33,7 +37,7 @@ was explicitly CPU-only. No user conversation or microphone was used.
 | Qwen3.5 2B, CPU                       | 2.86 GiB runner working set                               |
 | Qwen3.5 9B, GPU                       | 5.74 GiB reported model VRAM; 1.10 GiB runner working set |
 | Qwen3.5 9B, CPU                       | 6.87 GiB runner working set                               |
-| CPU memory embeddings                 | 1.19 GiB runner working set; zero reported model VRAM     |
+| CPU memory embeddings (bge-m3)        | 1.19 GiB runner working set; zero reported model VRAM     |
 | English Turbo, after speech           | 1.74 GiB working set; 2.63 GiB CUDA reserved              |
 | English Turbo, CPU acoustic decoder   | 2.26 GiB working set; 2.03 GiB CUDA reserved              |
 | Multilingual v3, after speech         | 2.07 GiB working set; 1.68 GiB CUDA reserved              |

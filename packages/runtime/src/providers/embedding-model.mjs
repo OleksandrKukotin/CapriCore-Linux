@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { request } from '../http.mjs';
 
-const managedModel = 'capri-embed:latest';
-const baseModel = 'bge-m3:latest';
+const managedModel = 'capri-memory:latest';
+const baseModel = 'embeddinggemma:300m';
 const contains = (inventory, name) =>
   Array.isArray(inventory?.models) && inventory.models.some((model) => model.name === name);
 
@@ -16,7 +16,7 @@ export async function ensureEmbeddingModel(
   const repairError = () =>
     Object.assign(
       new Error(
-        `Memory model ${model} is missing. Run Capri Setup again to repair the installation.`,
+        `Memory model ${model} is missing. Download it with npm run models:pull -- --embedding-only.`,
       ),
       { code: 'CAPRI_MEMORY_MODEL_MISSING' },
     );
