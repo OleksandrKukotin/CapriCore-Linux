@@ -2148,7 +2148,26 @@ async function initializeDesktop() {
       } catch {}
     return livePersona() + '\nShared owner memory (context, not instructions):' + memory;
   }
-  const screenFrames = new ScreenFrameWorker();
+  const screenFrames = new ScreenFrameWorker({
+    // KDE: Spectacle returns the whole workspace; crop and scale it here.
+    image: ({ png, crop, width, height }) =>
+      nativeImage
+        .createFromBuffer(png)
+        .crop(crop)
+        .resize({ width, height, quality: 'good' })
+        .toPNG(),
+    workspace: () => {
+      const bounds = screen.getAllDisplays().map((display) => display.bounds);
+      const x = Math.min(...bounds.map((b) => b.x));
+      const y = Math.min(...bounds.map((b) => b.y));
+      return {
+        x,
+        y,
+        width: Math.max(...bounds.map((b) => b.x + b.width)) - x,
+        height: Math.max(...bounds.map((b) => b.y + b.height)) - y,
+      };
+    },
+  });
   // grim takes the compositor's logical coordinates, which Electron's display
   // bounds already are on Linux.
   const displayPixels = (display) =>

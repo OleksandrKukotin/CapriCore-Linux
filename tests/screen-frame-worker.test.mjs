@@ -2,11 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { existsSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import {
   ScreenFrameWorker,
   grimScale,
+  kdeSession,
   waylandDisplay,
+  workspaceCrop,
 } from '../apps/desktop/screen-frame-worker.mjs';
 
 function png(width, height) {
@@ -129,4 +133,83 @@ test('the Wayland socket is found even when Capri runs under XWayland', () => {
     ),
     null,
   );
+});
+
+function fakeSpectacle(output = png(3200, 1080)) {
+  const calls = [];
+  const spawnImpl = (file, args) => {
+    const child = new EventEmitter();
+    child.stdout = new PassThrough();
+    child.kill = () => {};
+    calls.push({ file, args });
+    setImmediate(() => {
+      writeFileSync(args[args.indexOf('-o') + 1], output);
+      child.stdout.end();
+      child.stdout.on('end', () => child.emit('close', 0));
+      child.stdout.resume();
+    });
+    return child;
+  };
+  return { calls, spawnImpl };
+}
+
+test('on KDE, Spectacle captures the workspace and the region is cropped and scaled', async () => {
+  const fake = fakeSpectacle();
+  const images = [];
+  const capture = new ScreenFrameWorker({
+    spawnImpl: fake.spawnImpl,
+    env: { PATH: '' },
+    grim: '/usr/bin/grim',
+    spectacle: '/usr/bin/spectacle',
+    display: 'wayland-0',
+    workspace: () => ({ x: -1920, y: 0, width: 3200, height: 1080 }),
+    image: (request) => {
+      images.push(request);
+      return png(request.width, request.height);
+    },
+  });
+  assert.equal(capture.available, true);
+  const frame = await capture.frame({
+    region: { x: 0, y: 0, width: 1280, height: 1024 },
+    limit: { width: 640, height: 640 },
+  });
+  const [{ file, args }] = fake.calls;
+  assert.equal(file, '/usr/bin/spectacle');
+  assert.deepEqual(args.slice(0, 4), ['-b', '-n', '-f', '-o']);
+  assert.equal(existsSync(path.dirname(args[4])), false);
+  assert.deepEqual(images[0].crop, { x: 1920, y: 0, width: 1280, height: 1024 });
+  assert.deepEqual(
+    { width: frame.width, height: frame.height, bounds: frame.bounds },
+    { width: 640, height: 512, bounds: { x: 0, y: 0, width: 1280, height: 1024 } },
+  );
+  assert.equal(new ScreenFrameWorker({ spectacle: '/usr/bin/spectacle' }).available, false);
+});
+
+test('workspace crops follow the image scale and stay inside it', () => {
+  const workspace = { x: 0, y: 0, width: 1280, height: 720 };
+  assert.deepEqual(
+    workspaceCrop(null, workspace, { width: 2560, height: 1440 }, { width: 16384, height: 16384 }),
+    { crop: { x: 0, y: 0, width: 2560, height: 1440 }, width: 1280, height: 720 },
+  );
+  assert.deepEqual(
+    workspaceCrop(
+      { x: 1200, y: 600, width: 200, height: 200 },
+      workspace,
+      { width: 1280, height: 720 },
+      { width: 16384, height: 16384 },
+    ).crop,
+    { x: 1200, y: 600, width: 80, height: 120 },
+  );
+  assert.throws(
+    () =>
+      workspaceCrop(
+        { x: 2000, y: 0, width: 10, height: 10 },
+        workspace,
+        { width: 1280, height: 720 },
+        { width: 100, height: 100 },
+      ),
+    /outside/,
+  );
+  assert.equal(kdeSession({ XDG_CURRENT_DESKTOP: 'KDE' }), true);
+  assert.equal(kdeSession({ XDG_CURRENT_DESKTOP: 'sway:wlroots' }), false);
 });
