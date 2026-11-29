@@ -57,7 +57,7 @@ export async function startCompanionVoice({ language = 'en', signal, modelId } =
   if (modelId !== undefined && (modelId !== 'chatterbox-turbo' || language !== 'en'))
     throw new Error('Unsupported voice validation override.');
   const selected = modelId ? { backend: 'chatterbox-turbo' } : selectedVoiceModel(root, language);
-  // eSpeak NG and Breeze speak inside the desktop app; there is no service to start.
+  // eSpeak NG, Kokoro and Breeze speak inside the desktop app; there is no service to start.
   if (!voiceRuntimes(root, selected).length)
     throw new Error(
       `The selected voice (${selected.name ?? selected.backend}) runs inside the desktop app, not the voice service.`,

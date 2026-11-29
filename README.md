@@ -122,6 +122,11 @@ your distribution (`sudo pacman -S espeak-ng`) and choose **System voice · eSpe
 in **Settings → Language model → Voice models**. It is robotic, but it starts instantly, runs
 on any CPU and speaks every Capri speech language.
 
+For a natural voice that still needs no GPU or Python, choose **Kokoro 82M · Heart**
+in the same panel and download it (about 205 MB). It needs eSpeak NG as well and
+speaks English about twice as fast as real time on a 4-core laptop CPU. See the
+[voice guide](docs/desktop-voice.md#kokoro-voice).
+
 ## System requirements
 
 **Linux, x86-64**, with a Wayland or X11 desktop. The smallest supported configuration has
@@ -192,7 +197,8 @@ repositories may require accepting their license and providing an HF token.
 
 For **voice**, the supported adapters include Chatterbox Turbo (English),
 Chatterbox Multilingual, **Qwen3-TTS 0.6B Base (CPU, BETA)** and the
-**eSpeak NG system voice** (CPU, no download). Qwen3-TTS adds an
+**Kokoro 82M** (CPU, about 205 MB) and the **eSpeak NG system voice** (CPU, no
+download). Qwen3-TTS adds an
 estimated **4–8 GiB RAM**, needs no dedicated VRAM for synthesis and may run slower
 than real time. Language availability depends on the adapter. Downloading an
 arbitrary Hub TTS model does not make it compatible or guarantee Capri's voice.

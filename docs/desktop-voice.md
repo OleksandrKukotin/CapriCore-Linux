@@ -11,6 +11,7 @@ Pick a voice per language in **Settings → Language model → Voice models**: c
 
 | Voice                              | Runs on            | Download | Languages            | Status on Linux                                        |
 | ---------------------------------- | ------------------ | -------- | -------------------- | ------------------------------------------------------ |
+| **Kokoro 82M · Heart**             | CPU                | ~205 MB  | English              | Works, about 2× real time on a 4-core laptop CPU       |
 | **System voice · eSpeak NG**       | CPU                | none     | all speech languages | Works. Install `espeak-ng` with your package manager   |
 | Capri · Chatterbox Turbo           | CUDA / ROCm or CPU | yes      | English              | Needs the voice lock recompiled for Linux (see README) |
 | Capri · Chatterbox Multilingual v3 | CUDA / ROCm or CPU | yes      | many                 | Needs the multilingual lock recompiled for Linux       |
@@ -18,8 +19,44 @@ Pick a voice per language in **Settings → Language model → Voice models**: c
 | Voice API (Settings → Voice API)   | remote provider    | none     | provider's           | Works; sends reply text to the provider                |
 | Breeze TTS 2 (BETA)                | Vulkan / CPU       | ~2.6 GB  | English, Mandarin    | No Linux build yet                                     |
 
-If you have no GPU to spare, for example on battery, eSpeak NG is the one to use.
-It sounds robotic, but it starts instantly and draws almost no power.
+Without a GPU to spare, for example on battery, use **Kokoro** for a natural
+voice or **eSpeak NG** when you want no download at all. eSpeak sounds robotic,
+but it starts instantly and draws almost no power.
+
+## Kokoro voice
+
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) is a small neural
+text-to-speech model (Apache-2.0). Capri speaks with its `af_heart` voice, a
+warm American English female voice. It runs on the CPU only, with no GPU and no
+Python: [ONNX Runtime](https://onnxruntime.ai/) runs the model inside the
+desktop app.
+
+1. Install eSpeak NG (see below). Kokoro uses it to turn text into phonemes.
+2. In **Voice models**, choose **Kokoro 82M · Heart** and press **Download voice
+   model**. It downloads about 205 MB: the fp16 model and the voice styles from
+   the [kokoro-onnx release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0),
+   each checked against the size and SHA-256 pinned in
+   `config/kokoro-tts-upstream.json`. Files go to `data/speech/kokoro/`.
+3. Press **Use this voice model**.
+
+Speed depends on your CPU. On a 4-core Ryzen 5 3550H it makes speech about twice
+as fast as it plays, so Capri starts talking two or three seconds after the first
+sentence is written and then keeps up. The first line after Capri starts also
+loads the model, about two seconds more. Inference uses one thread per physical
+core and runs in a worker thread, so the app stays responsive while Kokoro is
+busy.
+
+The model stays in memory while Kokoro is the selected voice: about 300 MB, rising to about 400 MB while it speaks.
+Choosing another voice, **Quit and unload models**, or quitting Capri frees it.
+
+How text becomes speech, in `apps/desktop/kokoro-phonemes.mjs` and
+`kokoro-voice.mjs`: eSpeak NG turns the text into IPA phonemes the way the
+Python `kokoro-onnx` package does, punctuation included. Those phonemes map to
+token ids, and the model renders them with the voice's style for that length.
+Lines longer than 510 tokens are split at sentences, then clauses, then words,
+and joined with a short pause. The Node output is identical to `kokoro-onnx` for
+the same text, except for one stress mark on a lone function word such as "what"
+after punctuation: espeak's command-line tool stresses it, its library does not.
 
 ## eSpeak NG system voice
 
@@ -133,6 +170,10 @@ see the [roadmap](linux/roadmap.md#later-features-not-ported-yet).
 
 ## Verification
 
+- `tests/kokoro-voice.test.mjs`: phonemes against `kokoro-onnx`'s output for 20
+  tricky lines (numbers, quotes, brackets, abbreviations), batch splitting,
+  reading voice styles from numpy archives, the worker protocol, cancellation and
+  the installer.
 - `tests/espeak-voice.test.mjs`: voice mapping, decoding eSpeak's piped WAV,
   stdin-only text, cancellation, and a real synthesis run when `espeak-ng` is
   installed.
