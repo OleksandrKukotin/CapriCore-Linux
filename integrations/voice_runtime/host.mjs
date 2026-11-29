@@ -14,6 +14,7 @@ import {
   selectedVoiceModel,
   voiceRuntime,
   voiceRuntimeKind,
+  voiceRuntimes,
 } from '../../apps/desktop/voice-catalog-service.mjs';
 import { speechModelsInstalled } from '../../apps/desktop/language-models.mjs';
 import { readVoiceSettings } from '../../packages/runtime/src/voice-settings.mjs';
@@ -56,6 +57,11 @@ export async function startCompanionVoice({ language = 'en', signal, modelId } =
   if (modelId !== undefined && (modelId !== 'chatterbox-turbo' || language !== 'en'))
     throw new Error('Unsupported voice validation override.');
   const selected = modelId ? { backend: 'chatterbox-turbo' } : selectedVoiceModel(root, language);
+  // eSpeak NG, Kokoro and Breeze speak inside the desktop app; there is no service to start.
+  if (!voiceRuntimes(root, selected).length)
+    throw new Error(
+      `The selected voice (${selected.name ?? selected.backend}) runs inside the desktop app, not the voice service.`,
+    );
   const expectedEngine = voiceRuntimeKind(selected);
   const profile = path.resolve(root, config.profileDir);
   if (!profile.startsWith(root + path.sep))
