@@ -94,18 +94,11 @@
       }
     ]
   },
-  "bge-m3:latest": {
-    "layers": [
-      {
-        "mediaType": "application/vnd.ollama.image.model",
-        "digest": "sha256:daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
-        "size": 1157671200
-      },
-      {
-        "mediaType": "application/vnd.ollama.image.license",
-        "digest": "sha256:a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde",
-        "size": 1068
-      }
-    ]
+  "embeddinggemma:300m": {
+    "nativeModel": {
+      "url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/0f741b5a6585bd53aeb15cd1372c56f2a0f65e12/embeddinggemma-300M-Q8_0.gguf",
+      "bytes": 333590944,
+      "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63"
+    }
   }
 }

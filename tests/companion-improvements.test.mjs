@@ -36,7 +36,8 @@ test('core startup keeps repair guidance and a stable code without leaking raw e
   const error = { code: 'CAPRI_MEMORY_MODEL_MISSING', message: 'private model path' };
   assert.deepEqual(coreStartupFailure(error), {
     code: error.code,
-    message: 'Your saved data has been preserved. Repair Capri with the installer and try again.',
+    message:
+      'Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri.',
   });
   assert.equal(
     coreStartupFailure({ ...error, code: 'CAPRI_SERVICE_PORT_OCCUPIED' }).code,

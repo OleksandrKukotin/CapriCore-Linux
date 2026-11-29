@@ -147,7 +147,7 @@ async function registryManifest(url, options) {
 }
 
 export class LlamaModelStore {
-  constructor(root, { embeddingModel = 'capri-embed:latest' } = {}) {
+  constructor(root, { embeddingModel = 'capri-memory:latest' } = {}) {
     this.root = path.resolve(root);
     this.embeddingModel = embeddingModel;
     this.models = path.join(this.root, 'data/models');
@@ -173,7 +173,7 @@ export class LlamaModelStore {
     throw missing();
   }
   upstream(name) {
-    if (name === 'capri-embed:latest') return 'bge-m3:latest';
+    if (name === 'capri-memory:latest') return 'embeddinggemma:300m';
     return name;
   }
   hubModel(name) {
@@ -260,12 +260,16 @@ export class LlamaModelStore {
     if (hubId.test(model)) {
       files = this.hubModel(model);
     } else if (pinned[upstream]?.nativeModel) {
-      files = [pinned[upstream].nativeModel, pinned[upstream].extraProjector].map(
-        (item, index) => ({
-          ...this.blob(this.blobs, 'sha256-' + item.sha256, item.bytes),
-          projector: index === 1,
-        }),
-      );
+      files = [pinned[upstream].nativeModel, pinned[upstream].extraProjector]
+        .map((item, index) =>
+          item
+            ? {
+                ...this.blob(this.blobs, 'sha256-' + item.sha256, item.bytes),
+                projector: index === 1,
+              }
+            : null,
+        )
+        .filter(Boolean);
     } else {
       files = this.cachedFiles(model, upstream);
     }
@@ -284,7 +288,7 @@ export class LlamaModelStore {
       files,
       templateFile,
       size: files.reduce((sum, item) => sum + item.size, 0),
-      embedding: model === this.embeddingModel || model === 'bge-m3:latest',
+      embedding: model === this.embeddingModel || upstream === 'embeddinggemma:300m',
     };
   }
   describe(model) {
@@ -359,7 +363,7 @@ export class LlamaModelStore {
       const manifest =
         spec ?? (await registryManifest(`${base}/manifests/${coords.tag}`, { signal, fetchImpl }));
       const artifacts = spec?.nativeModel
-        ? [spec.nativeModel, spec.extraProjector]
+        ? [spec.nativeModel, spec.extraProjector].filter(Boolean)
         : layers(manifest).map(({ size, digest }) => ({
             bytes: size,
             sha256: digest.slice(7),

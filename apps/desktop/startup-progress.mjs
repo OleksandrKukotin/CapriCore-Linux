@@ -8,7 +8,7 @@ const coreStartupMessages = Object.freeze({
   CAPRI_GATEWAY_RUNTIME_MISSING:
     'Your saved data has been preserved. Repair Capri with the installer and try again.',
   CAPRI_MEMORY_MODEL_MISSING:
-    'Your saved data has been preserved. Repair Capri with the installer and try again.',
+    'Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri.',
   CAPRI_LOCAL_LANGUAGE_MODEL_MISSING: 'Choose a language model in Settings → Language model.',
   CAPRI_SERVICE_EXITED: 'Capri could not start.',
   CAPRI_SERVICE_STARTUP_TIMEOUT: 'The local core is not ready yet.',

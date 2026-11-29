@@ -2459,7 +2459,8 @@
     "I could not verify that YouTube opened. Check the page in the browser.": "Не вдалося підтвердити, що YouTube відкрився. Перевір сторінку в браузері.",
     "No supported browser was found to open YouTube.": "Не знайдено підтримуваного браузера для відкриття YouTube.",
     "Language model…": "Мовна модель…",
-    "Choose language model": "Оберіть мовну модель"
+    "Choose language model": "Оберіть мовну модель",
+    "Your saved data has been preserved. Download the memory model with npm run models:pull -- --embedding-only, then restart Capri.": "Ваші збережені дані збережено. Завантажте модель пам’яті командою npm run models:pull -- --embedding-only, а потім перезапустіть Capri."
   },
   "audit": {
     "sourceRevision": "d80aa25032f8f3882663423f7a4ae90fffdf5f26c0c834b6dace1bf6a7fb6ce3",

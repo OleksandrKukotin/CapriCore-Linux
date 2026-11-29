@@ -14,7 +14,7 @@
     "temperature": 0.85,
     "repeat_last_n": 512
   },
-  "embeddingModel": "capri-embed:latest",
+  "embeddingModel": "capri-memory:latest",
   "contextTokens": 32768,
   "keepAlive": 300,
   "preloadModels": false,

@@ -271,8 +271,8 @@ imported. See [AI app connections](docs/desktop-ai-providers.md).
 ### Free disk space
 
 Text chat through an API or the Claude Code bridge needs only the source tree and
-`node_modules` (about 1–2 GiB). A local text model adds 1–6 GiB, and the memory
-embedding model about 1.1 GiB. Speech components add several GiB each; recognition
+`node_modules` (about 1–2 GiB). A local text model adds 1–8 GiB, and the memory
+embedding model (EmbeddingGemma 300M) about 320 MB. Speech components add several GiB each; recognition
 alone is about 1 GiB with its models, and a GPU voice 6–9 GiB.
 
 ## Use and development

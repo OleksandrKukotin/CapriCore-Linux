@@ -386,7 +386,7 @@ not encrypted. Direct Lemonade dialogue code is kept but untested on Linux.
 
 [Architecture](docs/architecture.md) · [Context management](docs/context-management.md) · [Security](SECURITY.md)
 
-- [ ] Install a GPU build of `llama-cpp` and the embedding model, and confirm memory search turns itself back on. [Linux roadmap](docs/linux/roadmap.md#4-memory-recall)
+- [x] Install a GPU build of `llama-cpp` and the embedding model (EmbeddingGemma 300M), and confirm memory search turns itself back on. [Linux roadmap](docs/linux/roadmap.md#4-memory-recall)
 
 ### CAP-12A — Responsive context compaction · P0
 

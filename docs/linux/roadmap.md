@@ -92,9 +92,13 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 
 - [x] With `llama-cpp` and `ggml-vulkan` from Arch plus `npm run models:pull`,
       memory search turns itself back on (checked on KDE Plasma with an AMD GPU).
+- [x] Memory recall uses EmbeddingGemma 300M (Google) instead of bge-m3. Its
+      alias has a new name, `capri-memory:latest`, so OpenClaw rebuilds the
+      index (768 dimensions instead of 1024); existing configs are switched over.
 - [ ] With `llama-server` installed but the embedding model missing, Capri stays
-      offline with `CAPRI_MEMORY_MODEL_MISSING`. Fall back to running without
-      memory recall, as without `llama-server`, and say how to fix it.
+      offline with `CAPRI_MEMORY_MODEL_MISSING`. The message now names
+      `npm run models:pull -- --embedding-only`; still fall back to running
+      without memory recall, as without `llama-server`.
 
 ### 5. Cleanup
 

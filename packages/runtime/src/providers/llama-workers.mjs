@@ -131,7 +131,7 @@ export class LlamaWorkers {
       ...(modelFiles.projector ? ['--mmproj', modelFiles.projector] : []),
       ...(model.templateFile ? ['--chat-template-file', model.templateFile] : []),
       ...(role === 'embedding'
-        ? ['--embeddings', '--pooling', 'cls']
+        ? ['--embeddings']
         : [
             '--flash-attn',
             'on',
@@ -190,7 +190,7 @@ export class LlamaWorkers {
     const minimum = role === 'embedding' ? 512 : 1024;
     const context =
       role === 'embedding'
-        ? 8192
+        ? 2048
         : bounded(supplied.num_ctx, this.config.contextTokens, minimum, 262144);
     const threads = Math.min(
       bounded(supplied.num_thread, this.config.cpuThreads ?? 4, 1, 64),

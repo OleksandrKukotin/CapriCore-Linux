@@ -8,7 +8,7 @@ const rt = { ollamaUrl: 'http://127.0.0.1:11435' };
 const inventory = (...names) => ({ models: names.map((name) => ({ name })) });
 
 test('an existing memory alias is a no-op with no model or memory changes', async () => {
-  const current = inventory('capri-embed:latest');
+  const current = inventory('capri-memory:latest');
   const before = structuredClone(current);
   assert.equal(
     await ensureEmbeddingModel(rt, {
@@ -22,8 +22,8 @@ test('an existing memory alias is a no-op with no model or memory changes', asyn
 
 test('a missing managed alias is recreated on CPU only from its already cached base and verified', async () => {
   const calls = [],
-    current = inventory('bge-m3:latest'),
-    repaired = inventory('bge-m3:latest', 'capri-embed:latest');
+    current = inventory('embeddinggemma:300m'),
+    repaired = inventory('embeddinggemma:300m', 'capri-memory:latest');
   const signal = new AbortController().signal;
   const result = await ensureEmbeddingModel(rt, {
     inventory: current,
@@ -39,28 +39,28 @@ test('a missing managed alias is recreated on CPU only from its already cached b
     [rt.ollamaUrl + '/api/create', rt.ollamaUrl + '/api/tags'],
   );
   assert.deepEqual(JSON.parse(calls[0].options.body), {
-    model: 'capri-embed:latest',
-    from: 'bge-m3:latest',
+    model: 'capri-memory:latest',
+    from: 'embeddinggemma:300m',
     parameters: { num_gpu: 0 },
     stream: false,
   });
   assert.equal(calls[0].options.method, 'POST');
   assert.equal(calls[0].options.signal, signal);
   assert.equal(calls[1].options.signal, signal);
-  assert.deepEqual(current, inventory('bge-m3:latest'));
+  assert.deepEqual(current, inventory('embeddinggemma:300m'));
 });
 
-test('missing base weights and missing custom models request Setup repair without downloading or replacing them', async () => {
+test('missing base weights and missing custom models ask to download the memory model without replacing them', async () => {
   for (const options of [
     { inventory: inventory() },
-    { model: 'custom-memory:latest', inventory: inventory('bge-m3:latest') },
+    { model: 'custom-memory:latest', inventory: inventory('embeddinggemma:300m') },
   ]) {
     await assert.rejects(
       ensureEmbeddingModel(rt, {
         ...options,
         requestImpl: async () => assert.fail('No weights may be downloaded or substituted'),
       }),
-      { code: 'CAPRI_MEMORY_MODEL_MISSING', message: /Run Capri Setup again to repair/ },
+      { code: 'CAPRI_MEMORY_MODEL_MISSING', message: /npm run models:pull -- --embedding-only/ },
     );
   }
   const current = inventory('custom-memory:latest');
@@ -78,11 +78,11 @@ test('a failed or unverified alias creation stays a startup failure with an acti
   for (const response of [{ error: 'Synthetic local failure' }, {}]) {
     await assert.rejects(
       ensureEmbeddingModel(rt, {
-        inventory: inventory('bge-m3:latest'),
+        inventory: inventory('embeddinggemma:300m'),
         requestImpl: async (url) =>
-          url.endsWith('/api/create') ? response : inventory('bge-m3:latest'),
+          url.endsWith('/api/create') ? response : inventory('embeddinggemma:300m'),
       }),
-      { code: 'CAPRI_MEMORY_MODEL_MISSING', message: /Run Capri Setup again to repair/ },
+      { code: 'CAPRI_MEMORY_MODEL_MISSING', message: /npm run models:pull -- --embedding-only/ },
     );
   }
 });
@@ -92,7 +92,7 @@ test('cancellation prevents or interrupts repair without advancing to inventory 
   before.abort(new Error('Synthetic cancelled before repair'));
   await assert.rejects(
     ensureEmbeddingModel(rt, {
-      inventory: inventory('bge-m3:latest'),
+      inventory: inventory('embeddinggemma:300m'),
       signal: before.signal,
       requestImpl: async () => assert.fail('An aborted startup must not start repair'),
     }),
@@ -102,7 +102,7 @@ test('cancellation prevents or interrupts repair without advancing to inventory 
   let calls = 0;
   await assert.rejects(
     ensureEmbeddingModel(rt, {
-      inventory: inventory('bge-m3:latest'),
+      inventory: inventory('embeddinggemma:300m'),
       signal: during.signal,
       requestImpl: async () => {
         calls++;

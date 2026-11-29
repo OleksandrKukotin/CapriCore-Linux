@@ -9,6 +9,7 @@ import { loadCoreSettings } from '../packages/runtime/src/config/settings.mjs';
 import { migrateRetiredModel } from '../packages/runtime/src/config/retired-models.mjs';
 import pinned from '../config/llama-models.json' with { type: 'json' };
 import { MODEL_CHOICES } from '../packages/runtime/src/hardware/model-catalog.mjs';
+import { applyMemoryModel } from '../packages/runtime/src/context.mjs';
 
 const defaults = JSON.parse(readFileSync(new URL('../config/core.json', import.meta.url), 'utf8'));
 
@@ -54,6 +55,17 @@ test('the former Ministral choice keeps its downloaded model as the balanced tie
   assert.equal(migrated.modelSetupRequired, undefined);
 });
 
+test('a saved bge-m3 memory alias moves to EmbeddingGemma under its new name', () => {
+  const migrated = migrateRetiredModel({
+    model: 'gemma4:e2b',
+    embeddingModel: 'capri-embed:latest',
+  });
+  assert.equal(migrated.embeddingModel, 'capri-memory:latest');
+  assert.equal(migrated.model, 'gemma4:e2b');
+  assert.equal(defaults.embeddingModel, 'capri-memory:latest');
+  assert.ok(Object.keys(pinned).every((name) => !/bge/i.test(name)));
+});
+
 test('current and imported models are left alone', () => {
   for (const local of [
     {},
@@ -81,4 +93,17 @@ test('every bundled choice is pinned and no Qwen model remains in the catalog', 
   for (const { model } of MODEL_CHOICES) assert.ok(Object.hasOwn(pinned, model), model);
   assert.ok(Object.keys(pinned).every((name) => !/qwen/i.test(name)));
   assert.ok(MODEL_CHOICES.every(({ model, family }) => !/qwen/i.test(model + family)));
+});
+
+test('an existing gateway config switches from the bge-m3 alias, but keeps a custom model', () => {
+  const managed = { memory: { search: { provider: 'ollama', model: 'capri-embed:latest' } } };
+  applyMemoryModel(managed, { embeddingModel: 'capri-memory:latest' });
+  assert.equal(managed.memory.search.model, 'capri-memory:latest');
+  const custom = { memory: { search: { provider: 'ollama', model: 'my-embedder:latest' } } };
+  applyMemoryModel(custom, { embeddingModel: 'capri-memory:latest' });
+  assert.equal(custom.memory.search.model, 'my-embedder:latest');
+  const remote = { memory: { search: { provider: 'openai', model: 'capri-embed:latest' } } };
+  applyMemoryModel(remote, { embeddingModel: 'capri-memory:latest' });
+  assert.equal(remote.memory.search.model, 'capri-embed:latest');
+  assert.doesNotThrow(() => applyMemoryModel({}, { embeddingModel: 'capri-memory:latest' }));
 });

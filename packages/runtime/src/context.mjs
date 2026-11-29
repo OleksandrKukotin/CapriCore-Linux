@@ -340,10 +340,21 @@ export function initialize(rt = runtime()) {
       copyFileSync(rt.configPath, path.join(backups, `context-window-${randomUUID()}.json`));
     }
     applyInferenceProfile(next, rt, settings);
+    applyMemoryModel(next, settings);
     applyMemoryAvailability(next, rt);
     if (JSON.stringify(previous) !== JSON.stringify(next)) writeJsonAtomic(rt.configPath, next);
   }
   return rt;
+}
+
+/**
+ * Capri's memory alias changed name with its model (bge-m3 to EmbeddingGemma), so
+ * OpenClaw sees a new model and rebuilds the index. A custom model stays as set.
+ */
+export function applyMemoryModel(config, current = settings) {
+  const search = config.memory?.search;
+  if (search?.provider === 'ollama' && search.model === 'capri-embed:latest')
+    search.model = current.embeddingModel;
 }
 
 /**
