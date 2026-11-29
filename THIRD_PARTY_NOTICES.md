@@ -12,7 +12,7 @@ GPL-3.0-only applies to project-owned code. LICENSE contains the full license te
 | fenshot and its chess tile model       | MIT screenshot recognition library and model. See https://github.com/scoriiu/fenshot for the source, license and model training pipeline.                      |
 | ONNX Runtime Web                       | MIT runtime for local chess tile recognition. Retain its LICENSE and bundled third-party notices.                                                              |
 | Stockfish 19                           | Optional GPL-3.0 engine downloaded separately from the official release. Source and license are at https://github.com/official-stockfish/Stockfish/tree/sf_19. |
-| Ministral 3 and Gemma 4                | Optional model weights and their upstream license/model-card terms                                                                                             |
+| Ministral 3, Gemma 3 and Gemma 4       | Optional model weights and their upstream license/model-card terms (Apache-2.0 for Ministral 3; Gemma Terms of Use for Gemma)                                  |
 | AMD ROCm                               | Optional SDK/PyTorch voice packages; individual AMD/upstream licenses                                                                                          |
 | Discord                                | Optional local RPC integration; no Discord client or account credential is redistributed                                                                       |
 | VB-CABLE                               | Optional unmodified VB-Audio driver, downloaded from its official host only after the user requests installation; separate donationware license                |

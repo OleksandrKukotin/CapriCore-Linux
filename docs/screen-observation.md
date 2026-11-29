@@ -27,7 +27,7 @@ through your Claude Code account.** Untick the option to keep Capri text-only.
 
 The selected source produces a local video stream capped at 1280×720 and one frame per second. Every two seconds the client compares a 64×36 luminance sample. Small changes such as a cursor blink usually do not need analysis. A changed view is passed to the model only when the minimum interval permits it and foreground work is idle. Source existence is rechecked using metadata without thumbnails, at most once per four seconds. Source disappearance stops access; it never falls back to the entire monitor.
 
-Analysis uses the selected vision model (local Qwen, or an API connection with images enabled) without tools, owner history or persona role-play. Its output is a short factual English description, not a new message from Capri. That description is kept in memory only. It does not initiate speech or create an automatic user turn.
+Analysis uses the selected vision model (a local model with vision, or an API connection with images enabled) without tools, owner history or persona role-play. Its output is a short factual English description, not a new message from Capri. That description is kept in memory only. It does not initiate speech or create an automatic user turn.
 
 Wait for the first **Last screen update** before asking an ordinary question about the view, or use **Ask Capri** in the panel for a fresh frame immediately.
 

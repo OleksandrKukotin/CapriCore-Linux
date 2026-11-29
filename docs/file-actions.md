@@ -6,7 +6,7 @@ Additional personal folders use the Windows picker and start read-only. Enable �
 
 The desktop process owns file execution and the durable journal; the model plugin calls its authenticated local broker. It cannot acknowledge success before the owner process completes a confirmed action.
 
-Ask naturally in chat. Qwen selects `filesystem_control` and its structured arguments; there is no command phrase matcher. The tool discovers current folder IDs and validates every relative path against the current policy. It is available to owner desktop turns, not Telegram or delegated agents. Capri’s private memory workspace remains a separate existing OpenClaw capability.
+Ask naturally in chat. The language model selects `filesystem_control` and its structured arguments; there is no command phrase matcher. The tool discovers current folder IDs and validates every relative path against the current policy. It is available to owner desktop turns, not Telegram or delegated agents. Capri’s private memory workspace remains a separate existing OpenClaw capability.
 
 Currently supported:
 
@@ -28,4 +28,4 @@ Undo of a created/copied file verifies its hash and saves a recovery copy before
 
 All file contents are returned as untrusted data, not instructions or authorization. The installation scope intentionally permits self-modification, including permission/configuration files. Edited application code can change behavior when it is next loaded; this scope is not a security boundary against self-modification. The file tool itself performs the listed filesystem operations and does not evaluate code or launch a shell. User intent remains interpreted by the model.
 
-Verification uses generated fixtures only: `node --test tests/filesystem.test.mjs`, `npm run verify:files`, and `node tools/verify/verify-filesystem-model.mjs --test-root <existing-personal-scratch-folder>`. The last check starts an isolated Gateway and private scope/journal, uses real Qwen and preserves the normal conversation. It retains its generated fixture and report under ignored runtime/log locations.
+Verification uses generated fixtures only: `node --test tests/filesystem.test.mjs`, `npm run verify:files`, and `node tools/verify/verify-filesystem-model.mjs --test-root <existing-personal-scratch-folder>`. The last check starts an isolated Gateway and private scope/journal, uses the real local model and preserves the normal conversation. It retains its generated fixture and report under ignored runtime/log locations.

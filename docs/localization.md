@@ -41,7 +41,7 @@ target labels and user variables. The latter remain unchanged in saved JSON.
 These checks catch specific regressions; they do not prove that every sentence
 has been reviewed by a native speaker.
 
-Optional local preparation tools require the project's already installed Ollama/Qwen model:
+Optional local preparation tools require an installed local language model:
 
 ```powershell
 node tools/localization/translate-interface.mjs

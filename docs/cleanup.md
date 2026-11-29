@@ -15,7 +15,7 @@ Current entry points, status/shutdown code, setup instructions and capability de
 
 - `data/openclaw/`, private memory, conversation history, desktop settings and permission grants.
 - All `data/voices/`: original recordings, labels, dataset, training runs, audition material and exported adapters.
-- Selected `capri-en-v1`, current Chatterbox weights, Qwen/Ollama models, ASR models and the CPU classifier.
+- Selected `capri-en-v1`, current Chatterbox weights, local language models, ASR models and the CPU classifier.
 - Active Python environments, Node, Ollama, uv, installed npm dependencies and native integration binaries.
 - Optional multilingual candidates with maintained provisioning/evaluation tools.
 - The complete authored sprite pack, original references, fonts, the source expression catalogue and catalogue validation support. A historical filename such as `sprites/v1/` does not make an asset obsolete.
