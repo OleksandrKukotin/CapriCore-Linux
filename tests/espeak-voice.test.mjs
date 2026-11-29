@@ -14,6 +14,7 @@ import {
   espeakDialect,
   espeakExecutable,
   espeakPcm,
+  runEspeak,
 } from '../apps/desktop/espeak-voice.mjs';
 import { voiceRuntimeKind, voiceRuntimes } from '../apps/desktop/voice-catalog-service.mjs';
 
@@ -58,6 +59,13 @@ test('eSpeak dialects map Capri languages to installed voices', () => {
   assert.equal(espeakDialect(VOICES, 'de'), 'de');
   assert.equal(espeakDialect(VOICES, 'sw'), null);
   assert.equal(espeakDialect(VOICES.replace(/.*en-us.*\n/, ''), 'en'), 'en-gb');
+  // An explicit fallback beats any regional voice of the first choice.
+  const brazilAndPortugal = VOICES.replace(/^ 5  pt  .*\n/m, '').replace(
+    ' 5  pt-br ',
+    ' 5  pt-pt           --/M      Portuguese_(Portugal) roa/pt-PT\n 5  pt-br ',
+  );
+  assert.equal(espeakDialect(brazilAndPortugal, 'pt'), 'pt-pt');
+  assert.equal(espeakDialect(brazilAndPortugal, 'pt-BR'), 'pt-br');
 });
 
 test('eSpeak audio decodes despite placeholder lengths and resamples to 24 kHz', () => {
@@ -110,6 +118,21 @@ test('the adapter speaks through stdin with the Capri variant and caches the dia
   assert.deepEqual(speak.args, ['--stdin', '--stdout', '-b', '1', '-v', `en-us+${ESPEAK_VARIANT}`]);
   assert.equal(speak.input, 'Hello, choom.');
   assert.ok(!speak.args.some((arg) => arg.includes('choom')));
+});
+
+test('runEspeak writes the line to the child process stdin, not argv', async (t) => {
+  const folder = mkdtempSync(path.join(os.tmpdir(), 'capri-espeak-stdin-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  // Stands in for espeak-ng: echoes stdin and its argument count to stdout.
+  const executable = path.join(folder, 'espeak-ng');
+  writeFileSync(executable, '#!/bin/sh\nprintf "%s|" "$#"\nexec cat\n', { mode: 0o755 });
+  const output = await runEspeak(executable, ['--stdin', '--stdout'], {
+    input: 'Hello, chóom.',
+    signal: AbortSignal.timeout(5000),
+    timeout: 5000,
+    maxBuffer: 1024,
+  });
+  assert.equal(output.toString('utf8'), '2|Hello, chóom.');
 });
 
 test('the adapter reports a missing install, unknown languages and bad input', async () => {

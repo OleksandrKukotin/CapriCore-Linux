@@ -51,8 +51,12 @@ export function espeakDialect(voicesOutput, language) {
       .map((line) => /^\s*\d+\s+([a-z0-9-]+)\s/i.exec(line)?.[1].toLowerCase())
       .filter(Boolean),
   );
-  for (const code of DIALECTS[language] ?? [language.toLowerCase()]) {
-    if (available.has(code)) return code;
+  const codes = DIALECTS[language] ?? [language.toLowerCase()];
+  // Every exact name first: Portuguese must not settle for pt-br just because
+  // pt-br sorts before the explicit pt-pt fallback.
+  const exact = codes.find((code) => available.has(code));
+  if (exact) return exact;
+  for (const code of codes) {
     const regional = [...available].find((candidate) => candidate.startsWith(code + '-'));
     if (regional) return regional;
   }
@@ -95,7 +99,7 @@ export function espeakPcm(wav) {
   return pcm;
 }
 
-async function runEspeak(executable, args, { input, signal, timeout, maxBuffer }) {
+export async function runEspeak(executable, args, { input, signal, timeout, maxBuffer }) {
   const command = run(executable, args, {
     encoding: 'buffer',
     signal,
