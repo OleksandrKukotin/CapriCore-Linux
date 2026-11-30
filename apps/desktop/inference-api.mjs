@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import http from 'node:http';
+import net from 'node:net';
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, lstatSync, readFileSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
@@ -28,6 +29,44 @@ const DEFAULT = {
   contextTokens: 32768,
 };
 const LEGACY_PROFILE = 'legacy';
+
+const refused = (error) =>
+  error?.code === 'ECONNREFUSED' ||
+  (error instanceof AggregateError && error.errors.every((item) => item?.code === 'ECONNREFUSED'));
+
+/**
+ * Whether a loopback API endpoint's port refuses connections. Its server is
+ * then not running, and the gateway would otherwise retry the 502 for about a
+ * minute before failing the turn. A remote endpoint, a timeout or any other
+ * error leaves the decision to the request itself.
+ */
+export function loopbackApiRefused(baseUrl, { timeoutMs = 1000, connect = net.connect } = {}) {
+  const url = new URL(baseUrl);
+  if (!isLocalApiEndpoint(url)) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const socket = connect({
+      host: url.hostname.replace(/^\[|\]$/gu, ''),
+      port: Number(url.port) || 80,
+    });
+    const settle = (value) => {
+      socket.destroy();
+      resolve(value);
+    };
+    socket.setTimeout(timeoutMs, () => settle(false));
+    socket.once('connect', () => settle(false));
+    socket.once('error', (error) => settle(refused(error)));
+  });
+}
+
+/** The turn error for a loopback API that is not running. */
+export function unreachableApiError(config) {
+  return Object.assign(
+    new Error(
+      `Nothing is answering at ${new URL(config.baseUrl).host}. Start the local server this API connection uses, then try again.`,
+    ),
+    { code: 'CAPRI_API_UNREACHABLE' },
+  );
+}
 const MAX_PROFILES = 20;
 const OPENROUTER_ORIGIN = 'https://openrouter.ai';
 const GROQ_ORIGIN = 'https://api.groq.com';

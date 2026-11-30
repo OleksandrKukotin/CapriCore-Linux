@@ -1907,3 +1907,20 @@ test('journal size bound also accounts for the actual formatted file on disk', (
   assert.equal(restored.warning, null);
   assert.equal(restored.snapshot().length, journal.snapshot().length);
 });
+
+test('a loopback API that refuses connections fails the turn at once with its own message', async () => {
+  const message =
+    'Nothing is answering at 127.0.0.1:18793. Start the local server this API connection uses, then try again.';
+  const service = client({
+    externalInference: true,
+    prepareModel: async () => {
+      throw Object.assign(new Error(message), { code: 'CAPRI_API_UNREACHABLE' });
+    },
+    fetchImpl: () => assert.fail('An unreachable API must not reach the gateway'),
+  });
+  const events = [];
+  await service.send({ id: randomUUID(), text: 'Tell me about your day.' }, (e) => events.push(e));
+  assert.equal(events.at(-1).type, 'turn.failed');
+  assert.equal(events.at(-1).message, message);
+  assert.equal(service.lastFailure.code, 'CAPRI_API_UNREACHABLE');
+});
