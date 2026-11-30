@@ -9,7 +9,18 @@ export const INITIATIVE_DEFAULTS = {
   appReactions: false,
   screenComments: false,
   watchTogether: false,
-  excludedApps: ['discord', 'ms-teams', 'teams', 'zoom', 'powerpnt', 'obs64'],
+  // Wayland app_ids of call, presentation and streaming apps, Flatpak IDs included.
+  excludedApps: [
+    'discord',
+    'com.discordapp.discord',
+    'vesktop',
+    'teams-for-linux',
+    'zoom',
+    'us.zoom.zoom',
+    'libreoffice-impress',
+    'com.obsproject.studio',
+    'obs',
+  ],
 };
 export function validateInitiative(value) {
   value = value && {

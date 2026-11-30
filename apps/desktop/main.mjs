@@ -2084,7 +2084,7 @@ async function initializeDesktop() {
     const bytes = readFileSync(path.join(state, 'initiative-state.json'));
     if (bytes.length < 16384) initiativeBudget = JSON.parse(bytes);
   } catch {}
-  const observer = new AwarenessObserver();
+  const observer = new AwarenessObserver({ binary: layerOverlayBinary(root) });
   const metadataRpc = new CompanionRpc({
     url: rt.gatewayUrl,
     token: () => readFileSync(rt.tokenPath, 'utf8').trim(),

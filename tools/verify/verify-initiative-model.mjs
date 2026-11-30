@@ -143,7 +143,7 @@ try {
   const candidate = service.policy.observe({
     schemaVersion: 1,
     id: randomUUID(),
-    source: 'windows-events',
+    source: 'linux-desktop',
     kind: 'user.return',
     timestamp: Date.now(),
     confidence: 1,
