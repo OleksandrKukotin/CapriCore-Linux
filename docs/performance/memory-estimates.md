@@ -22,8 +22,9 @@ Llama.cpp keeps Gemma 4's per-layer embeddings in system RAM, which is why its
 VRAM use is well below its download size.
 
 Memory embeddings now use EmbeddingGemma 300M (Q8_0), measured at 0.42 GiB RSS on
-the CPU, against 1.19 GiB for the bge-m3 runner below. The base allowance was left
-unchanged, so it is now more conservative.
+the CPU, against 1.19 GiB for the bge-m3 runner below. The base RAM allowance, which
+covers the CPU embedding runner, dropped by 0.7 GiB to 1.3–2.8 GiB: the measured
+0.77 GiB saving, rounded down to keep headroom.
 
 ## Calibration
 
@@ -37,7 +38,7 @@ was explicitly CPU-only. No user conversation or microphone was used.
 | Qwen3.5 2B, CPU                       | 2.86 GiB runner working set                               |
 | Qwen3.5 9B, GPU                       | 5.74 GiB reported model VRAM; 1.10 GiB runner working set |
 | Qwen3.5 9B, CPU                       | 6.87 GiB runner working set                               |
-| CPU memory embeddings (bge-m3)        | 1.19 GiB runner working set; zero reported model VRAM     |
+| CPU memory embeddings (bge-m3, old)   | 1.19 GiB runner working set; zero reported model VRAM     |
 | English Turbo, after speech           | 1.74 GiB working set; 2.63 GiB CUDA reserved              |
 | English Turbo, CPU acoustic decoder   | 2.26 GiB working set; 2.03 GiB CUDA reserved              |
 | Multilingual v3, after speech         | 2.07 GiB working set; 1.68 GiB CUDA reserved              |
@@ -71,7 +72,7 @@ resident consumption. Other unmeasured model/recognition ranges remain conservat
   values such as 6.7–14.8 into 7.0–15.0, including the remaining-memory figures.
 
 For example, Gemma 4 E4B with recognition, voice and the CPU classifier, on a
-12 GiB card with 10.5 GiB free, estimates **8.9–17.5 GiB RAM** and
+12 GiB card with 10.5 GiB free, estimates **8.2–16.8 GiB RAM** and
 **6.1–8.8 GiB VRAM**. With Qwen 9B, the same setup estimated 6.7–14.8 GiB RAM and
 7.6–9.8 GiB VRAM. That includes CPU acoustic decoding at the upper bound;
 it no longer adds a full 12 GiB CPU model simply because of a small GPU shortage.

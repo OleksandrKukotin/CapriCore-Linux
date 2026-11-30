@@ -193,7 +193,7 @@ test('optimized 32K voice planning follows CPU decoder fallback rather than fals
     gpus: [{ memoryKind: 'dedicated', vramMiB: 12288, freeVramMiB: 10.5 * 1024 }],
   };
   const budget = estimateMemoryBudget(s, h);
-  assert.deepEqual(budget.ram.estimate, [8.9, 17.5]);
+  assert.deepEqual(budget.ram.estimate, [8.2, 16.8]);
   assert.deepEqual(budget.vram.estimate, [6.1, 8.8]);
   assert.equal(budget.offload, false);
   assert.equal(budget.ram.exceedsAvailable, false);
