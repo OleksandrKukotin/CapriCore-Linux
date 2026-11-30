@@ -32,11 +32,7 @@ const MAX_PROFILES = 20;
 const OPENROUTER_ORIGIN = 'https://openrouter.ai';
 const GROQ_ORIGIN = 'https://api.groq.com';
 const ANTHROPIC_ORIGIN = 'https://api.anthropic.com';
-const GROQ_REASONING_MODELS = new Set([
-  'openai/gpt-oss-20b',
-  'openai/gpt-oss-120b',
-  'qwen/qwen3.8-27b',
-]);
+const GROQ_REASONING_MODELS = new Set(['openai/gpt-oss-20b', 'openai/gpt-oss-120b']);
 export const API_REQUEST_TOO_LARGE =
   'API provider returned HTTP 413. The request is too large. Shorten the conversation context or remove large attachments.';
 
@@ -1128,10 +1124,8 @@ export class InferenceApi {
     )
       request.reasoning = { enabled: false };
     if (endpoint.origin === GROQ_ORIGIN && GROQ_REASONING_MODELS.has(config.model)) {
-      const gptOss = config.model.startsWith('openai/');
-      request.reasoning_effort ??= gptOss ? 'low' : 'none';
-      if (gptOss) request.include_reasoning = false;
-      else request.reasoning_format = 'hidden';
+      request.reasoning_effort ??= 'low';
+      request.include_reasoning = false;
     }
     let response;
     try {

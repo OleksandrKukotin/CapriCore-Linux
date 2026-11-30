@@ -13,12 +13,7 @@ import { ensureUv } from './uv-runtime.mjs';
 
 export const PYTHON_VERSIONS = Object.freeze(['3.11.17', '3.12.12']);
 export const DEFAULT_PYTHON = '3.11.17';
-export const OWNED_VENVS = Object.freeze([
-  'asr-venv',
-  'router-venv',
-  'voice-training-venv',
-  'npu-openvino',
-]);
+export const OWNED_VENVS = Object.freeze(['asr-venv', 'router-venv', 'voice-training-venv']);
 
 /** User settings that could make uv or pip install from somewhere other than the pinned sources. */
 export const INDEX_OVERRIDES = Object.freeze([

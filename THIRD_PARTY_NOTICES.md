@@ -16,7 +16,6 @@ GPL-3.0-only applies to project-owned code. LICENSE contains the full license te
 | AMD ROCm                               | Optional SDK/PyTorch voice packages; individual AMD/upstream licenses                                                                                          |
 | Discord                                | Optional local RPC integration; no Discord client or account credential is redistributed                                                                       |
 | VB-CABLE                               | Optional unmodified VB-Audio driver, downloaded from its official host only after the user requests installation; separate donationware license                |
-| Qwen 2.5 (NPU catalog)                 | Listed for the NPU path, which is not available on Linux; model-card/license terms                                                                             |
 | Chatterbox                             | Pinned optional vendor source; retain vendor LICENSE                                                                                                           |
 | Sherpa-ONNX, Parakeet, Whisper, Silero | Optional ASR/VAD manifests and upstream terms                                                                                                                  |
 | PyTorch and Python packages            | Locked optional environments and individual licenses                                                                                                           |

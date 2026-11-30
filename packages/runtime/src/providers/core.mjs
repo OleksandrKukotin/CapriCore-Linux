@@ -65,17 +65,13 @@ export async function startCore(
           throw new Error('The idle local language model could not be unloaded.');
       }
     }
-    if (!rt.remote?.enabled && !rt.nativeNpu)
-      await ensureNativeLanguageModel(rt, settings, { signal });
+    if (!rt.remote?.enabled) await ensureNativeLanguageModel(rt, settings, { signal });
     inventory = await ensureEmbeddingModel(rt, {
       model: settings.embeddingModel,
       inventory: await request(`${rt.ollamaUrl}/api/tags`, { signal }),
       signal,
     });
-    for (const name of [
-      ...(rt.remote?.enabled || rt.nativeNpu ? [] : [settings.model]),
-      settings.embeddingModel,
-    ]) {
+    for (const name of [...(rt.remote?.enabled ? [] : [settings.model]), settings.embeddingModel]) {
       if (!inventory.models.some((model) => model.name === name))
         throw Object.assign(new Error(`Model ${name} is missing. Run scripts/pull-models.mjs.`), {
           ...(name !== settings.embeddingModel && { code: 'CAPRI_LOCAL_LANGUAGE_MODEL_MISSING' }),
@@ -91,8 +87,7 @@ export async function startCore(
     onStage('models', 'running');
     try {
       await prewarmModels(rt, { signal, inventory, warmMemory });
-      if (rt.nativeNpu) await rt.nativeNpu.ready({ signal });
-      else if (!rt.remote?.enabled) await prewarmAgentRuntime(rt, { signal });
+      if (!rt.remote?.enabled) await prewarmAgentRuntime(rt, { signal });
       signal?.throwIfAborted();
       onStage('models', 'ready');
     } catch {
@@ -195,7 +190,7 @@ export async function prewarmModels(rt = runtime(), { signal, inventory, warmMem
   // Direct provider priming creates no OpenClaw messages or user memories.
   // Avoid replacing a useful conversation KV cache with "Hello" on reconnect.
   signal?.throwIfAborted();
-  let warmLanguage = !rt.remote?.enabled && !rt.nativeNpu;
+  let warmLanguage = !rt.remote?.enabled;
   if (rt.remote?.enabled && rt.remote.skipLocalModelOnApi === false) {
     // API mode never imports or downloads a missing local language model.
     inventory ??= await request(`${rt.ollamaUrl}/api/tags`, { signal });
@@ -236,7 +231,6 @@ export async function prewarmModels(rt = runtime(), { signal, inventory, warmMem
 }
 
 export async function stopCore(rt = runtime(), { companion = true } = {}) {
-  rt.nativeNpu?.stop();
   const stop = async (name) => {
     const started = performance.now();
     try {

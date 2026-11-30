@@ -74,7 +74,7 @@ below; `installSpeechComponents` uses them, and
   recompiled for `x86_64-manylinux_2_28` before those components can install.
 - The Qwen3-TTS voice and its CPU, CUDA and ROCm environments were removed with
   the other Chinese models.
-- `setup-npu.ps1` (OpenVINO venv) is not ported.
+- `setup-npu.ps1` (OpenVINO venv) is gone: native NPU support was removed.
 - Owner-death: the Windows `owned-speech.ps1` killed setup when Capri died.
   `runCommand` kills the process group on cancel, but a crashed Capri leaves it
   running (rule 3). `setpriv --pdeathsig` signals only the process it is set
@@ -96,7 +96,7 @@ The recipe (platform-neutral, port it to Node or shell):
   `UV_INDEX_STRATEGY`, `UV_TORCH_BACKEND`, `UV_OVERRIDE`, `UV_CONSTRAINT`,
   `UV_BUILD_CONSTRAINT`) so they cannot shadow pinned public sources.
 - One venv per component under `.runtime/`: `asr-venv`, `router-venv`,
-  `voice-training-venv`, `npu-openvino`. Reuse a venv only if its Python series
+  `voice-training-venv`. Reuse a venv only if its Python series
   matches.
 - Install with `uv pip sync <lock> --require-hashes --default-index
 https://pypi.org/simple --index-strategy first-index --no-config`, through
@@ -379,11 +379,13 @@ surfaces (the Rust overlay in `apps/overlay`) never appear in the taskbar;
 Wayland handles scaling per output (`wl_surface.preferred_buffer_scale`,
 `wp-fractional-scale-v1`).
 
-## NPU — P2
+## NPU — removed
 
-**Was:** `tools/setup/setup-npu.ps1` (OpenVINO for Intel NPU).
-`integrations/npu/worker.py` is platform-neutral and kept.
+**Was:** `tools/setup/setup-npu.ps1` (OpenVINO for Intel NPU) and
+`integrations/npu/worker.py`, which ran Qwen 2.5 1.5B packs on the NPU.
 
-**Linux:** Intel NPU needs the `intel_vpu` kernel driver and the
-`intel-npu-driver` user-space stack; AMD Ryzen AI NPUs use `amdxdna`.
-OpenVINO supports Linux directly.
+**Now:** removed together with the other Chinese models. A saved NPU device
+choice falls back to Automatic. If NPU dialogue returns, it needs a
+non-Chinese model and, on Linux, the `intel_vpu` driver with the
+`intel-npu-driver` user-space stack (Intel) or `amdxdna` (AMD Ryzen AI).
+Lemonade's NPU models still work through the Lemonade API preset.

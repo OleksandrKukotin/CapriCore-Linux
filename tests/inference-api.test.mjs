@@ -76,11 +76,7 @@ test('only a streaming chat provider rejection from the current turn is reported
 });
 
 test('Groq applies documented reasoning controls to probes, chat and explicit thinking', async (t) => {
-  for (const [model, normal, field, value] of [
-    ['openai/gpt-oss-20b', 'low', 'include_reasoning', false],
-    ['openai/gpt-oss-120b', 'low', 'include_reasoning', false],
-    ['qwen/qwen3.8-27b', 'none', 'reasoning_format', 'hidden'],
-  ]) {
+  for (const model of ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']) {
     const requests = [];
     const { api, id } = await fixture(
       t,
@@ -104,14 +100,11 @@ test('Groq applies documented reasoning controls to probes, chat and explicit th
     }
     assert.deepEqual(
       requests.map((request) => request.reasoning_effort),
-      [normal, normal, 'high'],
+      ['low', 'low', 'high'],
     );
     for (const request of requests) {
-      assert.equal(request[field], value);
-      assert.equal(
-        request[field === 'include_reasoning' ? 'reasoning_format' : 'include_reasoning'],
-        undefined,
-      );
+      assert.equal(request.include_reasoning, false);
+      assert.equal(request.reasoning_format, undefined);
     }
   }
 });

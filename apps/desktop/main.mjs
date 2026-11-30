@@ -15,16 +15,6 @@ import { createVoiceSkills } from './main/voice-skills.mjs';
 import { SkillSettings } from './main/skill-settings.mjs';
 import { skillPreferences } from '../../packages/skills/src/settings-catalog.mjs';
 import { ACTION_SKILLS } from '../../packages/skills/src/action-tools.mjs';
-import { NpuInference } from '../../packages/runtime/src/providers/npu-inference.mjs';
-import { NpuSetupService, prepareIntelNpu } from './npu-setup-service.mjs';
-import {
-  readNpuSettings,
-  saveNpuSettings,
-} from '../../packages/runtime/src/providers/npu-settings.mjs';
-import {
-  readModelDevices,
-  saveModelDevices,
-} from '../../packages/runtime/src/model-device-settings.mjs';
 import { ExternalTts } from './external-tts.mjs';
 import { ChatGPTPlanAuth, CHATGPT_RESOURCE } from './chatgpt-plan-auth.mjs';
 import { chatGPTCompletion } from './chatgpt-plan-completions.mjs';
@@ -485,25 +475,6 @@ async function initializeDesktop() {
     ...(verification ? { config: apiSettings() } : {}),
   });
   rt.remote = inferenceApi.config;
-  let nativeNpu = null;
-  if (
-    !rt.remote.enabled &&
-    readModelDevices(verification ? verificationFolder : root).language.startsWith('npu-')
-  ) {
-    try {
-      nativeNpu = new NpuInference({ root: verification ? verificationFolder : root });
-    } catch {
-      nativeNpu = new NpuInference({
-        root,
-        config: { backend: 'openvino', modelPath: '', python: '', contextTokens: 8192 },
-      });
-    }
-    if (!nativeNpu.active)
-      nativeNpu.ready = async () => {
-        throw Error('The native NPU selection changed. Select your NPU again in Model devices.');
-      };
-    rt.nativeNpu = nativeNpu; // A bad NPU selection must fail visibly, never load an unrelated CPU/GPU model.
-  }
   const externalTts = new ExternalTts({
     root: verification ? verificationFolder : root,
     storage: credentialStorage(safeStorage),
@@ -520,28 +491,23 @@ async function initializeDesktop() {
       diagnosticModel,
     );
   const npuDialogue =
-    Boolean(rt.nativeNpu) ||
-    (rt.remote.enabled && isLemonadeNpuEndpoint(new URL(rt.remote.baseUrl), rt.remote.model));
-  const screenVisionAvailable = rt.nativeNpu
-    ? false
-    : rt.remote.enabled
-      ? rt.remote.vision
-      : !settings.modelCapabilities || settings.modelCapabilities.includes('vision');
+    rt.remote.enabled && isLemonadeNpuEndpoint(new URL(rt.remote.baseUrl), rt.remote.model);
+  const screenVisionAvailable = rt.remote.enabled
+    ? rt.remote.vision
+    : !settings.modelCapabilities || settings.modelCapabilities.includes('vision');
   rt.inferenceUrl = rt.remote.enabled ? `http://127.0.0.1:${rt.gatewayPort + 2}` : rt.ollamaUrl;
   rt.remoteProxyToken = inferenceApi.proxyToken;
-  const inferenceOptions = rt.nativeNpu
-    ? { fetchImpl: nativeNpu.fetch, modelCapabilities: [] }
-    : rt.remote.enabled
-      ? {
-          fetchImpl: inferenceApi.localFetch,
-          modelCapabilities: [
-            ...(rt.remote.tools ? ['tools'] : []),
-            ...(rt.remote.vision ? ['vision'] : []),
-          ],
-        }
-      : { fetchImpl: localTimingFetch };
+  const inferenceOptions = rt.remote.enabled
+    ? {
+        fetchImpl: inferenceApi.localFetch,
+        modelCapabilities: [
+          ...(rt.remote.tools ? ['tools'] : []),
+          ...(rt.remote.vision ? ['vision'] : []),
+        ],
+      }
+    : { fetchImpl: localTimingFetch };
   const auxiliaryRunnerParams = Object.freeze({
-    num_ctx: nativeNpu?.config.contextTokens ?? settings.contextTokens,
+    num_ctx: settings.contextTokens,
     ...(!rt.remote.enabled ? localRunnerOptions(settings) : {}),
   });
   if (!Number.isInteger(rt.gatewayPort) || rt.gatewayPort < 1024 || rt.gatewayPort > 65535)
@@ -936,12 +902,10 @@ async function initializeDesktop() {
   const localModelName = activeHfPackage?.repository ?? settings.upstreamModel ?? settings.model;
   const localResidency = new LocalModelResidencySampler({ url: rt.ollamaUrl });
   const models = new ModelService({ rt, config: settings, emit, customProfiles: importedProfiles });
-  const npuSetup = new NpuSetupService({ root: verification ? verificationFolder : root });
   const modelDevices = new ModelDeviceService({
     root: verification ? verificationFolder : root,
     ollama: llamaPath,
     config: settings,
-    npuSetup,
   });
   const developerDiagnostics = new DeveloperDiagnostics({
     root: verification ? verificationFolder : root,
@@ -1234,11 +1198,9 @@ async function initializeDesktop() {
       wakePhrase: microphone.snapshot().wakePhrase,
       screenObservation: skillEnabled('capri.screen') ? media.screen.context() : null,
       screenVisionAvailable: skillEnabled('capri.screen') && screenVisionAvailable,
-      modelToolsAvailable: rt.nativeNpu
-        ? false
-        : rt.remote.enabled
-          ? rt.remote.tools
-          : !settings.modelCapabilities || settings.modelCapabilities.includes('tools'),
+      modelToolsAvailable: rt.remote.enabled
+        ? rt.remote.tools
+        : !settings.modelCapabilities || settings.modelCapabilities.includes('tools'),
       recentScreenshot: skillEnabled('capri.screen') ? lastScreenshot : null,
       temporalContext: skillEnabled('capri.timers') ? temporal?.context() : '',
     }),
@@ -1256,15 +1218,12 @@ async function initializeDesktop() {
         : null,
     npuDialogue: npuDialogue
       ? (payload, signal) =>
-          (rt.nativeNpu ? nativeNpu.fetch : inferenceApi.localFetch)(
-            rt.inferenceUrl + '/v1/chat/completions',
-            {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', accept: 'text/event-stream' },
-              body: JSON.stringify(payload),
-              signal,
-            },
-          )
+          inferenceApi.localFetch(rt.inferenceUrl + '/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'text/event-stream' },
+            body: JSON.stringify(payload),
+            signal,
+          })
       : null,
     commitNpuDialogue:
       npuDialogue && !verification
@@ -1300,7 +1259,6 @@ async function initializeDesktop() {
               }),
             };
           }
-          if (rt.nativeNpu) return nativeNpu.ready({ signal });
           const budgetOptions = {
             session: contextSampler.peekSession(),
             model: settings.model,
@@ -1503,7 +1461,7 @@ async function initializeDesktop() {
         'voice_training',
         'Wait for voice training to finish, or cancel it in Languages.',
       );
-    if (settings.modelSetupRequired && !rt.remote.enabled && !rt.nativeNpu)
+    if (settings.modelSetupRequired && !rt.remote.enabled)
       throw new SubmissionError(
         'model_setup',
         'Choose and prepare a language model in Settings → Language model first.',
@@ -1696,11 +1654,7 @@ async function initializeDesktop() {
         history: store.snapshot(),
         persona: chat.persona(),
         languages: liveLanguages(),
-        model: rt.nativeNpu
-          ? nativeNpu.model
-          : rt.remote.enabled
-            ? rt.remote.model
-            : settings.model,
+        model: rt.remote.enabled ? rt.remote.model : settings.model,
         signal,
         request: (payload, requestSignal) =>
           (inferenceOptions.fetchImpl ?? fetch)(rt.inferenceUrl + '/v1/chat/completions', {
@@ -3386,11 +3340,7 @@ async function initializeDesktop() {
           signal,
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            model: rt.nativeNpu
-              ? nativeNpu.model
-              : rt.remote.enabled
-                ? rt.remote.model
-                : settings.model,
+            model: rt.remote.enabled ? rt.remote.model : settings.model,
             stream: false,
             max_tokens: 16,
             reasoning_effort: 'none',
@@ -3620,16 +3570,11 @@ async function initializeDesktop() {
   let remoteGatewayStarted = false;
   async function connectBackend({ preload = true } = {}) {
     if (voiceTraining.busy()) return;
-    if (
-      !rt.remote.enabled &&
-      !rt.nativeNpu &&
-      activeHfPackage &&
-      hasSpeculativeDraft(activeHfPackage)
-    ) {
+    if (!rt.remote.enabled && activeHfPackage && hasSpeculativeDraft(activeHfPackage)) {
       setBackend('offline', HF_DRAFT_CHAT_ERROR);
       return;
     }
-    if (settings.modelSetupRequired && !rt.remote.enabled && !rt.nativeNpu) {
+    if (settings.modelSetupRequired && !rt.remote.enabled) {
       setBackend(
         'offline',
         'Choose a language model in Settings → Language model.',
@@ -6367,7 +6312,7 @@ async function initializeDesktop() {
       ...(await modelDevices.refresh(voiceDeviceLanguage())),
       external: rt.remote.enabled,
     }));
-    async function restartWithModelDevice(selected, npuConfig) {
+    async function restartWithModelDevice(selected) {
       assertModelIdle();
       const capture = microphone.snapshot();
       const resumeMicrophone =
@@ -6376,23 +6321,20 @@ async function initializeDesktop() {
         !sessionLocked &&
         sleepService.phase === 'awake';
       await shutdownForRestart('Preparing to restart Capri...');
-      let restoreDevices, restoreNpu, inferenceChange;
+      let restoreDevices, inferenceChange;
       try {
-        if (npuConfig) restoreNpu = saveNpuSettings(root, npuConfig);
         restoreDevices = modelDevices.save(selected);
         inferenceChange = saveInferenceSettings({
           root,
           rt,
           overrides: { acceleration: selected.language === 'cpu' ? 'cpu' : 'auto' },
         });
-        if (npuConfig && rt.remote.enabled) await inferenceApi.selectProfile(null);
         if (resumeMicrophone && !verification) saveMicrophoneRestart(state);
         queueDesktopRelaunch();
       } catch (error) {
         if (resumeMicrophone && !verification) consumeMicrophoneRestart(state);
         inferenceChange?.restore();
         restoreDevices?.();
-        restoreNpu?.();
         shuttingDown = false;
         setBackend('offline', 'Reconnect to try again.');
         throw error;
@@ -6400,46 +6342,6 @@ async function initializeDesktop() {
       app.quit();
       return true;
     }
-    handle('capri:native-npu', async ({ op, config, backend } = {}) => {
-      if (op === 'setup-status') return npuSetup.status ?? null;
-      if (op === 'install-guide')
-        return npuSetup.openInstallGuide(backend, (url) => shell.openExternal(url));
-      if (op === 'status') return { config: readNpuSettings(root), active: Boolean(rt.nativeNpu) };
-      if (op === 'folder' || op === 'python') {
-        const selected = await dialog.showOpenDialog({
-          properties: [op === 'folder' ? 'openDirectory' : 'openFile'],
-        });
-        return selected.canceled ? null : selected.filePaths[0];
-      }
-      if (verification) throw Error('Model changes are disabled in desktop verification.');
-      assertModelIdle();
-      if (npuSetup.status) throw Error('NPU setup is already running.');
-      if (op === 'install') {
-        await prepareIntelNpu(root);
-        return true;
-      }
-      if (!['test', 'use'].includes(op)) throw Error('Invalid native NPU operation.');
-      const candidate = new NpuInference({ root, config });
-      try {
-        await candidate.test();
-      } finally {
-        candidate.stop();
-      }
-      if (op === 'test') return { ready: true };
-      if (
-        !(await confirmations.request({
-          title: 'Native NPU',
-          detail:
-            'Capri will restart using the tested native NPU model. Conversation and memory will be kept.',
-          confirmLabel: 'Use NPU and restart',
-        }))
-      )
-        return false;
-      return restartWithModelDevice(
-        { language: candidate.deviceId, voice: readModelDevices(root).voice },
-        candidate.config,
-      );
-    });
     handle('capri:developer-diagnostics', (_value, { role }) => {
       if (role !== 'settings') throw new Error('Settings window required.');
       return developerDiagnostics.snapshot();
@@ -6459,15 +6361,6 @@ async function initializeDesktop() {
       assertModelIdle();
       const selected = await modelDevices.validate(value, voiceDeviceLanguage());
       const current = modelDevices.current();
-      const wantsNpu = selected.language.startsWith('npu-');
-      if (npuSetup.status) throw Error('NPU setup is already running.');
-      if (wantsNpu && (selected.language !== current.language || rt.remote.enabled)) {
-        const prepared = await npuSetup.prepare(selected.language);
-        return restartWithModelDevice(
-          { ...selected, language: prepared.deviceId },
-          prepared.config,
-        );
-      }
       if (selected.language === current.language && selected.voice === current.voice) return false;
       if (
         !(await confirmations.request({
@@ -6875,7 +6768,7 @@ async function initializeDesktop() {
       }
       if (
         id === inferenceApi.activeProfileId() &&
-        (id !== null || (!rt.remote.enabled && !rt.nativeNpu)) &&
+        (id !== null || !rt.remote.enabled) &&
         !rt.remote.setupRequired
       )
         return false;
@@ -6895,19 +6788,12 @@ async function initializeDesktop() {
       assertModelIdle();
       const previousApi = readApiSettings(root);
       let selectionTouched = false;
-      let restoreNpuDevice;
       try {
         await shutdownForRestart('Preparing to restart Capri...');
-        if (id === null && rt.nativeNpu)
-          restoreNpuDevice = saveModelDevices(root, {
-            language: 'auto',
-            voice: readModelDevices(root).voice,
-          });
         selectionTouched = true;
         await inferenceApi.selectProfile(id);
         queueDesktopRelaunch();
       } catch (error) {
-        restoreNpuDevice?.();
         if (selectionTouched) writeJsonAtomic(inferenceApi.settingsFile, previousApi);
         shuttingDown = false;
         setBackend('offline', 'Reconnect to try again.');
@@ -6950,15 +6836,9 @@ async function initializeDesktop() {
       const previousApi = readApiSettings(root);
       const applied = await models.apply(async (profile) => {
         let change;
-        let restoreNpuDevice;
         let selectionTouched = false;
         try {
           await shutdownForRestart('Switching language model...');
-          if (rt.nativeNpu)
-            restoreNpuDevice = saveModelDevices(root, {
-              language: 'auto',
-              voice: readModelDevices(root).voice,
-            });
           change = saveModelProfile({
             root,
             rt: rt.remote.enabled
@@ -6974,7 +6854,6 @@ async function initializeDesktop() {
           }
           queueDesktopRelaunch();
         } catch (error) {
-          restoreNpuDevice?.();
           change?.restore();
           if (selectionTouched) writeJsonAtomic(inferenceApi.settingsFile, previousApi);
           shuttingDown = false;
@@ -7415,12 +7294,8 @@ async function initializeDesktop() {
           status: microphone.status,
         },
         inference: {
-          provider: rt.nativeNpu ? 'native-npu' : rt.remote.enabled ? 'external-api' : 'local',
-          model: rt.nativeNpu
-            ? nativeNpu.model
-            : rt.remote.enabled
-              ? rt.remote.model
-              : settings.model,
+          provider: rt.remote.enabled ? 'external-api' : 'local',
+          model: rt.remote.enabled ? rt.remote.model : settings.model,
           modelCapabilities: rt.remote.enabled
             ? inferenceOptions.modelCapabilities
             : settings.modelCapabilities,
@@ -7476,11 +7351,7 @@ async function initializeDesktop() {
           remote: rt.remote.enabled,
           vision: rt.remote.vision,
           setupRequired: rt.remote.setupRequired,
-          model: rt.nativeNpu
-            ? nativeNpu.model
-            : rt.remote.enabled
-              ? rt.remote.model
-              : localModelName,
+          model: rt.remote.enabled ? rt.remote.model : localModelName,
           ...(rt.remote.authMode === 'chatgpt' ? { authMode: 'chatgpt' } : {}),
           ...(rt.remote.enabled ? { providerHost: new URL(rt.remote.baseUrl).hostname } : {}),
         },
@@ -8584,7 +8455,6 @@ async function initializeDesktop() {
     app.on('before-quit', (event) => {
       if (quitting) return;
       void callCamera.stop();
-      nativeNpu?.stop();
       userTools.close();
       privateMemory.close();
       brain.close();
@@ -8791,7 +8661,7 @@ async function initializeDesktop() {
             if (!shuttingDown && !focusMode)
               void settingsHost.open('api', 'api-key').catch(console.error);
           });
-        else if (settings.modelSetupRequired && !rt.remote.enabled && !rt.nativeNpu)
+        else if (settings.modelSetupRequired && !rt.remote.enabled)
           window.once('ready-to-show', () => {
             if (!shuttingDown) void settingsHost.open('models', 'hf-query').catch(console.error);
           });

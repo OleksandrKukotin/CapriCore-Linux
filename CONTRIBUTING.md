@@ -55,8 +55,8 @@ connections against the source before editing.
 npm run dev:graphify -- install
 npm run dev:graphify -- build
 npm run dev:graphify -- html
-npm run dev:graphify -- query "Native NPU worker initialization and shutdown"
-npm run dev:graphify -- path "NpuInference" "NpuWorker"
+npm run dev:graphify -- query "Local language model startup and shutdown"
+npm run dev:graphify -- path "ModelService" "ModelDeviceService"
 ```
 
 Open the path printed by `html` in a browser. Group names come from their most

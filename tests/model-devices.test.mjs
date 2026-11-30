@@ -148,6 +148,26 @@ test('language and voice choices persist independently, reject injected environm
   assert.equal(readModelDevices(root).language, 'cpu');
 });
 
+test('a saved native NPU choice from before its removal falls back to Automatic', () => {
+  const root = fixture();
+  const file = path.join(root, 'data/desktop/model-devices.json');
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(
+    file,
+    JSON.stringify({
+      schemaVersion: 1,
+      language: 'npu-openvino:0:0123456789abcdef',
+      voice: 'cpu',
+    }),
+    { mode: 0o600 },
+  );
+  assert.deepEqual(readModelDevices(root), { schemaVersion: 1, language: 'auto', voice: 'cpu' });
+  assert.throws(
+    () => saveModelDevices(root, { language: 'npu-openvino:0:0123456789abcdef', voice: 'cpu' }),
+    /Invalid model device selection/,
+  );
+});
+
 test('CPU and mixed-vendor masks affect only the requested child, with no backend leakage', () => {
   const inherited = { CUDA_VISIBLE_DEVICES: '3', HIP_VISIBLE_DEVICES: '2', PATH: 'unchanged' };
   const cleared = unrestrictedDeviceEnvironment(inherited);

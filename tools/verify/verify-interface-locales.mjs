@@ -185,7 +185,6 @@ try {
       ['#call-setup-license', 'License terms'],
       ['label[for="time-hours"]', 'Hours'],
       ['label[for="time-seconds"]', 'Seconds'],
-      ['#model-device-npu-advanced summary', 'Advanced NPU setup'],
     ])
       assert.equal(
         (await controls.locator(selector).textContent()).replace(/\s+/g, ' ').trim(),

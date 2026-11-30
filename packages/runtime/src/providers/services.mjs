@@ -93,7 +93,7 @@ async function startLocalLlama(
     );
   }
   const id = preferences.language;
-  const explicit = id !== 'auto' && id !== 'cpu' && !id.startsWith('npu-');
+  const explicit = id !== 'auto' && id !== 'cpu';
   const device = explicit
     ? migrateLanguageDevice(id, await probeLanguageDevices(llamaPath)).find(
         (entry) => entry.id === id && entry.available,
@@ -109,7 +109,7 @@ async function startLocalLlama(
     env: {
       CAPRI_LLAMA_PATH: llamaPath,
       CAPRI_LLAMA_DEVICE: device ? `Vulkan${device.ordinal}` : explicit ? 'unavailable' : '',
-      CAPRI_LLAMA_FORCE_CPU: id === 'cpu' || id.startsWith('npu-') ? '1' : '0',
+      CAPRI_LLAMA_FORCE_CPU: id === 'cpu' ? '1' : '0',
       CAPRI_LLAMA_CONFIGURATION: configuration,
       CAPRI_LLAMA_RESERVE_MIB: String(budget.overheadBytes / 1024 ** 2),
     },

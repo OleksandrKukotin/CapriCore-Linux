@@ -7,7 +7,6 @@ import path from 'node:path';
 import os from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { _electron } from 'playwright-core';
-import { settingsView } from './settings-view.mjs';
 const root = process.cwd(),
   parent = path.join(root, '.runtime/overnight-ui');
 mkdirSync(parent, { recursive: true });
@@ -51,14 +50,7 @@ try {
     timeout: 60000,
   });
   assert.equal(await page.locator('#coding-toggle').count(), 0);
-  const models = await settingsView(application, 'models');
-  await models.locator('[data-npu="backend"]').scrollIntoViewIfNeeded();
-  await models.screenshot({ path: path.join(folder, 'native-npu-settings.png') });
-  assert.equal(await models.locator('[data-npu="use"]').isDisabled(), true);
-  assert.equal(await models.locator('[data-npu="backend"] option').count(), 3);
-  passed(
-    'Native NPU controls load through the protected resource protocol; activation requires a model test',
-  );
+  passed('Desktop reaches ready without the retired coding toggle');
   assert.deepEqual(report.errors, []);
 } finally {
   writeFileSync(path.join(folder, 'report.json'), JSON.stringify(report, null, 2));

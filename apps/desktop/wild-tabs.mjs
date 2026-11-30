@@ -15,7 +15,6 @@ const services = new Set([
   'Claude',
   'ChatGPT',
   'Copilot',
-  'DeepSeek',
   'Grok',
   'Poe',
   'Le Chat',
