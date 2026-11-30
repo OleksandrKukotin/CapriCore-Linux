@@ -2,7 +2,7 @@
 /**
  * Private Python for speech components: a pinned, uv-managed CPython under
  * `.runtime/python` and one venv per component. Port of the Windows
- * `python-runtime.ps1`; see docs/linux/windows-heritage.md.
+ * `python-runtime.ps1`; see windows-heritage.md.
  */
 import { randomUUID } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, renameSync } from 'node:fs';

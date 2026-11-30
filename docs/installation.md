@@ -38,7 +38,7 @@ Recognition and voice run as Python workers in private environments under
 Their interpreters are `.runtime/<name>/bin/python`. The Windows setup scripts that
 created these environments were removed; the recipe (pinned Python through `uv`,
 hash-locked `uv pip sync`, index isolation) is documented in
-[windows-heritage.md](linux/windows-heritage.md#python-runtime-provisioning--p0)
+[windows-heritage.md](../windows-heritage.md#python-runtime-provisioning--p0)
 and is the next step for Linux.
 
 Capri starts with microphone capture and voice replies off. Their models stay

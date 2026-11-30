@@ -5,7 +5,7 @@ import { platformUnavailable } from '../../packages/runtime/src/host/platform.mj
 
 /**
  * Built the Windows helper for this integration. The Linux backend will use
- * logind D-Bus, ext-idle-notify and wlr-foreign-toplevel; see docs/linux/windows-heritage.md.
+ * logind D-Bus, ext-idle-notify and wlr-foreign-toplevel; see windows-heritage.md.
  */
 export function ensureAwareness() {
   throw platformUnavailable('App awareness');

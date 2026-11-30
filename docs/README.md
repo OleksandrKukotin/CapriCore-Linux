@@ -4,7 +4,7 @@ These guides describe **CapriCore-Linux**, the Linux-only fork of CapriCore. Sta
 with the [project overview and Linux status](../README.md) and
 [installation from source](installation.md). What the removed Windows code did, and
 the Linux mechanism planned for each feature, is in
-[Windows heritage](linux/windows-heritage.md).
+[Windows heritage](../windows-heritage.md).
 
 Release notes under `releases/`, and the `plans/`, `bugs/` and `verification/`
 folders, are historical records of the Windows project and describe it as it was.
