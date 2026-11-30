@@ -162,7 +162,7 @@ try {
   assert.match(vision.answer, /\bblue\b/i);
   assert.match(vision.answer, /\bsquare\b/i);
   assert.match(vision.answer, /\bcircle\b/i);
-  record('Image reaches Qwen and is understood correctly', vision);
+  record('Image reaches the local model and is understood correctly', vision);
 
   const search = await request(`${rt.gatewayUrl}/tools/invoke`, {
     method: 'POST',

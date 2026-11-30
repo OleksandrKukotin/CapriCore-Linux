@@ -1,3 +1,8 @@
+import { isRetiredModel } from './retired-models.mjs';
+
+/** A recap model Capri configured for a retired local tier. */
+export const isRetiredUtilityModel = (model) =>
+  typeof model === 'string' && model.startsWith('ollama/') && isRetiredModel(model.slice(7));
 /** Small local models need a recent tail that fits alongside tools/persona. */
 export const MIN_COMPANION_CONTEXT = 32768;
 export const EXPERIMENTAL_COMPANION_CONTEXT = 16384;
@@ -107,11 +112,7 @@ export function applyLocalContextPolicy(config, contextTokens) {
   if (!defaults) throw new Error('Agent defaults are missing');
   defaults.compaction = { ...defaults.compaction, ...localContextPolicy(contextTokens) };
   for (const agent of [defaults, config.agents.entries?.capri]) {
-    if (
-      typeof agent?.utilityModel === 'string' &&
-      /^ollama\/capri-qwen3[.]5:/.test(agent.utilityModel)
-    )
-      agent.utilityModel = '';
+    if (isRetiredUtilityModel(agent?.utilityModel)) agent.utilityModel = '';
   }
   return defaults.compaction;
 }

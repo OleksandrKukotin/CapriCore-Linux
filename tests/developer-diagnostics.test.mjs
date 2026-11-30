@@ -48,7 +48,7 @@ test('joins correlated events without subtracting clocks from different processe
     row('provider_request', 64, 'provider', {
       elapsedMs: 5000,
       requestId: request,
-      modelId: 'qwen:4b',
+      modelId: 'gemma4:e4b',
     }),
     row('provider_first_token', 74, 'provider', { elapsedMs: 5010, requestId: request }),
     row('provider_finished', 170, 'provider', {
@@ -72,7 +72,7 @@ test('joins correlated events without subtracting clocks from different processe
   assert.equal(result.phases.find((p) => p.id === 'gateway').durationMs, 20);
   assert.equal(result.calls[0].firstTokenMs, 10);
   assert.equal(result.calls[0].tokensPerSecond, 100);
-  assert.equal(result.modelId, 'qwen:4b');
+  assert.equal(result.modelId, 'gemma4:e4b');
   assert.equal(result.status, 'completed');
 });
 test('missing counters and failures remain explicit; unlinked calls are not assigned by time', () => {

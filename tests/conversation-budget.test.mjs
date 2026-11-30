@@ -5,7 +5,7 @@ import {
   conversationBudget,
   readConversationBudget,
 } from '../apps/desktop/conversation-budget.mjs';
-const base = { model: 'capri-qwen3.5:9b', contextTokens: 32768 };
+const base = { model: 'gemma4:12b', contextTokens: 32768 };
 const session = {
   model: base.model,
   sessionId: 'existing',
@@ -36,7 +36,7 @@ test('observed CPU fallback gets a CPU prefill allowance even in automatic accel
   );
 });
 
-test('a large existing conversation gets bounded prefill time even when Qwen is already resident', () => {
+test('a large existing conversation gets bounded prefill time even when the model is already resident', () => {
   assert.deepEqual(conversationBudget({ ...base, session }), {
     firstTextTimeoutMs: 150000,
     promptTokens: 30460,

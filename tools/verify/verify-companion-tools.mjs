@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-/** Real pinned OpenClaw + local Qwen, isolated clocks/settings and no owner history. */
+/** Real pinned OpenClaw + local model, isolated clocks/settings and no owner history. */
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

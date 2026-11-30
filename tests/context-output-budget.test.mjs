@@ -199,7 +199,7 @@ test('real Ollama requests respect ordinary, Thinking and smaller explicit budge
   const messages = {
     messages: [{ role: 'user', content: [{ type: 'text', text: 'Synthetic request.' }] }],
   };
-  for (const id of ['capri-qwen3.5:2b', 'gemma4:e2b', 'ministral-3:3b']) {
+  for (const id of ['gemma4:e4b', 'gemma4:e2b', 'ministral-3:3b']) {
     for (const [thinkingLevel, explicit, expected] of [
       ['off', undefined, 2048],
       ['medium', undefined, 8192],

@@ -241,7 +241,7 @@ test(
         h: { ...hardware, gpus: [{ ...hardware.gpus[0], freeVramMiB: 7.75 * 1024 }] },
       },
       { s: { ...selection, voiceMode: 'bundled' }, h: { ...hardware, gpus: [] } },
-      { s: { ...selection, voiceMode: 'qwen' }, h: hardware },
+      { s: { ...selection, voiceMode: 'kokoro' }, h: hardware },
       { s: { ...selection, profile: 'quality', voiceMode: 'bundled' }, h: hardware },
       {
         s: { ...selection, profile: 'quality', voiceMode: 'bundled', conversationLanguage: 'uk' },

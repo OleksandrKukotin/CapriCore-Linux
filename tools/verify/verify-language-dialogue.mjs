@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { ChatService } from '../../apps/desktop/chat-service.mjs';
 import { runCli } from '../../packages/runtime/src/index.mjs';
 import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
-/** Tool-free real Qwen language check with synthetic shared dialogue context. */
+/** Tool-free real local-model language check with synthetic shared dialogue context. */
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';

@@ -33,7 +33,7 @@ const cuda = modelDevice('cuda', 0, 'NVIDIA QA'),
 test('CPU profiles scale conservative preset budgets to the available cores', () => {
   const base = {
     resourceProfile: 'minimal',
-    model: 'capri-qwen3.5:0.8b',
+    model: 'gemma3:1b',
     acceleration: 'cpu',
     cpuThreads: 2,
     contextTokens: 32768,
@@ -66,7 +66,7 @@ test('CPU switching applies the same effective thread budget to settings and gat
   const config = {
     ...JSON.parse(readFileSync('config/core.json', 'utf8')),
     resourceProfile: 'minimal',
-    model: 'capri-qwen3.5:0.8b',
+    model: 'gemma3:1b',
     cpuThreads: 2,
     acceleration: 'auto',
   };

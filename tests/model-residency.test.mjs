@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { ensureLanguageModelReady } from '../packages/runtime/src/providers/model-residency.mjs';
 import { MutedVoiceResidency } from '../apps/desktop/voice-residency.mjs';
 
-test('CPU preparation never warms Qwen on the GPU or mistakes a GPU runner for a CPU runner', async () => {
+test('CPU preparation never warms the language model on the GPU or mistakes a GPU runner for a CPU runner', async () => {
   let prepared;
   await ensureLanguageModelReady(
     { url: 'http://127.0.0.1:11435', model: 'fixture', contextTokens: 32768, acceleration: 'cpu' },
@@ -29,7 +29,7 @@ test('a cold model is primed with one token while a resident model keeps its con
     if (req.url === '/api/ps')
       return res.end(
         JSON.stringify({
-          models: resident ? [{ name: 'capri-qwen3.5:2b', context_length: 32768 }] : [],
+          models: resident ? [{ name: 'ministral-3:3b', context_length: 32768 }] : [],
         }),
       );
     let raw = '';
@@ -42,7 +42,7 @@ test('a cold model is primed with one token while a resident model keeps its con
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const model = {
     url: `http://127.0.0.1:${server.address().port}`,
-    model: 'capri-qwen3.5:2b',
+    model: 'ministral-3:3b',
     contextTokens: 32768,
     keepAlive: 300,
   };

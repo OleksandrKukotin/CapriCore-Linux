@@ -247,13 +247,13 @@ test('profile migration changes inference without dropping memory, tools, permis
   original.plugins.entries.spotify = { enabled: true };
   original.tools.allow.push('spotify_control');
   const before = structuredClone(original),
-    profile = { ...defaults, model: 'capri-qwen3.5:4b', contextTokens: 8192 };
+    profile = { ...defaults, model: 'gemma4:e4b', contextTokens: 8192 };
   const next = applyModelProfile(original, rt, profile);
   assert.deepEqual(original, before);
   assert.deepEqual(next.memory, before.memory);
   assert.deepEqual(next.plugins, before.plugins);
   assert.deepEqual(next.tools, before.tools);
-  assert.equal(next.agents.defaults.model.primary, 'ollama/capri-qwen3.5:4b');
+  assert.equal(next.agents.defaults.model.primary, 'ollama/gemma4:e4b');
   assert.equal(next.models.providers.ollama.models.at(-1).contextTokens, 8192);
 });
 test('model planning is side-effect free and CLI command names never become model names', () => {
@@ -267,7 +267,7 @@ test('model planning is side-effect free and CLI command names never become mode
     preview: true,
     embeddingOnly: true,
   });
-  assert.throws(() => modelPlan(defaults, ['--embedding-only', 'qwen3.5:2b']));
+  assert.throws(() => modelPlan(defaults, ['--embedding-only', 'ministral-3:3b']));
   const result = spawnSync(nodePath, ['packages/runtime/bin/capri.mjs', 'models', '--plan'], {
     cwd: root,
     encoding: 'utf8',
