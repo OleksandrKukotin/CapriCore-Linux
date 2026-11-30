@@ -165,7 +165,7 @@ Capri to the tray leaves the service running.
 
 Routing Capri's voice into a call app (a virtual microphone) is not available on
 Linux yet. The planned mechanism is a PipeWire null sink and its monitor source;
-see the [roadmap](linux/roadmap.md#later-features-not-ported-yet).
+see the [roadmap](../ROADMAP.md#later-features-not-ported-yet).
 
 ## Verification
 

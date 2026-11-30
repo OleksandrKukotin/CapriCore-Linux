@@ -6,7 +6,7 @@ import { platformUnavailable } from '../../packages/runtime/src/host/platform.mj
  * App awareness: foreground app, browser tab, lock/suspend events as metadata
  * only (never images or titles). The Windows event hook is gone; the Linux
  * sources are logind D-Bus, ext-idle-notify and wlr-foreign-toplevel
- * (docs/linux/windows-heritage.md, "Awareness events"). Events: 'status',
+ * (windows-heritage.md, "Awareness events"). Events: 'status',
  * 'observation', 'browser-tab-changed', 'failure'.
  */
 export class AwarenessObserver extends EventEmitter {

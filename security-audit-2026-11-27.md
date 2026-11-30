@@ -19,7 +19,7 @@ Three items are worth fixing (below), plus dead upstream text to clean up.
 is now hashed, and its yanked `av==18.1.0` (memory corruption, a double free
 when decoding audio) was bumped to 18.1.1. The voice locks target Windows
 only, so they get hashes when they are rebuilt for Linux
-([roadmap](roadmap.md), Speech). #3 waits for the Russian-language removal.
+([roadmap](ROADMAP.md), Speech). #3 waits for the Russian-language removal.
 
 ## Findings to act on
 
