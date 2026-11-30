@@ -16,8 +16,10 @@ import { setTimeout as delay } from 'node:timers/promises';
 import {
   InferenceApi,
   apiSettings,
+  loopbackApiRefused,
   openRouterFreeReplyTimeoutMs,
   readApiSettings,
+  unreachableApiError,
 } from '../apps/desktop/inference-api.mjs';
 import { createGatewayConfiguration } from '../packages/runtime/src/context.mjs';
 import { settings } from '../packages/runtime/src/config/settings.mjs';
@@ -2116,5 +2118,29 @@ test('Lemonade-style HTTP profiles can save and run keyless, with no model tool 
       },
     }),
     /valid API key/,
+  );
+});
+
+test('a loopback API port that refuses connections is reported; listening and remote ones are not', async () => {
+  const server = createServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  assert.equal(await loopbackApiRefused(`http://127.0.0.1:${port}/v1`), false);
+  await new Promise((resolve) => server.close(resolve));
+  assert.equal(await loopbackApiRefused(`http://127.0.0.1:${port}/v1`), true);
+  assert.equal(
+    await loopbackApiRefused('https://openrouter.ai/api/v1', {
+      connect: () => assert.fail('Remote endpoints are left to the request'),
+    }),
+    false,
+  );
+});
+
+test('an unreachable loopback API names the address it tried', () => {
+  const error = unreachableApiError({ baseUrl: 'http://127.0.0.1:18793/v1', model: 'any-model' });
+  assert.equal(error.code, 'CAPRI_API_UNREACHABLE');
+  assert.equal(
+    error.message,
+    'Nothing is answering at 127.0.0.1:18793. Start the local server this API connection uses, then try again.',
   );
 });

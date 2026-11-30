@@ -1,8 +1,10 @@
 import {
   InferenceApi,
   apiSettings,
+  loopbackApiRefused,
   openRouterFreeReplyTimeoutMs,
   readApiSettings,
+  unreachableApiError,
 } from './inference-api.mjs';
 import { CapriCore } from '../../packages/core/src/index.mjs';
 import { computerSkill } from '../../packages/skills/src/computer.mjs';
@@ -1251,6 +1253,8 @@ async function initializeDesktop() {
           await mutedVoiceResidency.release();
           signal.throwIfAborted();
           if (rt.remote.enabled) {
+            if (await loopbackApiRefused(rt.remote.baseUrl)) throw unreachableApiError(rt.remote);
+            signal.throwIfAborted();
             const firstTextTimeoutMs = openRouterFreeReplyTimeoutMs(rt.remote);
             return {
               remote: true,

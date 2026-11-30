@@ -216,6 +216,7 @@ export async function* sseData(body) {
 }
 
 const responseFailureCodes = new Set([
+  'CAPRI_API_UNREACHABLE',
   'CONTEXT_COMPACTION_FAILED',
   'CAPRI_MODEL_NOT_READY',
   'CAPRI_TOOL_LOOP',
@@ -296,6 +297,7 @@ function replyLoopGuard() {
 }
 function publicError(error, externalInference = false) {
   if (error?.code === 'skill_disabled') return 'Enable this skill in Settings → Skills first.';
+  if (error?.code === 'CAPRI_API_UNREACHABLE') return error.message;
   if (externalInference) {
     const message = providerRejectionMessage(
       error.providerStatus ?? (error.httpStatus === 413 ? 413 : undefined),
