@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 /**
- * Speech component setup on Linux: recognition, request router, voice and Qwen
- * voice. Ports `tools/setup/setup-*.ps1`; each step runs a pinned lock through
+ * Speech component setup on Linux: recognition, request router and voice.
+ * Ports `tools/setup/setup-*.ps1`; each step runs a pinned lock through
  * `tools/setup/uv-retry.py` and then the component's own provisioning script.
  */
 import { readFileSync } from 'node:fs';

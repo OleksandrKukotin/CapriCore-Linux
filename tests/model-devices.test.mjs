@@ -33,7 +33,7 @@ const cuda = modelDevice('cuda', 0, 'NVIDIA QA'),
 test('CPU profiles scale conservative preset budgets to the available cores', () => {
   const base = {
     resourceProfile: 'minimal',
-    model: 'capri-qwen3.5:0.8b',
+    model: 'gemma3:1b',
     acceleration: 'cpu',
     cpuThreads: 2,
     contextTokens: 32768,
@@ -66,7 +66,7 @@ test('CPU switching applies the same effective thread budget to settings and gat
   const config = {
     ...JSON.parse(readFileSync('config/core.json', 'utf8')),
     resourceProfile: 'minimal',
-    model: 'capri-qwen3.5:0.8b',
+    model: 'gemma3:1b',
     cpuThreads: 2,
     acceleration: 'auto',
   };
@@ -146,6 +146,26 @@ test('language and voice choices persist independently, reject injected environm
   const undo = saveModelDevices(root, { language: 'auto', voice: 'cpu' });
   undo();
   assert.equal(readModelDevices(root).language, 'cpu');
+});
+
+test('a saved native NPU choice from before its removal falls back to Automatic', () => {
+  const root = fixture();
+  const file = path.join(root, 'data/desktop/model-devices.json');
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(
+    file,
+    JSON.stringify({
+      schemaVersion: 1,
+      language: 'npu-openvino:0:0123456789abcdef',
+      voice: 'cpu',
+    }),
+    { mode: 0o600 },
+  );
+  assert.deepEqual(readModelDevices(root), { schemaVersion: 1, language: 'auto', voice: 'cpu' });
+  assert.throws(
+    () => saveModelDevices(root, { language: 'npu-openvino:0:0123456789abcdef', voice: 'cpu' }),
+    /Invalid model device selection/,
+  );
 });
 
 test('CPU and mixed-vendor masks affect only the requested child, with no backend leakage', () => {

@@ -2,7 +2,6 @@
 import { HuggingFacePanel } from './huggingface-panel.mjs';
 import { VoiceModelPanel } from './voice-model-panel.mjs';
 import { ModelDevicePanel } from './model-device-panel.mjs';
-import { NpuPanel } from './npu-panel.mjs';
 const states = {
   idle: 'Choose a language model for this PC.',
   checking: 'Checking local models...',
@@ -59,12 +58,6 @@ export class ModelsPanel {
       ui,
       onError,
       host: this.panel.querySelector('.preferences-content'),
-    });
-    this.npu = new NpuPanel({
-      api,
-      ui,
-      onError,
-      host: this.devices.get('npu-advanced'),
     });
     this.hub = new HuggingFacePanel({
       api,
@@ -126,13 +119,11 @@ export class ModelsPanel {
     if (!value) return;
     this.value = value;
     const active = value.profiles?.find((profile) => profile.alias === value.current);
-    this.get('current').textContent = value.nativeActive
-      ? value.nativeModel
-      : value.remoteActive
-        ? this.ui.text('API connections')
-        : active?.source === 'huggingface'
-          ? active.family
-          : (value.current?.replace('capri-', '') ?? '');
+    this.get('current').textContent = value.remoteActive
+      ? this.ui.text('API connections')
+      : active?.source === 'huggingface'
+        ? active.family
+        : (value.current?.replace('capri-', '') ?? '');
     const context = this.get('context'),
       draft = context.value;
     context.replaceChildren(
@@ -289,7 +280,6 @@ export class ModelsPanel {
     const active =
       profile?.active &&
       !this.value?.remoteActive &&
-      !this.value?.nativeActive &&
       !this.setupRequired &&
       !this.value?.modelSetupRequired &&
       profile?.upstreamInstalled === true &&
@@ -333,7 +323,7 @@ export class ModelsPanel {
         profile.configured &&
         profile.upstreamInstalled &&
         !this.value.inventoryUnavailable &&
-        (this.value.remoteActive || this.value.nativeActive || this.setupRequired)
+        (this.value.remoteActive || this.setupRequired)
       )
         return await this.api.useInferenceApi(null);
       let prepared = this.value;
@@ -382,7 +372,6 @@ export class ModelsPanel {
       }
       this.show(await this.api.refreshModels());
       void this.devices.refresh();
-      void this.npu.refresh();
       if (this.api.huggingFaceStatus) await this.hub.refresh();
       if (this.api.voiceCatalog) await this.voices.refresh(this.conversationLanguage);
       this.ui.apply(this.ui.language);

@@ -19,7 +19,12 @@ import {
   readPersonality,
   PERSONALITY_PROMPT_HEADER,
 } from './personality.mjs';
-import { applyLocalContextPolicy, ensureManagedContext } from './config/context-policy.mjs';
+import {
+  applyLocalContextPolicy,
+  ensureManagedContext,
+  isRetiredUtilityModel,
+} from './config/context-policy.mjs';
+import { isRetiredModel } from './config/retired-models.mjs';
 import { localRunnerOptions } from './providers/runner-policy.mjs';
 
 export function runtime({
@@ -77,7 +82,7 @@ export function createGatewayConfiguration(rt, config = settings) {
         skipBootstrap: true,
         userTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         model: { primary: model, fallbacks: [] },
-        // Capri has no Activity recap UI. Avoid a second Qwen request competing
+        // Capri has no Activity recap UI. Avoid a second model request competing
         // with each foreground answer and replacing its prompt cache.
         utilityModel: '',
         imageModel: model,
@@ -191,7 +196,7 @@ export function applyModelProfile(existing, rt, config) {
     typeof defaults.model === 'object' && defaults.model
       ? { ...defaults.model, primary: model }
       : { primary: model, fallbacks: [] };
-  if (!defaults.utilityModel || /^ollama\/capri-qwen3[.]5:/.test(defaults.utilityModel))
+  if (!defaults.utilityModel || isRetiredUtilityModel(defaults.utilityModel))
     defaults.utilityModel = '';
   defaults.imageModel = model;
   defaults.thinkingDefault = 'off';
@@ -213,7 +218,7 @@ export function applyModelProfile(existing, rt, config) {
     baseUrl: target.baseUrl,
     models: [
       ...(previous.models ?? []).filter(
-        (item) => !item.id?.startsWith('capri-qwen3.5:') && item.id !== config.model,
+        (item) => !isRetiredModel(item.id) && item.id !== config.model,
       ),
       ...target.models,
     ],

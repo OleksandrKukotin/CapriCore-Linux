@@ -235,7 +235,8 @@ supplies Hub packages, other model families and per-language selection.
 Python worker; Kokoro uses ONNX Runtime (`onnxruntime-node`). Chatterbox voice
 needs the CUDA or ROCm voice locks
 recompiled for `x86_64-manylinux_2_28`. The Qwen3-TTS voice was removed with
-the other Chinese models. The NPU (OpenVINO) setup is not ported. Linux helps here: ROCm and
+the other Chinese models. Native NPU language models were removed with their
+Qwen 2.5 packs; NPU voice remains a later prototype. Linux helps here: ROCm and
 CUDA are first-class on Linux, and PyTorch ships official ROCm wheels.
 
 **Preserve the voice first.** The English voice is the pinned Chatterbox Turbo

@@ -8,7 +8,6 @@ contextBridge.exposeInMainWorld(
     bootstrap: () => ipcRenderer.invoke('capri:bootstrap'),
     setSkill: (change) => ipcRenderer.invoke('capri:skill-settings', change),
     modelDevices: () => ipcRenderer.invoke('capri:model-devices'),
-    nativeNpu: (value) => ipcRenderer.invoke('capri:native-npu', value),
     developerDiagnostics: () => ipcRenderer.invoke('capri:developer-diagnostics'),
     developerLog: (id) => ipcRenderer.invoke('capri:developer-log', id),
     openDeveloperLogs: () => ipcRenderer.invoke('capri:developer-open-logs'),

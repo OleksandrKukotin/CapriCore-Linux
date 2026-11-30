@@ -36,7 +36,6 @@ export class ModelDeviceService {
     languageProbe = probeLanguageDevices,
     voiceProbe = probeVoiceDevices,
     breezeProbe = (root) => probeBreezeDevices(installedBreezeTts(root)),
-    npuSetup,
   }) {
     Object.assign(this, {
       root,
@@ -46,7 +45,6 @@ export class ModelDeviceService {
       languageProbe,
       voiceProbe,
       breezeProbe,
-      npuSetup,
     });
   }
   current() {
@@ -88,9 +86,8 @@ export class ModelDeviceService {
         values.flatMap((value) => (value.status === 'fulfilled' ? value.value : [])),
       ),
       Promise.resolve().then(() => this.hardware()),
-      Promise.resolve().then(() => this.npuSetup?.options() ?? []),
     ]);
-    const [llm, voice, hardware, npu] = inventories.map((result, index) =>
+    const [llm, voice, hardware] = inventories.map((result, index) =>
       result.status === 'fulfilled' ? result.value : index === 2 ? { gpus: [] } : [],
     );
     const complete = (devices, role) => [
@@ -117,7 +114,7 @@ export class ModelDeviceService {
       current: { ...current, voice: voiceDevicePreference(current.voice, model?.backend) },
       voiceModel: model?.id ?? null,
       options: {
-        language: [...complete(migrateLanguageDevice(current.language, llm), 'language'), ...npu],
+        language: complete(migrateLanguageDevice(current.language, llm), 'language'),
         voice: complete(voice, 'voice'),
       },
     });
@@ -128,10 +125,7 @@ export class ModelDeviceService {
     // Recheck at the moment of saving: hot-unplugged/stale choices cannot be committed.
     const catalog = await this.refresh(language);
     for (const role of ['language', 'voice']) {
-      const options = catalog.options[role];
-      const npu = options.find(({ id, npuSetup }) => id === value[role] && npuSetup);
-      if (npu && !npu.available) throw new Error(npu.reason);
-      resolveModelDevice(value[role], options);
+      resolveModelDevice(value[role], catalog.options[role]);
     }
     return { language: value.language, voice: value.voice };
   }

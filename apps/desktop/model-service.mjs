@@ -91,11 +91,7 @@ export class ModelService {
     this.applying = false;
   }
   snapshot() {
-    return {
-      ...structuredClone(this.value),
-      nativeActive: Boolean(this.rt.nativeNpu),
-      nativeModel: this.rt.nativeNpu?.model ?? null,
-    };
+    return structuredClone(this.value);
   }
   publish(patch) {
     Object.assign(this.value, patch);

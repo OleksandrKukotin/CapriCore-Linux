@@ -10,7 +10,7 @@ const layer = (type, n) => ({
   digest: digest(n),
 });
 
-test('native Qwen uses the exact upstream language and vision blobs without inheriting the Go renderer', () => {
+test('a native model uses the exact upstream language and vision blobs without inheriting the Go renderer', () => {
   const manifest = {
     layers: [
       layer('model', 1),

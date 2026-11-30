@@ -1,2 +1,0 @@
-FROM bge-m3:latest
-PARAMETER num_gpu 0

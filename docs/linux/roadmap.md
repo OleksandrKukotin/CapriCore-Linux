@@ -135,4 +135,3 @@ each is in the heritage doc.
 | Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
 | Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
 | Virtual camera                           | v4l2loopback                                                 | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |
-| NPU                                      | OpenVINO venv (setup not ported)                             | [NPU](windows-heritage.md#npu--p2)                                                                    |

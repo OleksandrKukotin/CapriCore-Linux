@@ -479,54 +479,6 @@ export const coreGuides = {
       },
     ],
     [
-      '#model-device-npu-advanced > summary',
-      [
-        'Configure an NPU',
-        'Use advanced NPU setup with compatible hardware and runtimes. If setup is needed, follow the installation guide for the device.',
-      ],
-      {
-        help: '#model-device-npu-guide',
-      },
-    ],
-    [
-      '[data-npu="backend"]',
-      [
-        'Choose the NPU runtime',
-        'Choose the runtime that matches your hardware and driver. Intel uses OpenVINO, AMD uses Ryzen AI, and Qualcomm uses QNN.',
-      ],
-    ],
-    [
-      '[data-npu="folder"]',
-      [
-        'Select a converted model folder',
-        'Choose OpenVINO IR or ONNX GenAI files prepared for the selected NPU. GGUF is for a different runtime. AMD hybrid models also use GPU resources.',
-      ],
-      { help: '[data-npu="modelPath"]' },
-    ],
-    [
-      '[data-npu="python"]',
-      [
-        'Choose the vendor Python environment',
-        'Choose the Python installed by your NPU vendor. For Intel you can use the private OpenVINO runtime prepared by Capri.',
-      ],
-      { help: '[data-npu="install"]' },
-    ],
-    [
-      '[data-npu="contextTokens"]',
-      [
-        'Set the NPU model context',
-        'Set a limit the converted model supports. Larger contexts can increase memory use.',
-      ],
-    ],
-    [
-      '[data-npu="test"]',
-      [
-        'Test and activate the native model',
-        'Test native model checks that the selected configuration runs. If the test passes, choose Use NPU and restart.',
-      ],
-      { help: '[data-npu="use"]' },
-    ],
-    [
       '#hf-query',
       [
         'Find a Hugging Face repository',

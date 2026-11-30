@@ -37,7 +37,7 @@ test('unchanged discovery is bounded but real progress, changed results and a fr
   );
 });
 
-test('Qwen markup from the desktop report is intercepted before any reply text', () => {
+test('Model tool-call markup from the desktop report is intercepted before any reply text', () => {
   for (const text of [
     '<tool_call> <function=desktop_control> <parameter=action> find_app </parameter>',
     '<function=desktop_control>',

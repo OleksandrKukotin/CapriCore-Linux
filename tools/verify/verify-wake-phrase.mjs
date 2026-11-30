@@ -102,7 +102,7 @@ const require = createRequire(import.meta.url),
     folder,
     physicalMicrophone: false,
     realCpuAsr: true,
-    qwenUsed: false,
+    languageModelUsed: false,
     fixture,
   };
 let application;

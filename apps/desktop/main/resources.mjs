@@ -120,7 +120,6 @@ const rendererFiles = [
   'update-notification.mjs',
   'update-notification.css',
   'models-panel.mjs',
-  'npu-panel.mjs',
   'huggingface-panel.mjs',
   'voice-model-panel.mjs',
   'external-tts-panel.mjs',

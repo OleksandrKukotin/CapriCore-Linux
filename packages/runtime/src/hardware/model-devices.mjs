@@ -133,8 +133,6 @@ export function resolveModelDevice(id, devices) {
 }
 export async function languageDeviceLaunch(root, ollama, { probe = probeLanguageDevices } = {}) {
   const id = readModelDevices(root).language;
-  // Native NPU dialogue has its own worker. Ollama remains CPU-only for embeddings.
-  if (id.startsWith('npu-')) return { key: id, env: deviceEnvironment({ id: 'cpu' }) };
   const selected = resolveModelDevice(id, id === 'auto' || id === 'cpu' ? [] : await probe(ollama));
   return { key: id, env: deviceEnvironment(selected) };
 }

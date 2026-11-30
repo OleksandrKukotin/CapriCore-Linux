@@ -3,7 +3,6 @@
 export const SETTINGS_CHANNELS = [
   'bootstrap',
   'skill-settings',
-  'native-npu',
   'developer-diagnostics',
   'developer-log',
   'developer-open-logs',

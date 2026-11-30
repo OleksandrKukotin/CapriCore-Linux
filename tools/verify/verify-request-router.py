@@ -1,4 +1,4 @@
-"""Evaluate the exported real CPU classifier without Qwen, tools or owner data."""
+"""Evaluate the exported real CPU classifier without the language model, tools or owner data."""
 
 import sys as _capri_sys
 from pathlib import Path as _CapriPath

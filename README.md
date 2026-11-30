@@ -159,7 +159,6 @@ connections.
 | Provider preset                     | API base URL                                               |
 | ----------------------------------- | ---------------------------------------------------------- |
 | OpenRouter                          | `https://openrouter.ai/api/v1`                             |
-| DeepSeek                            | `https://api.deepseek.com`                                 |
 | Google Gemini                       | `https://generativelanguage.googleapis.com/v1beta/openai/` |
 | Hugging Face Inference Providers    | `https://router.huggingface.co/v1`                         |
 | Lemonade (local CPU/GPU/NPU server) | `http://127.0.0.1:13305/api/v1`                            |
