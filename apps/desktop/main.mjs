@@ -3655,9 +3655,13 @@ async function initializeDesktop() {
         emit({ type: 'avatar.reply-hover', hovered });
       }
     }
+    // Where the compositor places windows (Wayland), the bar can't sit beside
+    // her, and labwc focuses it on map despite showInactive: the first letter
+    // typed in the open window's chat box would pop it up and steal the keyboard.
     if (
       avatarComposerDismissed ||
       !companionPresent() ||
+      (!windowPlacement && !avatarOnly && window.isVisible() && !window.isMinimized()) ||
       !avatarDetach?.available ||
       !current ||
       !avatarDetach.overlay?.isVisible() ||
