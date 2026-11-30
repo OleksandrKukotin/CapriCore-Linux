@@ -169,7 +169,7 @@ test('diagnostic ZIP keeps the active model ID and reply flag without keys, prom
       },
       voiceCatalog: {
         phase: 'error',
-        modelId: 'qwen3-tts-0.6b-base',
+        modelId: 'kokoro-82m-v1',
         lastFailure: { stage: 'dependencies', code: 'CAPRI_VOICE_PYTHON_VERSION', exitCode: 1 },
       },
       response: {

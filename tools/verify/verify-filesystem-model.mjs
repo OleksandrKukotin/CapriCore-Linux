@@ -1,5 +1,5 @@
 import { personaPrompt } from '../../packages/runtime/src/context.mjs';
-/** Real Qwen tool calls with an isolated Gateway, policy, database and fixture folder. */
+/** Real local-model tool calls with an isolated Gateway, policy, database and fixture folder. */
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from 'node:fs';
 import path from 'node:path';

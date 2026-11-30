@@ -136,7 +136,7 @@ function runner({
             fileOps: {},
           },
         },
-        { sessionManager: {}, model: { id: 'capri-qwen3.5:0.8b', provider: 'ollama' } },
+        { sessionManager: {}, model: { id: 'gemma3:1b', provider: 'ollama' } },
       ),
   };
 }

@@ -1,4 +1,4 @@
-/** Dense synthetic shared conversation, real compaction/Qwen, optional silent-memory fault. */
+/** Dense synthetic shared conversation, real compaction/local model, optional silent-memory fault. */
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';

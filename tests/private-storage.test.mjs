@@ -26,7 +26,7 @@ function folder() {
 }
 test('model metadata has a bounded identifier syntax and excludes credentials, prose and private paths', () => {
   for (const id of [
-    'capri-qwen3.5:0.8b',
+    'gemma4:e4b',
     'mistralai/mistral-small-3.2-24b-instruct',
     'nvidia/nemotron-3.5-super-vl:free',
     'Phi-4-mini-instruct-NPU',

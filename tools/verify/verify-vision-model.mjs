@@ -1,4 +1,4 @@
-/** Real local multimodal Qwen, synthetic image, no capture and no image persistence. */
+/** Real local multimodal model, synthetic image, no capture and no image persistence. */
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

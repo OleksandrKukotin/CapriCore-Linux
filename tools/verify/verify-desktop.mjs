@@ -456,7 +456,7 @@ try {
           .textContent(),
       });
     }
-    record('Real Qwen chooses joyful and empathetic faces from conversation context', {
+    record('The real local model chooses joyful and empathetic faces from conversation context', {
       reactions,
     });
   } else {

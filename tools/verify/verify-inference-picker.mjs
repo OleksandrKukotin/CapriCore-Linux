@@ -40,7 +40,7 @@ try {
       activeId: 'fixture-one',
       setupRequired: false,
       secureStorage: true,
-      localModel: 'Qwen local',
+      localModel: 'Gemma local',
       profiles: [
         {
           id: 'fixture-one',

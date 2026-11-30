@@ -130,7 +130,7 @@ test('GPU budget leaves room for Windows and future voice without double-countin
   assert.deepEqual(gpuBudget().devices, []);
 });
 
-test('voice finishes allocating before Qwen, voice errors allow text, and cancellation stops queued models', async () => {
+test('voice finishes allocating before the language model, voice errors allow text, and cancellation stops queued models', async () => {
   for (const fail of [false, true]) {
     const events = [];
     const result = await startModelServices({
@@ -452,9 +452,9 @@ test('dismissed VRAM warnings stay suppressed through missing samples until real
 });
 
 test('context shows measured last-request usage, not a stale pre-compaction estimate', () => {
-  const config = { model: 'qwen', contextTokens: 32768 };
+  const config = { model: 'gemma4:e4b', contextTokens: 32768 };
   const session = {
-    model: 'qwen',
+    model: 'gemma4:e4b',
     totalTokens: 8192,
     totalTokensFresh: true,
     contextTokens: 32768,
@@ -488,7 +488,7 @@ test('context metadata is shared, cached, bounded and cannot return after reset 
     calls = 0,
     finish;
   const sampler = new ContextSampler({
-    model: 'qwen',
+    model: 'gemma4:e4b',
     contextTokens: 32768,
     sessionKey: 'chat',
     now: () => now,
@@ -503,7 +503,7 @@ test('context metadata is shared, cached, bounded and cannot return after reset 
       },
     },
   });
-  const response = { session: { model: 'qwen', totalTokens: 8192, totalTokensFresh: true } };
+  const response = { session: { model: 'gemma4:e4b', totalTokens: 8192, totalTokensFresh: true } };
   const first = sampler.sample(),
     second = sampler.sample();
   finish(response);

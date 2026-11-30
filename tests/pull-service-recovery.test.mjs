@@ -13,12 +13,12 @@ const refused = () =>
 test('an exited pull service can restart without losing the same model or leaving the retry bound', async () => {
   let calls = 0,
     recoveries = 0;
-  await pullModel(rt, 'qwen3.5:0.8b', {
+  await pullModel(rt, 'gemma3:1b', {
     emit: () => {},
     sleep: async () => {},
     recoverConnection: async () => recoveries++,
     fetchImpl: async (_url, options) => {
-      assert.equal(JSON.parse(options.body).model, 'qwen3.5:0.8b');
+      assert.equal(JSON.parse(options.body).model, 'gemma3:1b');
       if (++calls === 1) throw refused();
       return new Response('{"status":"success"}');
     },
