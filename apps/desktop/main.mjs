@@ -392,6 +392,9 @@ const windowGraphics = configureWindowGraphics(app, graphicsFile);
 // Resolve the installation-specific identity before reading credentials or
 // initializing owner files. A duplicate must only notify the current owner.
 app.setName(verification ? 'Capri Verification' : 'Capri');
+// On Wayland this names the window's app_id (otherwise "electron"), which app
+// awareness uses to skip Capri's own windows where no pid is reported.
+app.setDesktopName(verification ? 'capri-verification.desktop' : 'capri.desktop');
 app.setPath('userData', path.join(state, 'profile'));
 app.setPath('sessionData', path.join(state, 'profile'));
 app.setPath('crashDumps', path.join(state, 'crashes'));

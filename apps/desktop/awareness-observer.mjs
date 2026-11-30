@@ -4,8 +4,8 @@ import { EventEmitter } from 'node:events';
 import { createInterface } from 'node:readline';
 import { AWARENESS_SOURCE, validateObservation } from './initiative-policy.mjs';
 
-/** Wayland app_ids Capri's own windows can carry; they never count as the foreground app. */
-export const CAPRI_APP_IDS = Object.freeze(['capri', 'capri verification', 'electron']);
+/** Capri's Wayland app_ids (app.setDesktopName); her windows never count as the foreground app. */
+export const CAPRI_APP_IDS = Object.freeze(['capri', 'capri-verification']);
 const maxLine = 32768;
 
 /**
