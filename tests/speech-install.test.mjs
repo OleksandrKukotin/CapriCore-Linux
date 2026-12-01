@@ -234,6 +234,17 @@ test('speech installation accepts only fixed supported component IDs and reviewe
     { assets: [{ ...asset, name: 'other.zip' }] },
   ])
     assert.throws(() => speechPackAsset([{ ...release, ...changed }], 'v0.3.5'));
+  const preview = { ...release, tag_name: 'v2.0.0-alpha.1', prerelease: true };
+  // A stable checkout never takes a pack from a pre-release.
+  assert.throws(() => speechPackAsset([preview], 'v2.0.0'));
+  assert.throws(() => speechPackAsset([{ ...preview, prerelease: false }], 'v2.0.0'));
+  // A pre-release checkout takes the newest pack no newer than itself.
+  const older = { ...preview, assets: [{ ...asset, id: 3 }] };
+  const newer = { ...preview, tag_name: 'v2.0.0-alpha.3', assets: [{ ...asset, id: 4 }] };
+  const current = { ...preview, tag_name: 'v2.0.0-alpha.2', assets: [{ ...asset, id: 5 }] };
+  assert.equal(speechPackAsset([older, newer, current], 'v2.0.0-alpha.2').id, 5);
+  assert.equal(speechPackAsset([older, newer], 'v2.0.0-alpha.2').id, 3);
+  assert.throws(() => speechPackAsset([{ ...preview, draft: true }], 'v2.0.0-alpha.2'));
 });
 test('component repair releases its lock on invalid configuration and never installs voice on an unsupported GPU', async () => {
   const folder = fixture();

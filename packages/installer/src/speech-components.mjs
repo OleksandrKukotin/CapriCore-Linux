@@ -12,7 +12,7 @@ import { findExecutable } from '../../runtime/src/host/paths.mjs';
 import { writeJsonAtomic } from '../../runtime/src/atomic-json.mjs';
 import { listReleases } from './github-releases.mjs';
 import { downloadUpdate } from './release-download.mjs';
-import { compareVersions } from './releases.mjs';
+import { compareVersions, parseVersion } from './releases.mjs';
 import { noLinks, readJson, diskFree, assertDiskSpace } from './policy.mjs';
 import { estimateSpeechStorage } from './storage-estimate.mjs';
 import { runCommand } from './commands.mjs';
@@ -40,12 +40,20 @@ export function speechComponentSelection(value) {
   return { speech: value.speech, recognition: value.recognition };
 }
 
-/** Only the named voice attachment from an actual stable Capri release is accepted. */
+/**
+ * Only the named voice attachment from a published Capri release no newer than this one is
+ * accepted. Pre-releases count only when this checkout is itself a pre-release.
+ */
 export function speechPackAsset(releases, tag) {
+  const preview = parseVersion(tag).pre.length > 0;
   const choices = releases
     .filter((r) => {
       try {
-        return !r.draft && !r.prerelease && compareVersions(r.tag_name, tag) <= 0;
+        return (
+          !r.draft &&
+          (preview || (!r.prerelease && !parseVersion(r.tag_name).pre.length)) &&
+          compareVersions(r.tag_name, tag) <= 0
+        );
       } catch {
         return false;
       }
