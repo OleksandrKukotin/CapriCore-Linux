@@ -107,7 +107,7 @@ export function cleanCaches(workspace = ROOT, { apply = false, packageCaches = f
       else bytecode(child);
     }
   }
-  for (const source of ['integrations', 'scripts', 'tests']) bytecode(source);
+  for (const source of ['integrations', 'tests']) bytecode(source);
   // Validate the entire plan before the first deletion. Never accept arbitrary target arguments.
   const plan = candidates
     .map((relative) => ({ relative, target: checked(workspace, relative) }))
@@ -137,7 +137,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const args = new Set(process.argv.slice(2));
     if ([...args].some((arg) => !['--apply', '--package-caches'].includes(arg)))
-      throw new Error('Usage: node scripts/clean-cache.mjs [--apply] [--package-caches]');
+      throw new Error('Usage: npm run clean:cache -- [--apply] [--package-caches]');
     console.log(
       JSON.stringify(
         cleanCaches(ROOT, {

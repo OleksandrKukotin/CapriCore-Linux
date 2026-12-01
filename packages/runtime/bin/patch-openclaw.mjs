@@ -1,6 +1,6 @@
 // Installation hooks need source paths, not a configured inference runtime.
 import { root } from '../src/host/paths.mjs';
-import { applyOpenClawCompatibility } from '../../../scripts/openclaw-compat.mjs';
+import { applyOpenClawCompatibility } from '../src/providers/openclaw-compat.mjs';
 import { applyDependencySecurityPatches } from '../src/providers/dependency-security.mjs';
 const dependencySecurity = applyDependencySecurityPatches(root);
 console.log(

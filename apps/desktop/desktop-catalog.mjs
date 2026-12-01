@@ -819,7 +819,7 @@ export class DesktopCatalog {
             throw new Error('The file changed during backup. The original was preserved.');
           await this.trash(checked.file);
           if (existsSync(checked.file))
-            throw new Error('Windows did not confirm removal. Check the file and Recycle Bin.');
+            throw new Error('The system did not confirm removal. Check the file and the trash.');
           return { ok: true, confirmation: 'Moved the file to Recycle Bin.', recoveryId: id };
         });
       if (this.fullAccess() || this.filePermissions.isInstallation(target.scope)) return execute();

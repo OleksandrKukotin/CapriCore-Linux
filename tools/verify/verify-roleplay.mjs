@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { root, runtime, settings, personaPrompt } from '../../packages/runtime/src/index.mjs';
 import { ChatService } from '../../apps/desktop/chat-service.mjs';
 import { AvatarStreamParser } from '../../apps/desktop/avatar-protocol.mjs';
-import { plainDialogueText } from '../../scripts/plain-text.mjs';
+import { plainDialogueText } from '../../packages/runtime/src/text.mjs';
 import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
 
 const rt = runtime(),

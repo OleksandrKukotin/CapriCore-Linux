@@ -19,7 +19,7 @@ Capri is a Linux AI desktop companion powered by OpenClaw. Run a bundled local m
 | Desktop window                                                                                            | Opens and is clickable on Wayland and moves by its header. Its transparent area also catches clicks; resizing is off on Wayland                                                                                                                     |
 | Native avatar overlay                                                                                     | Out of her frame, Capri roams, teleports and takes headpats on a Rust layer-shell surface ([`apps/overlay`](apps/overlay), `npm run overlay:build`): KDE Plasma and wlroots compositors. GNOME has no layer-shell, so she stays in the window there |
 | Speech recognition and voice                                                                              | Setup ported to Linux (`node tools/setup/setup.mjs`). Recognition's lock already works; the router and Chatterbox voice locks must be recompiled for Linux first. eSpeak NG and Kokoro speak on the CPU now                                         |
-| Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled ([details](docs/screen-observation.md#on-linux))                                                               |
+| Screen snapshot and observation                                                                           | Monitors through `grim` on wlroots compositors; descriptions need a vision model, such as the Claude Code bridge with images enabled                                                                                                                |
 | App awareness for Initiative                                                                              | Foreground app, idle, lock, suspend and shutdown through `capri-overlay awareness` (`npm run overlay:build`): KDE Plasma and wlroots compositors. GNOME gets the logind events only                                                                 |
 | App actions (launch, browser drafts), call audio, virtual camera, tool sandbox                            | Not ported yet: these report "not available on Linux yet"                                                                                                                                                                                           |
 
@@ -34,19 +34,19 @@ Capri is a Linux AI desktop companion powered by OpenClaw. Run a bundled local m
 - Capri's prompts say she lives on a Linux desktop.
 - Upstream side features were removed to keep Capri a companion: chess, coding mode, Spotify, YouTube Music, music listening, Steam, Discord presence and control, recorded workflows, the GitHub token flow and the screen-reading computer agent. Computer control now only opens permitted apps and web pages.
 
-Upstream release notes up to 1.2.2 are in [docs/releases](docs/releases).
+Upstream release notes up to 1.2.2 are in the upstream repository.
 
 ## What Capri can do
 
 - **Choose your inference.** Use bundled Gemma and Ministral models, compatible Hugging Face GGUF imports, or saved OpenAI-compatible API connections. Switch from the Local/API control without clearing the conversation.
-- **Reserve resources.** The Local menu has a live [CPU/GPU load control](docs/local-model-load.md), enabled at 85% by default. GPU utilization is an adaptive target; brief peaks remain possible.
+- **Reserve resources.** The Local menu has a live CPU/GPU load control, enabled at 85% by default. GPU utilization is an adaptive target; brief peaks remain possible.
 - **Talk and remember.** Text chat, optional local speech recognition and voice, independent language settings, communication styles, searchable memory facts and a local document knowledge base.
 - **Live on the desktop.** Animated expressions and mouth layers, headpats, lightning teleports, window-edge poses, floating dialogue, compact controls, tray mode, themes and resource monitoring.
-- **Choose how much she moves.** Optional [desktop roaming](docs/desktop-roaming.md), with a 30-second to 30-minute interval and automatic pauses during interaction.
+- **Choose how much she moves.** Optional desktop roaming, with a 30-second to 30-minute interval and automatic pauses during interaction.
 - **Use tools with permission.** Scoped file actions, opening permitted apps and web pages, a calculator, timers, web search, deep-thinking mode and approved user tools.
 - **Join calls.** Optional microphone/system-audio call features with a separately configured virtual cable.
 
-Capabilities depend on the selected model, its tool/image support and your permissions. Complex workflows, individual GPU backends and additional voices still need configuration and can require your help; see [current limits](docs/releases/1.0.0.md#limits-to-know).
+Capabilities depend on the selected model, its tool/image support and your permissions. Complex workflows, individual GPU backends and additional voices still need configuration and can require your help.
 
 ## Run from source
 
@@ -183,7 +183,7 @@ Capri's interface,
 local embedding model and CPU request classifier still run locally. Recognition
 remains local. TTS is local by default; **Settings → Voice API** can independently
 offload speech to an external provider and unload the local voice model.
-See [external voice](docs/external-tts.md) for setup and privacy details. A model
+A model
 served by Lemonade on the same PC still consumes that PC's resources.
 
 ### Hugging Face models (BETA)
@@ -255,13 +255,12 @@ is not required for the interface. Larger context, images and model loading can
 increase peaks. These ranges are estimates, not measured guarantees or download
 sizes. Chatterbox voice uses NVIDIA CUDA or experimental support for selected
 supported AMD ROCm GPUs; Kokoro and eSpeak NG are the CPU voice options.
-See [AMD voice requirements](docs/amd-voice.md) and [hardware policy](docs/hardware.md).
 
 **Settings → API connections → AI apps and ChatGPT plan** can discover installed
 AI apps and local model servers. Add a detected local server or authorize a
 separate ChatGPT plan connection through the official sign-in flow. Claude and
 Gemini use their API-key connections; app logins and conversations are not
-imported. See [AI app connections](docs/desktop-ai-providers.md).
+imported.
 
 ### Free disk space
 
@@ -272,7 +271,7 @@ alone is about 1 GiB with its models, and a GPU voice 6–9 GiB.
 
 ## Use and development
 
-`npm run desktop` opens the desktop companion. Enter sends; Shift+Enter adds a line. On Wayland the compositor moves the window by its header, and Capri leaves her frame through the layer-shell overlay. The diamond toggles signal core. The menu contains languages, audio, appearance and permissions. Interface language is independent of conversation, recognition and voice. Camera support is not implemented. [Desktop guide](docs/desktop.md), [languages](docs/languages.md).
+`npm run desktop` opens the desktop companion. Enter sends; Shift+Enter adds a line. On Wayland the compositor moves the window by its header, and Capri leaves her frame through the layer-shell overlay. The diamond toggles signal core. The menu contains languages, audio, appearance and permissions. Interface language is independent of conversation, recognition and voice. Camera support is not implemented.
 
 ```sh
 npm run check
@@ -284,13 +283,13 @@ npm run verify:languages
 
 Default Node tests use fixtures; `npm run test:assets` qualifies the separately supplied full sprite pack. Python 3.11 is needed for Python checks and speech development.
 
-See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md), [architecture](docs/architecture.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Existing installations preserve local model choices, memory and trained voice data. Project-owned code is GPL-3.0-only; see [LICENSE](LICENSE). Optional media/model packs have separate terms.
+See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Existing installations preserve local model choices, memory and trained voice data. Project-owned code is GPL-3.0-only; see [LICENSE](LICENSE). Optional media/model packs have separate terms.
 
 ## Companion controls
 
 The reviewed character sprites and animations are included in the source tree.
 New support, report, personality, wake sound,
-follow-up listening and memory controls are described in [Companion controls](docs/companion-controls.md).
+follow-up listening and memory controls are in the Settings window.
 See [Character assets](docs/character-assets.md) for the separate artwork notice.
 
 This fork has no in-app updater: update with `git pull` and `npm ci`. Personal data in
@@ -298,13 +297,13 @@ This fork has no in-app updater: update with `git pull` and `npm ci`. Personal d
 
 Choose Neutral, Romantic, Business or Wild under **Companion settings → Conversation**.
 Styles apply to the next reply and retain your editable Personality. Simple replies
-are brief by default. [Communication styles](docs/communication-styles.md).
+are brief by default.
 
 Choose **Language model** in Settings to download and switch between Gemma 3 1B,
 Ministral 3 3B, Gemma 4 E4B and Gemma 4 12B, or the BETA Gemma 4 E2B. The menu shows
-separate RAM/VRAM estimates for each choice. [Model selection](docs/models.md).
+separate RAM/VRAM estimates for each choice.
 
-Optional inference routes include [external AI providers](docs/external-api.md), local Hugging Face GGUF imports, and the bundled Gemma 3, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, the Kokoro or eSpeak NG CPU voices, or an optional [external voice API](docs/external-tts.md). [AMD speech requirements](docs/amd-voice.md).
+Optional inference routes include external AI providers, local Hugging Face GGUF imports, and the bundled Gemma 3, Ministral 3 and Gemma 4 models. Speech is a separate choice: local GPU Chatterbox, the Kokoro or eSpeak NG CPU voices, or an optional external voice API.
 
 ## Privacy and safety
 
@@ -316,8 +315,7 @@ contact their hosting services. Review permissions before enabling desktop tools
 API credentials are encrypted with the desktop keyring (Secret Service or KWallet) through Electron's safe storage. Without a keyring, Capri refuses to save them rather than store them weakly; loopback connections such as the Claude Code bridge need no key. Conversation history,
 attachments and ordinary memory are stored locally **without full encryption**;
 the separately password-protected private memory has its own protection. Diagnostic
-exports are saved for review and are not uploaded automatically. See [Security](SECURITY.md)
-and [diagnostic reports](docs/diagnostic-reports.md).
+exports are saved for review and are not uploaded automatically. See [Security](SECURITY.md).
 
 ## Community and development
 

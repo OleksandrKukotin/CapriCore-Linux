@@ -183,7 +183,9 @@ test('hidden reasoning and visible text are timed separately and only lengths su
 });
 
 test('the real native gateway adapter emits correlated timings without replacing guarded fetch', async () => {
-  const { applyOpenClawCompatibility } = await import('../scripts/openclaw-compat.mjs');
+  const { applyOpenClawCompatibility } = await import(
+    '../packages/runtime/src/providers/openclaw-compat.mjs'
+  );
   applyOpenClawCompatibility(path.resolve('.'));
   const { createOllamaStreamFn } = await import(
     '../node_modules/openclaw/dist/stream.runtime-DVVOeOOt.mjs'

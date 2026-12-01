@@ -73,7 +73,7 @@ export async function startCore(
     });
     for (const name of [...(rt.remote?.enabled ? [] : [settings.model]), settings.embeddingModel]) {
       if (!inventory.models.some((model) => model.name === name))
-        throw Object.assign(new Error(`Model ${name} is missing. Run scripts/pull-models.mjs.`), {
+        throw Object.assign(new Error(`Model ${name} is missing. Run npm run models:pull.`), {
           ...(name !== settings.embeddingModel && { code: 'CAPRI_LOCAL_LANGUAGE_MODEL_MISSING' }),
         });
     }

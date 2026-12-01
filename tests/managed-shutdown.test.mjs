@@ -23,42 +23,6 @@ import {
   stopProcess,
 } from '../packages/runtime/src/host/processes.mjs';
 
-test(
-  'Windows process ownership can be verified and released when PowerShell is missing from PATH',
-  { skip: process.platform !== 'win32' },
-  async (t) => {
-    const name = 'shutdown-path-' + randomUUID();
-    const savedPath = process.env.PATH;
-    t.after(async () => {
-      await stopProcess(name);
-      for (const stream of ['stdout', 'stderr']) {
-        const file = path.join(paths.logs, name + '.' + stream + '.log');
-        if (existsSync(file)) unlinkSync(file);
-      }
-    });
-    try {
-      process.env.PATH = path.dirname(process.execPath);
-      const marker = await launch(
-        name,
-        process.execPath,
-        ['-e', 'setTimeout(() => {}, 5000)'],
-        null,
-        {
-          cleanEnv: true,
-          env: process.env,
-        },
-      );
-      assert.match(marker.startedAt, /^\d+$/);
-      assert.equal(processStartedAt(marker.pid), marker.startedAt);
-      await stopProcess(name);
-      assert.equal(existsSync(markerPath(name)), false);
-    } finally {
-      if (savedPath === undefined) delete process.env.PATH;
-      else process.env.PATH = savedPath;
-    }
-  },
-);
-
 test('a transient start-time lookup failure is retried before writing an ownership marker', async (t) => {
   const name = 'shutdown-retry-' + randomUUID();
   let probes = 0;

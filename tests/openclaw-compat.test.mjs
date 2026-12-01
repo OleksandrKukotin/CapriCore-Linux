@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { applyOpenClawCompatibility } from '../scripts/openclaw-compat.mjs';
+import { applyOpenClawCompatibility } from '../packages/runtime/src/providers/openclaw-compat.mjs';
 
 function fixture(t) {
   const dir = mkdtempSync(path.join(tmpdir(), 'capri-compat-'));

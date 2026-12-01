@@ -8,7 +8,7 @@ import { ChatService } from '../../apps/desktop/chat-service.mjs';
 import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
 import { AvatarStreamParser } from '../../apps/desktop/avatar-protocol.mjs';
 import { repeatedPhrasing } from '../../apps/desktop/dialogue-style.mjs';
-import { plainDialogueText } from '../../scripts/plain-text.mjs';
+import { plainDialogueText } from '../../packages/runtime/src/text.mjs';
 import { root, settings, runtime } from '../../packages/runtime/src/index.mjs';
 import { defaultPersonality } from '../../packages/runtime/src/personality.mjs';
 

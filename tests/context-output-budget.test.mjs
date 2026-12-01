@@ -8,7 +8,7 @@ import {
   localTurnOutputBudget,
   modelForLocalTurn,
 } from '../packages/runtime/src/config/context-policy.mjs';
-import { applyOpenClawCompatibility } from '../scripts/openclaw-compat.mjs';
+import { applyOpenClawCompatibility } from '../packages/runtime/src/providers/openclaw-compat.mjs';
 import { root } from '../packages/runtime/src/index.mjs';
 
 applyOpenClawCompatibility(root);
