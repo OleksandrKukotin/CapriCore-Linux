@@ -349,8 +349,8 @@ is platform-neutral and kept.
 **Was:** `packages/installer/windows/*` (WinForms wizard, 12k lines),
 `packages/updater/windows/*`, `Install Capri.cmd`.
 
-Ideas to keep (the JS engines in `packages/installer/src` and
-`packages/updater/src` stay; only the Windows shells were removed):
+Ideas to keep (the JS engines stay in `packages/installer/src`, which now also
+holds the updater's release helpers; only the Windows shells were removed):
 
 - **Storage estimate** with a clean-install reserve: the network estimate may
   reuse cached files, but setup still needs space for repair, staging and

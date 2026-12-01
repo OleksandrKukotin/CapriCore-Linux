@@ -4,7 +4,7 @@
 import { readFileSync, statSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { readJson, noLinks, identityFile } from '../../installer/src/policy.mjs';
+import { readJson, noLinks, identityFile } from './policy.mjs';
 import { parseVersion, LEGACY_PREVIEW_TAG, LEGACY_PREVIEW_VERSION } from './releases.mjs';
 
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');

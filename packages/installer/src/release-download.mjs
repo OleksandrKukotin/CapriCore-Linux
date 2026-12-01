@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { resumableArtifact } from '../../installer/src/resumable-download.mjs';
-import { fileHash } from '../../installer/src/download.mjs';
-import { approvedUrl, assetUrl, githubFetch } from './github.mjs';
+import { resumableArtifact } from './resumable-download.mjs';
+import { fileHash } from './download.mjs';
+import { approvedUrl, assetUrl, githubFetch } from './github-releases.mjs';
 import { REPOSITORY } from './releases.mjs';
 
 export async function downloadUpdate(
