@@ -148,7 +148,15 @@ Capri to the tray leaves the service running.
 ### Your own trained profile
 
 1. Install the voice environment with `node tools/setup/setup.mjs voice` and
-   prepare a dataset as described in [voice training](voice-training.md).
+   check it with
+   `.runtime/voice-training-venv/bin/python -m integrations.voice_training doctor`.
+   Put the source recordings in `data/voices/capri/en/raw/`: WAV or FLAC,
+   ideally 44.1 or 48 kHz, with no speed, pitch or formant changes. Use one
+   speaker, complete lines of 2–12 s (0.8–18 s is the hard limit), no music,
+   effects or other voices, and keep a separate neutral reference of 8–12 s.
+   Everything together must fit in 300 s. Recordings, transcripts and runs stay
+   in `data/`, which Git ignores; the model licence gives no right to
+   redistribute a character's voice.
 2. After training and listening, export the checkpoint you chose:
 
    ```sh

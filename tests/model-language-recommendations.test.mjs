@@ -2,8 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import languages from '../apps/shared/languages.json' with { type: 'json' };
 import benchmark from '../packages/runtime/src/hardware/model-language-benchmark.json' with { type: 'json' };
 import corpus from '../tools/benchmarks/model-language-cases.json' with { type: 'json' };
@@ -119,35 +117,3 @@ test('language recommendations respect RAM and the largest dedicated card and ex
     recommendModelsForLanguage('pt', capable),
   );
 });
-
-test(
-  'Windows Setup uses the Portuguese shortlist for pt-BR only while unmeasured',
-  { skip: process.platform !== 'win32' },
-  () => {
-    const script = `
-    $ErrorActionPreference='Stop'
-    . ./packages/installer/windows/model-language-recommendations.ps1
-    function Get-CapriRequiredRam { return 1 }
-    function Test-CapriProfileRam { return $true }
-    $catalog=Get-Content ./apps/shared/languages.json -Raw -Encoding UTF8 | ConvertFrom-Json
-    $benchmark=Get-Content ./packages/runtime/src/hardware/model-language-benchmark.json -Raw -Encoding UTF8 | ConvertFrom-Json
-    $profiles=(Get-Content ./config/installer.json -Raw -Encoding UTF8 | ConvertFrom-Json).profiles
-    $hardware=@{ramGiB=64;vramGiB=24}
-    $base=@(Get-CapriRecommendedLanguageProfiles 'pt' $benchmark $profiles $hardware $null $catalog)
-    $variant=@(Get-CapriRecommendedLanguageProfiles 'pt-BR' $benchmark $profiles $hardware $null $catalog)
-    if($base.Count -ne 2 -or ($base.id -join ',') -ne ($variant.id -join ',')){throw 'Wrong regional shortlist'}
-    $benchmark.scores | Add-Member -NotePropertyName 'pt-BR' -NotePropertyValue @(0,0,0,0,0,0)
-    if(@(Get-CapriRecommendedLanguageProfiles 'pt-BR' $benchmark $profiles $hardware $null $catalog).Count){throw 'Measured variant incorrectly inherited base scores'}
-  `;
-    const result = spawnSync(
-      'powershell.exe',
-      ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', script],
-      {
-        cwd: fileURLToPath(new URL('../', import.meta.url)),
-        encoding: 'utf8',
-        windowsHide: true,
-      },
-    );
-    assert.equal(result.status, 0, result.error?.message ?? result.stderr);
-  },
-);

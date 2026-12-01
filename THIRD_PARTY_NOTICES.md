@@ -35,7 +35,7 @@ The Electron runtime may also be downloaded from npmmirror, a third-party mirror
 listed in Electron's installation documentation, when the primary host is
 unavailable. The exact upstream version, byte size and pinned SHA-256 remain
 mandatory; the mirror does not supply replacement checksums or change Electron's
-license terms. See the [download fallback notes](docs/bugs/1.0.0-electron-download-mirror.md).
+license terms.
 
 The [llama.cpp MIT license](https://github.com/ggml-org/llama.cpp/blob/b12317/LICENSE)
 applies to its inference runtime. Model weights are separate downloads listed in

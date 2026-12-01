@@ -90,8 +90,7 @@ Keep device acquisition, exact-frame consent, credentials and raw PCM or frame
 streams in their host adapters. Route Settings and toolbar actions through the
 same registered command and preserve the existing preload, protocol and locale
 boundaries. User tools continue to run through the existing isolated execution
-path. See the [refactor plan](docs/plans/capricore-modular-refactor.md) for
-migration and release checks.
+path.
 
 ## Licensing
 

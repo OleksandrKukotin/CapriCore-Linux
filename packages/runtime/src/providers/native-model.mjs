@@ -87,9 +87,7 @@ export async function ensureNativeLanguageModel(
     upstream = JSON.parse(readFileSync(manifestFile(config.upstreamModel), 'utf8'));
   } catch {
     throw Object.assign(
-      new Error(
-        `Download ${config.upstreamModel} with scripts/pull-models.mjs before starting Capri.`,
-      ),
+      new Error(`Download ${config.upstreamModel} with npm run models:pull before starting Capri.`),
       { code: 'CAPRI_LOCAL_LANGUAGE_MODEL_MISSING' },
     );
   }

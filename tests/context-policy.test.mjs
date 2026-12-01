@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { localContextPolicy, applyLocalContextPolicy } from '../scripts/context-policy.mjs';
+import {
+  localContextPolicy,
+  applyLocalContextPolicy,
+} from '../packages/runtime/src/config/context-policy.mjs';
 import { r as applySettings } from '../node_modules/openclaw/dist/agent-settings-CZ8x5-4D.mjs';
 import { ensureManagedContext } from '../packages/runtime/src/config/context-policy.mjs';
 import { validateCoreSettings } from '../packages/runtime/src/config/settings.mjs';

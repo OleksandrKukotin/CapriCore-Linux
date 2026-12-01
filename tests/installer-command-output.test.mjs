@@ -85,24 +85,3 @@ test('installer output keeps diagnostic lines and failure tails bounded', async 
   assert.equal(lines.length, 1);
   assert.equal(lines[0].length, 1000);
 });
-
-test(
-  'native Windows PowerShell UTF-8 output keeps final status and warning pipes readable',
-  {
-    skip: process.platform !== 'win32',
-  },
-  async () => {
-    const lines = [];
-    await runCommand(
-      'powershell.exe',
-      [
-        '-NoProfile',
-        '-NonInteractive',
-        '-Command',
-        "[Console]::OutputEncoding=New-Object Text.UTF8Encoding($false); [Console]::Out.Write('Prêt · Готово · 準備完了'); [Console]::Error.Write('Попередження');",
-      ],
-      { output: (line) => lines.push(line), timeoutMs: 10000 },
-    );
-    assert.deepEqual(lines.sort(), ['Prêt · Готово · 準備完了', 'Попередження'].sort());
-  },
-);

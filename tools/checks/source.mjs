@@ -13,7 +13,7 @@ function walk(directory) {
     else if (item.isFile()) files.push(file);
   }
 }
-for (const directory of ['apps', 'packages', 'integrations', 'scripts', 'tools', 'tests', 'config'])
+for (const directory of ['apps', 'packages', 'integrations', 'tools', 'tests', 'config'])
   walk(path.join(root, directory));
 let checked = 0;
 for (const file of files) {

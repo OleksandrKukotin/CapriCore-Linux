@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createServer } from 'node:http';
 import { root } from '../packages/runtime/src/index.mjs';
-import { applyOpenClawCompatibility } from '../scripts/openclaw-compat.mjs';
+import { applyOpenClawCompatibility } from '../packages/runtime/src/providers/openclaw-compat.mjs';
 
 applyOpenClawCompatibility(root);
 const { createOllamaStreamFn, buildAssistantMessage } = await import(

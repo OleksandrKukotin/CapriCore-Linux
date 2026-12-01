@@ -1,10 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 import {
-  MEMORY_ESTIMATES,
   dedicatedGpu,
   estimateMemoryBudget,
   profileRamRequirement,
@@ -23,31 +19,6 @@ const selection = {
   voiceMode: 'off',
   conversationLanguage: 'en',
 };
-
-test(
-  'native memory labels retain tenths instead of rounding estimates and remaining space to whole GiB',
-  { skip: process.platform !== 'win32' },
-  () => {
-    const result = spawnSync(
-      'powershell.exe',
-      [
-        '-NoProfile',
-        '-NonInteractive',
-        '-ExecutionPolicy',
-        'Bypass',
-        '-Command',
-        '[Threading.Thread]::CurrentThread.CurrentCulture=[Globalization.CultureInfo]::InvariantCulture; . ./packages/installer/windows/memory-budget.ps1; @( (Format-CapriMemoryRange @(6.7,14.8)), (Format-CapriMemoryRange @(16.6,24.7)), (Format-CapriMemoryRange @(-0.2,1.1)) ) | ConvertTo-Json -Compress',
-      ],
-      { encoding: 'utf8', windowsHide: true, timeout: 10000 },
-    );
-    assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(JSON.parse(result.stdout), [
-      '6.7 - 14.8 GiB',
-      '16.6 - 24.7 GiB',
-      '0.0 - 1.1 GiB',
-    ]);
-  },
-);
 
 test('dedicated GPU selection preserves stable ties, unknown memory and sparse inventories', () => {
   const first = Object.freeze({ memoryKind: 'dedicated', vramMiB: 8192 });
@@ -207,86 +178,3 @@ test('optimized 32K voice planning follows CPU decoder fallback rather than fals
     'a utilization ceiling never reduces weight or KV-cache residency',
   );
 });
-test(
-  'native pre-Node wizard and runtime produce identical budgets for GPU, CPU, unknown and over-budget selections',
-  { skip: process.platform !== 'win32' },
-  () => {
-    const parent = path.resolve('.runtime/memory-budget-tests');
-    mkdirSync(parent, { recursive: true });
-    const folder = mkdtempSync(path.join(parent, 'case-'));
-    const cases = [
-      { s: selection, h: hardware },
-      {
-        s: {
-          ...selection,
-          profile: 'quality',
-          voiceMode: 'bundled',
-          recognition: true,
-          router: true,
-          conversationLanguage: 'uk',
-        },
-        h: hardware,
-      },
-      { s: { ...selection, downloadModels: false }, h: { ramBytes: 8 * 2 ** 30, gpus: [] } },
-      {
-        s: { ...selection, profile: 'gemma4-e2b' },
-        h: { ...hardware, gpus: [{ ...hardware.gpus[0], freeVramMiB: 0 }] },
-      },
-      {
-        s: { ...selection, profile: 'quality' },
-        h: { ...hardware, gpus: [{ memoryKind: 'dedicated', vramMiB: 6144 }] },
-      },
-      {
-        s: { ...selection, profile: 'quality' },
-        h: { ...hardware, gpus: [{ ...hardware.gpus[0], freeVramMiB: 7.75 * 1024 }] },
-      },
-      { s: { ...selection, voiceMode: 'bundled' }, h: { ...hardware, gpus: [] } },
-      { s: { ...selection, voiceMode: 'kokoro' }, h: hardware },
-      { s: { ...selection, profile: 'quality', voiceMode: 'bundled' }, h: hardware },
-      {
-        s: { ...selection, profile: 'quality', voiceMode: 'bundled', conversationLanguage: 'uk' },
-        h: hardware,
-      },
-    ];
-    const native = cases.map(({ s, h }) => ({
-      selection: s,
-      hardware: {
-        ramGiB: h.ramBytes / 2 ** 30,
-        availableRamGiB: h.availableRamBytes === undefined ? null : h.availableRamBytes / 2 ** 30,
-        vramGiB: h.gpus[0]?.vramMiB / 1024 || 0,
-        availableVramGiB:
-          h.gpus[0]?.freeVramMiB === undefined ? null : h.gpus[0].freeVramMiB / 1024,
-      },
-    }));
-    writeFileSync(path.join(folder, 'cases.json'), JSON.stringify(native));
-    writeFileSync(
-      path.join(folder, 'check.ps1'),
-      `param($Cases,$Root)
-. (Join-Path $Root 'packages/installer/windows/common.ps1')
-. (Join-Path $Root 'packages/installer/windows/memory-budget.ps1')
-$e=Read-CapriJson (Join-Path $Root 'config/memory-estimates.json')
-@((Read-CapriJson $Cases)|ForEach-Object {Get-CapriMemoryBudget $_.selection $_.hardware $e})|ConvertTo-Json -Depth 12 -Compress`,
-    );
-    const result = spawnSync(
-      'powershell.exe',
-      [
-        '-NoProfile',
-        '-ExecutionPolicy',
-        'Bypass',
-        '-File',
-        path.join(folder, 'check.ps1'),
-        '-Cases',
-        path.join(folder, 'cases.json'),
-        '-Root',
-        process.cwd(),
-      ],
-      { encoding: 'utf8', windowsHide: true, timeout: 15000 },
-    );
-    assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(
-      JSON.parse(result.stdout),
-      cases.map(({ s, h }) => estimateMemoryBudget(s, h)),
-    );
-    assert.equal(MEMORY_ESTIMATES.contextTokens, 32768);
-  },
-);

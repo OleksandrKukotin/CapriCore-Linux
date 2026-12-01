@@ -14,7 +14,7 @@ The emergency settled-tool finalizer originally received an empty system prompt.
 
 Compaction retries for Capri desktop turns retain the current owner request and its supplied web references in the internal continuation. The upstream generic "continue the transcript" note alone could become the small model's apparent task, causing a long recovery monologue and ignoring successful web results after an empty memory search. The continuation now identifies itself as internal, asks for the actual answer, and retains the prohibition on replaying completed actions. It is not persisted as another user turn. Other agents and non-desktop calls retain upstream behavior.
 
-Foreground local turns use a transient output budget before SDK prompt checks: up to 2,048 tokens ordinarily and 8,192 with Thinking. The same model reaches native compaction settings and Ollama's per-request output limit. This covers the bundled Gemma and Ministral models and managed Hugging Face imports, preserving smaller explicit limits and stored context/provider configuration. Other agents and unknown providers retain upstream behavior. See [the budget comparison](../../docs/performance/local-output-budget.md).
+Foreground local turns use a transient output budget before SDK prompt checks: up to 2,048 tokens ordinarily and 8,192 with Thinking. The same model reaches native compaction settings and Ollama's per-request output limit. This covers the bundled Gemma and Ministral models and managed Hugging Face imports, preserving smaller explicit limits and stored context/provider configuration. Other agents and unknown providers retain upstream behavior.
 
 ## One-shot conversation routing
 
@@ -22,7 +22,7 @@ The authenticated Capri owner can send `x-capri-thinking-once: off` on a chat re
 
 ## Validation
 
-Capri's foreground preflight skips optional memory extraction, which remains available after delivery with its own ten-second signal. Required context compaction and explicit memory tools are preserved. Two call-site markers and the memory runner guard are pinned in the same manifest; no tools, session permissions or other agents change. The accompanying small-context policy and desktop first-text watchdog are documented in [context management](../../docs/context-management.md).
+Capri's foreground preflight skips optional memory extraction, which remains available after delivery with its own ten-second signal. Required context compaction and explicit memory tools are preserved. Two call-site markers and the memory runner guard are pinned in the same manifest; no tools, session permissions or other agents change. The accompanying small-context policy and desktop first-text watchdog are part of the same patch set.
 
 `npm test` checks version/hash guards, safe partial-install recovery, late payload overrides, complete JSON delivery, ordinary streaming and separation of private analysis from the explicit final-answer protocol. `npm run verify:spotify:dialogue` checks actual state changes and real local-model tool calls in an isolated conversation, including external playback changes and read-only requests. `npm run benchmark:latency` measures real text and selected-voice readiness after startup.
 

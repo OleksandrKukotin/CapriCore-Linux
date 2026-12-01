@@ -45,8 +45,7 @@ export function checkDependencies() {
         if (
           relative.startsWith('archive/') ||
           relative.startsWith('tools/') ||
-          relative.startsWith('tests/') ||
-          relative.startsWith('scripts/')
+          relative.startsWith('tests/')
         )
           errors.push(name + ': production depends on ' + relative);
         if (

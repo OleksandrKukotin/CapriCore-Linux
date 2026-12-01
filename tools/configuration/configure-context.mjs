@@ -2,7 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { root, runtime, settings } from '../../packages/runtime/src/index.mjs';
-import { applyLocalContextPolicy } from '../../scripts/context-policy.mjs';
+import { applyLocalContextPolicy } from '../../packages/runtime/src/config/context-policy.mjs';
 import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
 
 const rt = runtime(),

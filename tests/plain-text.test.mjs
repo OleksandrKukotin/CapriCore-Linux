@@ -5,7 +5,7 @@ import {
   EmojiFreeStream,
   plainDialogueText,
   PlainTextStream,
-} from '../scripts/plain-text.mjs';
+} from '../packages/runtime/src/text.mjs';
 import { ChatService } from '../apps/desktop/chat-service.mjs';
 import { VoiceService } from '../apps/desktop/voice-service.mjs';
 import { TranscriptStore } from '../apps/desktop/storage.mjs';
