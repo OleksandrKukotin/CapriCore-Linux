@@ -16,26 +16,14 @@ planned Linux mechanism for each feature. This page tracks the order of work.
   wlroots or Spectacle on KDE.
 - She speaks through the eSpeak NG and Kokoro 82M CPU voices, which need no
   Python ([voice guide](docs/desktop-voice.md)).
-- CI runs on Ubuntu and passes in about 2 minutes: 2109 JS tests, the Python
+- CI runs on Ubuntu and passes in about 2 minutes: about 1630 JS tests, the Python
   unit tests, the recognition lock install and the ASR tests.
 - Speech setup is ported to Node (`node tools/setup/setup.mjs`), but most Python
   locks are still the Windows ones.
 
 ## Next
 
-### 1. Faster Claude Code chat
-
-A reply through the bridge takes about 20 s, mostly because Capri's agent prompt
-is large: persona plus about 30 tool descriptions the bridge cannot use.
-
-- [ ] Measure where the time goes: CLI startup, prompt size, first token.
-- [ ] Drop tool definitions and tool instructions from requests the bridge
-      receives, since it cannot call tools.
-- [ ] Only if startup still matters afterwards: a long-lived `claude` process
-      per conversation (`--input-format stream-json`). Weigh its memory cost and
-      history drift against the gain.
-
-### 2. Companion window on Wayland
+### 1. Companion window on Wayland
 
 Tested on labwc with Electron 45 and `WAYLAND_DEBUG=1`. A Wayland client cannot
 place its own window: `setPosition` is ignored while `getBounds()` echoes it,
@@ -65,7 +53,7 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 - [ ] Inside the window, its transparent area still catches clicks.
       GNOME has no layer-shell and keeps the avatar in the window.
 
-### 3. Speech
+### 2. Speech
 
 - [x] CPU voices without Python: the eSpeak NG system voice and Kokoro 82M
       (English, ONNX Runtime in Node). Both need `espeak-ng`.
@@ -85,7 +73,7 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       `setpriv --pdeathsig TERM` that kills the whole setup process group
       (`kill -TERM -<pgid>`) when it receives that signal.
 
-### 4. Memory recall
+### 3. Memory recall
 
 - [x] With `llama-cpp` and `ggml-vulkan` from Arch plus `npm run models:pull`,
       memory search turns itself back on (checked on KDE Plasma with an AMD GPU).
@@ -97,7 +85,7 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       `npm run models:pull -- --embedding-only`; still fall back to running
       without memory recall, as without `llama-server`.
 
-### 5. Cleanup
+### 4. Cleanup
 
 - [ ] Remove the 16 Windows-only tests that are always skipped on Linux.
 - [ ] Remove the dead locale keys that mention `setup-*.cmd`.
@@ -126,8 +114,7 @@ each is in the heritage doc.
 
 | Feature                                  | Planned Linux mechanism                                      | Heritage section                                                                                      |
 | ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Spotify, YouTube Music, music awareness  | MPRIS over D-Bus                                             | [Media and music](windows-heritage.md#media-and-music--p1)                                            |
-| Call audio, system-audio music detection | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
+| Call audio                               | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
 | CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
 | User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
 | Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
