@@ -392,6 +392,9 @@ const windowGraphics = configureWindowGraphics(app, graphicsFile);
 // Resolve the installation-specific identity before reading credentials or
 // initializing owner files. A duplicate must only notify the current owner.
 app.setName(verification ? 'Capri Verification' : 'Capri');
+// On Wayland this names the window's app_id (otherwise "electron"), which app
+// awareness uses to skip Capri's own windows where no pid is reported.
+app.setDesktopName(verification ? 'capri-verification.desktop' : 'capri.desktop');
 app.setPath('userData', path.join(state, 'profile'));
 app.setPath('sessionData', path.join(state, 'profile'));
 app.setPath('crashDumps', path.join(state, 'crashes'));
@@ -2084,7 +2087,7 @@ async function initializeDesktop() {
     const bytes = readFileSync(path.join(state, 'initiative-state.json'));
     if (bytes.length < 16384) initiativeBudget = JSON.parse(bytes);
   } catch {}
-  const observer = new AwarenessObserver();
+  const observer = new AwarenessObserver({ binary: layerOverlayBinary(root) });
   const metadataRpc = new CompanionRpc({
     url: rt.gatewayUrl,
     token: () => readFileSync(rt.tokenPath, 'utf8').trim(),

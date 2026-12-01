@@ -240,14 +240,17 @@ time from `GetLastInputInfo`.
 
 **Linux:**
 
-| Event            | Source                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| suspend / resume | logind D-Bus `org.freedesktop.login1.Manager.PrepareForSleep(bool)`                         |
-| shutdown         | `PrepareForShutdown(bool)`; take a delay inhibitor to flush state                           |
-| lock / unlock    | `org.freedesktop.login1.Session` `Lock`/`Unlock` signals, `LockedHint`                      |
-| idle             | Wayland `ext-idle-notify-v1` (labwc, KDE, Hyprland, Sway)                                   |
-| foreground app   | `zwlr_foreign_toplevel_manager_v1` (`app_id`, `title`, `activated`); no geometry on Wayland |
-| browser tab      | MPRIS metadata from the browser, or the window title as a hint only                         |
+| Event            | Source                                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| suspend / resume | logind D-Bus `org.freedesktop.login1.Manager.PrepareForSleep(bool)`                          |
+| shutdown         | `PrepareForShutdown(bool)`; take a delay inhibitor to flush state                            |
+| lock / unlock    | `org.freedesktop.login1.Session` `LockedHint`; `Lock`/`Unlock` are requests to the locker    |
+| idle             | Wayland `ext-idle-notify-v1` (labwc, KDE, Hyprland, Sway)                                    |
+| foreground app   | `zwlr_foreign_toplevel_manager_v1`, or `org_kde_plasma_window_management` on KWin (with pid) |
+| browser tab      | A browser window's title change, as a hint only; the title is dropped                        |
+
+**Done:** `capri-overlay awareness` ([`apps/overlay/src/awareness.rs`](apps/overlay/src/awareness.rs))
+implements this table; `AwarenessObserver` runs it and checks each event.
 
 ## Media and music — P1
 

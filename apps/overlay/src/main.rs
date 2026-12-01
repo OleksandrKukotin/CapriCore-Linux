@@ -6,7 +6,9 @@
 //!   capri-overlay hook        # Claude Code hook: reads the event JSON on stdin
 //!   capri-overlay quit
 //!   capri-overlay embed       # driven by Capri's desktop app over stdin/stdout
+//!   capri-overlay awareness   # desktop events for Capri's initiative, as JSON lines
 
+mod awareness;
 mod embed;
 mod overlay;
 mod protocol;
@@ -26,7 +28,8 @@ usage: capri-overlay [run] [--height PX] [--assets DIR] [--sleep-after SECONDS]
        capri-overlay send '{\"cmd\":\"expression\",\"id\":\"happy\"}'
        capri-overlay hook   (Claude Code hook: event JSON on stdin)
        capri-overlay quit
-       capri-overlay embed  (Capri's desktop app drives it over stdin/stdout)";
+       capri-overlay embed  (Capri's desktop app drives it over stdin/stdout)
+       capri-overlay awareness  (desktop events for Capri, as JSON lines)";
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -35,6 +38,7 @@ fn main() {
         Some("quit") => send_commands(&[Command::Quit]),
         Some("hook") => hook(),
         Some("embed") => embed::run(),
+        Some("awareness") => awareness::run(),
         Some("help" | "--help" | "-h") => {
             println!("{USAGE}");
             0

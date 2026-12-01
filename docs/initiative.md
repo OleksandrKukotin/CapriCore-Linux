@@ -1,8 +1,18 @@
 # Initiative preview
 
-Settings → Initiative can enable Occasional or Conversational comments. The default is Off. The Windows metadata observer runs only while Capri is visible and initiative is enabled; hiding/quitting stops it. The Initiative page reports awareness and scheduling status; the tray tooltip also identifies active awareness. This is separate from screen/camera access, which this observer does not provide.
+Settings → Initiative can enable Occasional or Conversational comments. The default is Off. The desktop metadata observer runs only while Capri is visible and initiative is enabled; hiding/quitting stops it. The Initiative page reports awareness and scheduling status; the tray tooltip also identifies active awareness. This is separate from screen/camera access, which this observer does not provide.
 
-The native helper observes foreground process names, fullscreen bounds, five-minute idle/return, session lock/unlock and suspend/resume. It reads no window titles, accessible document content, screenshots, camera or audio. Foreground and window-location events update state; a cheap one-second metadata check covers missed changes. Raw event streams stay in memory.
+The observer is `capri-overlay awareness` ([`apps/overlay/src/awareness.rs`](../apps/overlay/src/awareness.rs)); build it once with `npm run overlay:build`. It reports:
+
+| Event                         | Source                                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Foreground app and fullscreen | `org_kde_plasma_window_management` on KDE Plasma; `zwlr_foreign_toplevel_manager_v1` on sway, labwc and Hyprland |
+| Browser tab change            | A title change of a browser window; the title itself is dropped                                                  |
+| Five-minute idle and return   | `ext_idle_notifier_v1`, counting input only from version 2                                                       |
+| Lock/unlock, suspend/resume   | logind's `LockedHint` property and `PrepareForSleep` signal                                                      |
+| Shutdown                      | logind's `PrepareForShutdown`; a delay inhibitor gives Capri 1.5 seconds to save                                 |
+
+The foreground app is reported by its Wayland app ID (`firefox`, `org.kde.dolphin`), lowercased. Capri's own windows never count. GNOME offers none of the Wayland protocols, so there only the logind events work. The observer reads no window titles, accessible document content, screenshots, camera or audio. Raw event streams stay in memory.
 
 Scheduling is local and deterministic, before invoking a language model:
 
@@ -10,16 +20,16 @@ Scheduling is local and deterministic, before invoking a language model:
 - Conversational: at least two minutes, at most thirty per rolling hour.
 - A custom limit of 1–30 comments per hour overrides the preset. The minimum spacing is one hour divided by that limit. Clearing the number restores the preset; selecting another preset also clears the override. This is a maximum, not a promise to speak that often. The full rolling-hour budget survives restart.
 - Failed/declined attempts have a one-minute cooldown. Budgets and recent comment text survive restart.
-- Quiet hours default to 23:00–09:00 in local Windows time; the Quiet hours switch explicitly disables them. Older equal start/end configurations migrate as disabled.
+- Quiet hours default to 23:00–09:00 in local time; the Quiet hours switch explicitly disables them. Older equal start/end configurations migrate as disabled.
 - Typing, active user speech, replies/playback, settings/history, lock, sleep, hidden windows and process exclusions suppress comments. Fullscreen comments require the opted-in video and gameplay mode and a matching shared foreground window.
-- Discord, Teams, Zoom, PowerPoint and OBS are excluded initially. Add process names for other calls, windowed games or presentations; browser calls and all windowed games cannot be detected reliably.
+- Discord (and Vesktop), Teams for Linux, Zoom, LibreOffice Impress and OBS are excluded initially. Add app IDs for other calls, windowed games or presentations; browser calls and all windowed games cannot be detected reliably.
 - Candidates settle briefly, expire after 15–20 seconds and are dropped after a foreground change. There is no catch-up queue.
 
 Spontaneous comments can be enabled independently of return/media reactions. A cheap 15-second scheduler makes the first attempt after approximately 45–70 seconds when no recent voluntary comment is recorded. Later attempts occur roughly every 2–2.4 minutes in Conversational mode or 6–7.2 minutes in Occasional mode, plus scheduler resolution. Custom limits use the same 0–20% timing variation. The same gates, cooldowns and hourly caps apply; there is no periodic model polling. The page explains the current blocking reason, preparation and next attempt. Try initiative requests a candidate without waiting for that interval, but does not bypass quiet hours, lock or active speech.
 
 Typing and microphone activity temporarily block delivery without moving the scheduled attempt indefinitely into the future. A completed ordinary reply adds a 45-second quiet period. Conversational mode allows at most two earlier retries, 60–90 seconds apart, after the model chooses silence; it then returns to the normal interval. Spontaneous thoughts use shared conversation and avoid return greetings and internal system-event wording. Silence remains a valid choice when there is no useful topic.
 
-Other supported triggers are returning after idle and, if separately selected, bringing VLC, mpv, Spotify or Windows Media Player forward. These events establish app focus or user activity only. Session-ending notifications cancel optional work without starting a reply.
+Other supported triggers are returning after idle and, if separately selected, bringing VLC, mpv, Spotify, Haruna, Celluloid or GNOME Videos forward. These events establish app focus or user activity only. Session-ending notifications cancel optional work without starting a reply.
 
 ## Follow videos and gameplay (BETA)
 
@@ -41,13 +51,13 @@ Preview is deliberately opt-in. Direct optional generation shares the local mode
 
 Developer checks:
 
-```powershell
-node --test tests/initiative.test.mjs
-node scripts/verify-awareness.mjs
-node scripts/verify-file-access.mjs
-node scripts/verify-initiative-model.mjs
+```sh
+node --test tests/initiative.test.mjs tests/awareness-observer.test.mjs
+cargo test --manifest-path apps/overlay/Cargo.toml
+(echo '{}'; cat) | apps/overlay/target/release/capri-overlay awareness   # live events; Ctrl+D ends it
+npm run verify:initiative
 ```
 
-Native verification filters to a generated test window, including its fullscreen transition and immediate startup cancellation. It captures no physical desktop images or titles. Electron UI verification leaves native observation disabled. The model test uses an isolated Gateway/session and the real local model; its commit fixture may force delivery of a model-generated line when the model chose silence, explicitly reported as test-only behavior. Production honors silence. Reports remain private under `logs/`.
+Electron UI verification leaves native observation disabled. The model test uses an isolated Gateway/session and the real local model; its commit fixture may force delivery of a model-generated line when the model chose silence, explicitly reported as test-only behavior. Production honors silence. Reports remain private under `logs/`.
 
-References: [SetWinEventHook](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwineventhook), [GetLastInputInfo](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getlastinputinfo), [Windows session ending](https://learn.microsoft.com/en-us/windows/win32/shutdown/wm-queryendsession).
+References: [ext-idle-notify-v1](https://wayland.app/protocols/ext-idle-notify-v1), [wlr-foreign-toplevel-management](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1), [plasma-window-management](https://wayland.app/protocols/kde-plasma-window-management), [logind D-Bus API](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.login1.html).

@@ -27,7 +27,7 @@ function fixture() {
     event: (kind, extra = {}) => ({
       schemaVersion: 1,
       id: String(++index),
-      source: 'windows-events',
+      source: 'linux-desktop',
       confidence: 1,
       timestamp: now,
       kind,
@@ -56,7 +56,7 @@ test('initiative starts off, validates settings and rejects invented/stale obser
         {
           schemaVersion: 1,
           id: 'a',
-          source: 'windows-events',
+          source: 'linux-desktop',
           confidence: 1,
           timestamp,
           kind: 'user.return',
@@ -242,7 +242,7 @@ test('an admitted comment commits once, preserves provenance and cannot repeat i
   await service.run(service.policy.observe(f.event('user.return')));
   assert.equal(commits, 1);
   assert.equal(delivered.text, 'There you are.');
-  assert.equal(delivered.origin.source, 'windows-events');
+  assert.equal(delivered.origin.source, 'linux-desktop');
   assert.equal(delivered.role, 'assistant');
   assert.equal(delivered.origin.category, 'return');
   service.close();

@@ -130,7 +130,6 @@ each is in the heritage doc.
 | Call audio, system-audio music detection | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
 | CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
 | User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
-| App awareness events (blocks Initiative) | `ext-idle-notify-v1`, foreign-toplevel; KDE needs its own    | [Awareness](windows-heritage.md#awareness-events--p1)                                                 |
 | Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
 | Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
 | Virtual camera                           | v4l2loopback                                                 | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |

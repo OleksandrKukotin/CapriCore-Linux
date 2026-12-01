@@ -4,7 +4,20 @@ import {
   quietHour,
   initiativeLimit,
 } from './initiative-settings.mjs';
-const MEDIA_APPS = new Set(['vlc', 'mpv', 'spotify', 'wmplayer', 'mediaplayer']);
+/** The helper that reports desktop events (apps/overlay/src/awareness.rs). */
+export const AWARENESS_SOURCE = 'linux-desktop';
+// Wayland app_ids; Flatpak IDs are lowercased by validateObservation.
+const MEDIA_APPS = new Set([
+  'vlc',
+  'org.videolan.vlc',
+  'mpv',
+  'io.mpv.mpv',
+  'spotify',
+  'com.spotify.client',
+  'org.kde.haruna',
+  'io.github.celluloid_player.celluloid',
+  'org.gnome.totem',
+]);
 const DISMISSIBLE = new Set(['return', 'media-app', 'screen']);
 const EVENTS = new Set([
   'app.foreground',
@@ -20,7 +33,7 @@ export function validateObservation(value, { now = Date.now() } = {}) {
   if (
     !value ||
     value.schemaVersion !== 1 ||
-    value.source !== 'windows-events' ||
+    value.source !== AWARENESS_SOURCE ||
     !EVENTS.has(value.kind) ||
     typeof value.id !== 'string' ||
     value.id.length > 80 ||
@@ -28,7 +41,7 @@ export function validateObservation(value, { now = Date.now() } = {}) {
     Math.abs(now - value.timestamp) > 30000 ||
     value.confidence !== 1
   )
-    throw new Error('Invalid or stale Windows event');
+    throw new Error('Invalid or stale desktop event');
   if (
     value.processName !== undefined &&
     (typeof value.processName !== 'string' ||
@@ -47,7 +60,7 @@ export function validateObservation(value, { now = Date.now() } = {}) {
     throw new Error('Invalid window event');
   return {
     schemaVersion: 1,
-    source: 'windows-events',
+    source: AWARENESS_SOURCE,
     kind: value.kind,
     id: value.id,
     timestamp: value.timestamp,
