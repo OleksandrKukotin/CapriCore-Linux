@@ -20,9 +20,9 @@ import {
 } from '../packages/installer/src/speech-components.mjs';
 import { SpeechInstallService } from '../apps/desktop/speech-install-service.mjs';
 import { cacheBundledVoicePack } from '../packages/installer/src/voice-pack.mjs';
-import { listReleases } from '../packages/updater/src/github.mjs';
-import { downloadUpdate } from '../packages/updater/src/download.mjs';
-import { REPOSITORY } from '../packages/updater/src/releases.mjs';
+import { listReleases } from '../packages/installer/src/github-releases.mjs';
+import { downloadUpdate } from '../packages/installer/src/release-download.mjs';
+import { REPOSITORY } from '../packages/installer/src/releases.mjs';
 import { fakePythonToolchain } from './fixtures/fake-python-toolchain.mjs';
 
 function fixture() {

@@ -17,8 +17,8 @@ import { noLinks } from '../../packages/installer/src/policy.mjs';
 import {
   installedUpdateVersion,
   managedInstallation,
-} from '../../packages/updater/src/transaction.mjs';
-import { listUpdateReleases } from '../../packages/updater/src/github.mjs';
+} from '../../packages/installer/src/update-transaction.mjs';
+import { listUpdateReleases } from '../../packages/installer/src/github-releases.mjs';
 import {
   REPOSITORY,
   compareVersions,
@@ -26,7 +26,7 @@ import {
   releaseAsset,
   releaseVersion,
   parseVersion,
-} from '../../packages/updater/src/releases.mjs';
+} from '../../packages/installer/src/releases.mjs';
 import { platformUnavailable } from '../../packages/runtime/src/host/platform.mjs';
 
 function isExperimentalRelease(release) {

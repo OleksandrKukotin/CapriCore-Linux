@@ -5,9 +5,13 @@ import path from 'node:path';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { root } from '../packages/runtime/src/host/paths.mjs';
-import { githubFetch, listReleases, listUpdateReleases } from '../packages/updater/src/github.mjs';
-import { REPOSITORY } from '../packages/updater/src/releases.mjs';
-import { downloadUpdate } from '../packages/updater/src/download.mjs';
+import {
+  githubFetch,
+  listReleases,
+  listUpdateReleases,
+} from '../packages/installer/src/github-releases.mjs';
+import { REPOSITORY } from '../packages/installer/src/releases.mjs';
+import { downloadUpdate } from '../packages/installer/src/release-download.mjs';
 import { UpdateService } from '../apps/desktop/update-service.mjs';
 
 const api = `https://api.github.com/repos/${REPOSITORY}/releases`;
