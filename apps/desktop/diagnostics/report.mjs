@@ -193,7 +193,7 @@ export async function createDiagnosticReport({
     meta('config/release.json'),
     meta('config/companion-voice.json'),
     meta('config/voice-training.json'),
-    meta('config/voice-upstream.json'),
+    meta('config/voice/voice-upstream.json'),
     Promise.resolve().then(hardware).catch(failure),
     Promise.resolve()
       .then(() => pythonProbe(root))

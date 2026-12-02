@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import estimates from '../../../../config/memory-estimates.json' with { type: 'json' };
+import estimates from '../../../../config/models/memory-estimates.json' with { type: 'json' };
 export { estimates as MEMORY_ESTIMATES };
 const largerDedicatedGpu = (selected, gpu) =>
   gpu.memoryKind === 'dedicated' &&

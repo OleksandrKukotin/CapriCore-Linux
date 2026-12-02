@@ -5,10 +5,10 @@ import { loadBreezeProfile } from './breeze-voice.mjs';
 import { ESPEAK_BACKEND, espeakExecutable } from './espeak-voice.mjs';
 import { installedKokoroTts } from '../../packages/installer/src/kokoro-tts-install.mjs';
 import { isDeepStrictEqual } from 'node:util';
-import parakeet from '../../config/asr-model-upstream.json' with { type: 'json' };
-import detector from '../../config/asr-vad-upstream.json' with { type: 'json' };
-import candidates from '../../config/multilingual-candidates.json' with { type: 'json' };
-import multilingual from '../../config/multilingual-runtime.json' with { type: 'json' };
+import parakeet from '../../config/asr/asr-model-upstream.json' with { type: 'json' };
+import detector from '../../config/asr/asr-vad-upstream.json' with { type: 'json' };
+import candidates from '../../config/voice/multilingual-candidates.json' with { type: 'json' };
+import multilingual from '../../config/voice/multilingual-runtime.json' with { type: 'json' };
 import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
 import { venvSitePackages } from '../../packages/runtime/src/host/python.mjs';
 import { selectedVoiceModel, voicePython } from './voice-catalog-service.mjs';
@@ -54,7 +54,7 @@ export function speechModelsInstalled(root, language) {
         return false;
       const training = readTrainingSettings(root);
       const upstream = JSON.parse(
-        readFileSync(path.join(root, 'config/voice-upstream.json'), 'utf8'),
+        readFileSync(path.join(root, 'config/voice/voice-upstream.json'), 'utf8'),
       );
       const directory = path.resolve(root, training.modelDir);
       if (!directory.startsWith(path.join(path.resolve(root), 'data/speech') + path.sep))
@@ -77,7 +77,7 @@ export function speechModelsInstalled(root, language) {
       );
     }
     const specs = JSON.parse(
-      readFileSync(path.join(root, 'config/multilingual-runtime.json'), 'utf8'),
+      readFileSync(path.join(root, 'config/voice/multilingual-runtime.json'), 'utf8'),
     );
     return [specs[model.component ?? 'tts'], ...(language === 'zh' ? [specs.chinese] : [])].every(
       (spec) => {

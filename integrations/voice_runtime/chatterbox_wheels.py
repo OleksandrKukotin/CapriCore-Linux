@@ -24,7 +24,7 @@ def installed(profile, package_version=version):
 
 
 def prepare(root, profile_name, requirements, overrides=None, *, download=download_verified, emit=print):
-    profile = json.loads((root / 'config/voice-runtime.json').read_text(encoding='utf-8'))['profiles'][profile_name]
+    profile = json.loads((root / 'config/voice/voice-runtime.json').read_text(encoding='utf-8'))['profiles'][profile_name]
     if installed(profile):
         return
     constraints = (root / profile['transportConstraints']).read_text(encoding='utf-8').splitlines()

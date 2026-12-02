@@ -1,6 +1,6 @@
 # Installer memory estimates after the 1.0.5 optimizations
 
-The wizard and runtime share `config/memory-estimates.json`. These are planning
+The wizard and runtime share `config/models/memory-estimates.json`. These are planning
 ranges for normal resident operation with the selected components enabled, not
 download sizes, Windows commit limits or peak loading allocations. Speech still
 starts disabled. Loading, long audio and image processing may peak higher.
@@ -9,7 +9,7 @@ starts disabled. Loading, long audio and image processing may peak higher.
 
 Capri's bundled text models changed after this calibration: the Qwen3.5 rows below
 describe the old tiers and stay as the record of that run. The current figures in
-`config/memory-estimates.json` come from one llama.cpp measurement and file sizes:
+`config/models/memory-estimates.json` come from one llama.cpp measurement and file sizes:
 
 | Model            | Basis                                                                       |
 | ---------------- | --------------------------------------------------------------------------- |

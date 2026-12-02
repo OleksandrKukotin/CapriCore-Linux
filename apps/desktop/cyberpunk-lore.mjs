@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import lore from '../../config/cyberpunk-lore.json' with { type: 'json' };
+import lore from '../../config/content/cyberpunk-lore.json' with { type: 'json' };
 
 const normalize = (text) =>
   text

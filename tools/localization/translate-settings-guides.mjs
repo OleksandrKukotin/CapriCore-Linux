@@ -15,7 +15,9 @@ import { writeJsonAtomic } from '../../packages/runtime/src/atomic-json.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const destination = path.join(root, 'apps/desktop/guide-locales');
 const throttleFile = path.join(root, '.runtime/settings-guide-translation-throttled');
-const config = JSON.parse(await readFile(path.join(root, 'config/interface-locales.json'), 'utf8'));
+const config = JSON.parse(
+  await readFile(path.join(root, 'config/locales/interface-locales.json'), 'utf8'),
+);
 const guides = { ...coreGuides, ...skillGuides, ...advancedGuides };
 const strings = [
   ...new Set([

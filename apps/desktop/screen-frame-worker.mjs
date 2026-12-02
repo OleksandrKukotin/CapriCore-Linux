@@ -75,7 +75,7 @@ export function workspaceCrop(region, workspace, image, limit) {
  * layout coordinates, the same ones Electron reports as display bounds. KDE Plasma
  * captures the whole workspace through Spectacle, which `image` crops and scales;
  * `workspace` returns the logical bounds of all monitors. Other desktops need the
- * ScreenCast portal; see windows-heritage.md.
+ * ScreenCast portal; see docs/windows-heritage.md.
  */
 export class ScreenFrameWorker {
   constructor({

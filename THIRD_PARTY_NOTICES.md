@@ -23,7 +23,7 @@ GPL-3.0-only applies to project-owned code. LICENSE contains the full license te
 
 The optional [Chatterbox Multilingual Brazilian Portuguese weights](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-pt-br)
 are downloaded from Resemble AI under the MIT license. The revision and file
-checksums are pinned in `config/multilingual-runtime.json`.
+checksums are pinned in `config/voice/multilingual-runtime.json`.
 
 The default procedural avatar is project-owned. The reviewed Capri character sprites and the supplied application icon are included under the separate [character asset notice](docs/character-assets.md). Original generation references, recordings and trained voice weights are excluded from source export. The code license grants no rights to those materials. Verify provenance, permission and model terms before distributing an optional pack. A machine-generated [npm dependency inventory](docs/audit/npm-sbom.cdx.json) records the pinned JavaScript dependency graph. An inventory is not a complete transitive-license compatibility review; that remains a release qualification task. Optional Python/vendor environments are outside that npm inventory.
 
@@ -39,11 +39,11 @@ license terms.
 
 The [llama.cpp MIT license](https://github.com/ggml-org/llama.cpp/blob/b12317/LICENSE)
 applies to its inference runtime. Model weights are separate downloads listed in
-`config/llama-models.json`. The bundled
+`config/models/llama-models.json`. The bundled
 [Ministral chat template](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512/blob/b35d4dfe56c142746f54dbd64f579faab2744308/chat_template.jinja)
 is from Mistral AI's Apache-2.0 model repository.
 
-Reviewed security backports modify minimatch and glob code shipped with OpenClaw/npm while retaining their upstream license and copyright notices. The exact changes and checksums are included in [the security backport manifest](config/dependency-security-patches.json), with [scope and verification notes](docs/security-backports.md). Original version numbers remain truthful; version-based audit warnings are not suppressed.
+Reviewed security backports modify minimatch and glob code shipped with OpenClaw/npm while retaining their upstream license and copyright notices. The exact changes and checksums are included in [the security backport manifest](config/locks/dependency-security-patches.json), with [scope and verification notes](docs/security-backports.md). Original version numbers remain truthful; version-based audit warnings are not suppressed.
 
 A publisher can explicitly build a setup executable with a separate trained voice artifact using --voice-pack. That artifact contains only the runtime adapter, configuration and reference audio, with a VOICE_PACK_MANIFEST.json and VOICE-PACK-NOTICE.md. It remains outside the source export and outside the code license. Base Chatterbox weights are obtained separately from the pinned upstream repository. Packaging records provenance; it does not assert permission for third-party source recordings or performances.
 

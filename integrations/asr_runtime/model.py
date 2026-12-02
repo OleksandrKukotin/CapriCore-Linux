@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def settings():
-    value = json.loads((ROOT / 'config/companion-asr.json').read_text(encoding='utf-8'))
+    value = json.loads((ROOT / 'config/asr/companion-asr.json').read_text(encoding='utf-8'))
     if (value.get('schemaVersion') != 1 or value.get('engine') != 'parakeet-tdt-0.6b-v2'
             or value.get('language') != 'en' or value.get('sampleRate') != 16000 or value.get('chunkMs') != 100
             or type(value.get('cpuThreads')) is not int or not 1 <= value['cpuThreads'] <= 8
@@ -62,7 +62,7 @@ def validate_pause(value):
 
 
 def verified_files(config, manifest='asr-model-upstream.json'):
-    upstream = json.loads((ROOT / 'config' / manifest).read_text(encoding='utf-8'))
+    upstream = json.loads((ROOT / 'config/asr' / manifest).read_text(encoding='utf-8'))
     paths = {}
     for name, item in upstream['files'].items():
         path = (config['folder'] / item['file']).resolve()
@@ -81,7 +81,7 @@ class ParakeetRecognizer:
         if config['engine']=='parakeet-tdt-0.6b-v3':
             import hashlib
             import json
-            spec=json.loads((ROOT/'config/multilingual-candidates.json').read_text(encoding='utf-8'))['asr']
+            spec=json.loads((ROOT/'config/voice/multilingual-candidates.json').read_text(encoding='utf-8'))['asr']
             folder=(ROOT/spec['directory']).resolve()
             if not folder.is_relative_to(ROOT/'data/speech/candidates'):
                 raise ValueError('Candidate recognizer must stay in its model directory')
@@ -128,7 +128,7 @@ class WhisperRecognizer:
         self.engine = SharedEncoderWhisper(str(verified_model('whisper')), device='cpu', compute_type='int8',
                                    cpu_threads=config['cpuThreads'], num_workers=1, local_files_only=True)
         english = dict(config, language='en', engine='parakeet-tdt-0.6b-v2')
-        english['folder'] = ROOT / json.loads((ROOT / 'config/companion-asr.json').read_text(encoding='utf-8'))['modelDir']
+        english['folder'] = ROOT / json.loads((ROOT / 'config/asr/companion-asr.json').read_text(encoding='utf-8'))['modelDir']
         self.wake_engine = ParakeetRecognizer(english)
 
     def recognize(self, pcm, *, wake=False, addressed=False):

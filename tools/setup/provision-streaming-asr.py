@@ -10,9 +10,9 @@ from pathlib import Path
 from integrations.model_download import download_verified
 
 ROOT = Path(__file__).resolve().parents[2]
-config = json.loads((ROOT / 'config/companion-asr.json').read_text(encoding='utf-8'))
-upstream = json.loads((ROOT / 'config/asr-model-upstream.json').read_text(encoding='utf-8'))
-vad = json.loads((ROOT / 'config/asr-vad-upstream.json').read_text(encoding='utf-8'))
+config = json.loads((ROOT / 'config/asr/companion-asr.json').read_text(encoding='utf-8'))
+upstream = json.loads((ROOT / 'config/asr/asr-model-upstream.json').read_text(encoding='utf-8'))
+vad = json.loads((ROOT / 'config/asr/asr-vad-upstream.json').read_text(encoding='utf-8'))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--vad-only', action='store_true', help='Provision only the pinned Silero detector for native VAD verification.')
 args = parser.parse_args()

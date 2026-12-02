@@ -52,7 +52,7 @@ Preview is deliberately opt-in. Direct optional generation shares the local mode
 Developer checks:
 
 ```sh
-node --test tests/initiative.test.mjs tests/awareness-observer.test.mjs
+node --test tests/desktop/initiative/initiative.test.mjs tests/desktop/initiative/awareness-observer.test.mjs
 cargo test --manifest-path apps/overlay/Cargo.toml
 (echo '{}'; cat) | apps/overlay/target/release/capri-overlay awareness   # live events; Ctrl+D ends it
 npm run verify:initiative

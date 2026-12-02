@@ -155,7 +155,7 @@ class CapriVoice(DecoderMemoryBudget):
             raise RuntimeError("The selected voice needs the local CUDA environment")
         folder = config["profilePath"]
         profile = json.loads((folder / "voice-profile.json").read_text(encoding="utf-8"))
-        upstream = json.loads((ROOT / "config/voice-upstream.json").read_text(encoding="utf-8"))
+        upstream = json.loads((ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8"))
         if (profile["engine"] != config["engine"] or profile["language"] != "en"
                 or profile["baseModel"] != upstream["model"]):
             raise ValueError("Exported voice belongs to another model or language")

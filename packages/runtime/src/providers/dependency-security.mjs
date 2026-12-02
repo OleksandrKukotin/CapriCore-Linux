@@ -10,7 +10,7 @@ const digest = (value) => createHash('sha256').update(value).digest('hex');
 export function applyDependencySecurityPatches(workspace, { manifest } = {}) {
   const base = path.resolve(workspace);
   manifest ??= JSON.parse(
-    readFileSync(path.join(base, 'config/dependency-security-patches.json'), 'utf8'),
+    readFileSync(path.join(base, 'config/locks/dependency-security-patches.json'), 'utf8'),
   );
   if (
     manifest.schemaVersion !== 1 ||

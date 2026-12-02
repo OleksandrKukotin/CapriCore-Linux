@@ -79,10 +79,10 @@
     "models:pull": "node packages/runtime/bin/capri.mjs models",
     "check": "node tools/checks/source.mjs",
     "dev:graphify": "node tools/dev/graphify.mjs",
-    "test:assets": "node --test tests/desktop-avatar.test.mjs tests/desktop-animation.test.mjs",
+    "test:assets": "node --test tests/desktop/avatar/desktop-avatar.test.mjs tests/desktop/avatar/desktop-animation.test.mjs",
     "format": "prettier --write --log-level warn .",
     "format:check": "prettier --check .",
-    "test:runtime": "node --test tests/runtime-foundation.test.mjs tests/desktop-boundaries.test.mjs"
+    "test:runtime": "node --test tests/runtime/runtime-foundation.test.mjs tests/desktop/app/desktop-boundaries.test.mjs"
   },
   "devDependencies": {
     "electron": "45.3.1",

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from integrations.request_router.model import Encoder, guard, settings
 
-source = ROOT / 'config/request-router-corpus.json'
+source = ROOT / 'config/router/request-router-corpus.json'
 corpus = json.loads(source.read_text(encoding='utf-8'))
 groups = {name: [(text, int(label == 'fast')) for label, texts in corpus[name].items() for text in texts]
           for name in ('train', 'calibration', 'test')}
@@ -59,5 +59,5 @@ head = dict(schemaVersion=1, architecture='frozen-minilm-l6-v2-int8 + logistic-r
             weights=np.round(model.coef_[0], 7).tolist(), bias=float(model.intercept_[0]),
             anchors=np.round(anchors, 7).tolist(),
             counts={key:len(value) for key,value in groups.items()})
-(ROOT / 'config/request-router-head.json').write_text(json.dumps(head, separators=(',', ':'))+'\n', encoding='utf-8')
+(ROOT / 'config/router/request-router-head.json').write_text(json.dumps(head, separators=(',', ':'))+'\n', encoding='utf-8')
 print(json.dumps(dict(exported=True, threshold=threshold, calibrationFast=len(selected), counts=head['counts'])))

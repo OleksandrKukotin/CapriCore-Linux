@@ -191,7 +191,7 @@ def pytorch_fallback(command, profile, output):
     stalled = ATTEMPT_TIMEOUT_CODE in output
     if profile not in {'legacy', 'blackwell'} or not (_PYTORCH_R2.search(output) or stalled):
         return None
-    selected = json.loads((ROOT / 'config/voice-runtime.json').read_text(encoding='utf-8'))['profiles'][profile]
+    selected = json.loads((ROOT / 'config/voice/voice-runtime.json').read_text(encoding='utf-8'))['profiles'][profile]
     # Do not accidentally change another environment's CUDA/profile selection.
     try:
         backend = command[command.index('--torch-backend') + 1]

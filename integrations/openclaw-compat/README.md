@@ -18,7 +18,7 @@ Foreground local turns use a transient output budget before SDK prompt checks: u
 
 ## One-shot conversation routing
 
-The authenticated Capri owner can send `x-capri-thinking-once: off` on a chat request. The HTTP adapter validates the agent and value after the existing authentication and session authorization, then forwards the native `thinkingOnce` option through the ingress helper. Unlike `thinking`, this option does not persist a thinking level in the shared session. Requests without the header keep their previous behavior; no tools, messages or authority scopes are changed. Other values and agents are rejected. `tests/request-router.test.mjs` checks validation, and `scripts/verify-request-routing.mjs` checks real local-model thinking output and the unchanged session setting across alternating modes.
+The authenticated Capri owner can send `x-capri-thinking-once: off` on a chat request. The HTTP adapter validates the agent and value after the existing authentication and session authorization, then forwards the native `thinkingOnce` option through the ingress helper. Unlike `thinking`, this option does not persist a thinking level in the shared session. Requests without the header keep their previous behavior; no tools, messages or authority scopes are changed. Other values and agents are rejected. `tests/integrations/request-router.test.mjs` checks validation, and `scripts/verify-request-routing.mjs` checks real local-model thinking output and the unchanged session setting across alternating modes.
 
 ## Validation
 
@@ -30,7 +30,7 @@ Capri's foreground preflight skips optional memory extraction, which remains ava
 
 An authenticated Capri owner may opt in to `x-capri-tool-progress: 1`. The HTTP stream includes only sanitized tool names, call IDs and start/result phases for that exact run. Arguments, results and private reasoning are not included. Both native result and legacy end phases are normalized. Other agents, non-owners and invalid values are rejected; ordinary clients do not receive these extra packets. Desktop timers distinguish actual tool execution from silent model stalls, with bounded execution/post-result windows and an unchanged absolute request deadline. The footer indicates Spotify work while its tool runs.
 
-The patch manifest also records the exact hash of the previously reviewed HTTP adapter and the explicit edits needed to upgrade it. Unknown code still prevents all writes. `tests/openclaw-compat.test.mjs` covers the reviewed upgrade path; `tests/desktop-chat.test.mjs` checks slow tools, duplicate events, the absolute deadline and no automatic replay. `node scripts/verify-spotify-timeouts.mjs` checks real Gateway progress with a read-only status request and tests the model's direct `play(query)` selection without executing playback.
+The patch manifest also records the exact hash of the previously reviewed HTTP adapter and the explicit edits needed to upgrade it. Unknown code still prevents all writes. `tests/integrations/openclaw-compat.test.mjs` covers the reviewed upgrade path; `tests/desktop/conversation/desktop-chat.test.mjs` checks slow tools, duplicate events, the absolute deadline and no automatic replay. `node scripts/verify-spotify-timeouts.mjs` checks real Gateway progress with a read-only status request and tests the model's direct `play(query)` selection without executing playback.
 
 ## Local desktop prompt budget
 

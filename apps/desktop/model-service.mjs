@@ -21,7 +21,7 @@ import { startLlama } from '../../packages/runtime/src/providers/services.mjs';
 import { LlamaModelStore } from '../../packages/runtime/src/providers/llama-model-store.mjs';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
 import { request } from '../../packages/runtime/src/http.mjs';
-import pinned from '../../config/llama-models.json' with { type: 'json' };
+import pinned from '../../config/models/llama-models.json' with { type: 'json' };
 import { contextChoicesFor } from '../../packages/runtime/src/config/context-policy.mjs';
 import {
   HF_DRAFT_CHAT_ERROR,

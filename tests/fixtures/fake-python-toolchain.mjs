@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { managedPython } from '../../packages/installer/src/python-runtime.mjs';
-import voiceRuntime from '../../config/voice-runtime.json' with { type: 'json' };
+import voiceRuntime from '../../config/voice/voice-runtime.json' with { type: 'json' };
 
 const PATCH = { 3.11: '3.11.17', 3.12: '3.12.12' };
 

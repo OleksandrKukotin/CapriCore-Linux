@@ -35,7 +35,7 @@ desktop app.
    model**. It downloads about 205 MB: the fp16 model and the voice styles from
    the [kokoro-onnx release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0),
    each checked against the size and SHA-256 pinned in
-   `config/kokoro-tts-upstream.json`. Files go to `data/speech/kokoro/`.
+   `config/voice/kokoro-tts-upstream.json`. Files go to `data/speech/kokoro/`.
 3. Press **Use this voice model**.
 
 Speed depends on your CPU. On a 4-core Ryzen 5 3550H it makes speech about twice
@@ -177,16 +177,16 @@ see the [roadmap](../ROADMAP.md#later-features-not-ported-yet).
 
 ## Verification
 
-- `tests/kokoro-voice.test.mjs`: phonemes against `kokoro-onnx`'s output for 20
+- `tests/desktop/voice/kokoro-voice.test.mjs`: phonemes against `kokoro-onnx`'s output for 20
   tricky lines (numbers, quotes, brackets, abbreviations), batch splitting,
   reading voice styles from numpy archives, the worker protocol, cancellation and
   the installer.
-- `tests/espeak-voice.test.mjs`: voice mapping, decoding eSpeak's piped WAV,
+- `tests/desktop/voice/espeak-voice.test.mjs`: voice mapping, decoding eSpeak's piped WAV,
   stdin-only text, cancellation, and a real synthesis run when `espeak-ng` is
   installed.
-- `tests/desktop-voice.test.mjs`: streaming text handling, words kept inside
+- `tests/desktop/voice/desktop-voice.test.mjs`: streaming text handling, words kept inside
   stray emphasis, code not read aloud, stale replies cancelled, PCM playback order.
-- `tests/desktop-subtitles.test.mjs` and `node tools/verify/verify-speech-subtitles.mjs`:
+- `tests/desktop/voice/desktop-subtitles.test.mjs` and `node tools/verify/verify-speech-subtitles.mjs`:
   subtitles against Electron's real audio clock, using synthetic PCM.
 - `node tools/verify/verify-companion-voice.mjs`: a short real request through
   the selected local voice, played back in Electron, with stop and mute. It

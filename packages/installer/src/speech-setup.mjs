@@ -63,7 +63,7 @@ export function speechSetup({
   async function asr() {
     stage('recognition-dependencies');
     const { rt, python } = await venv('asr-venv');
-    await sync(rt, ['pip', 'sync', '--python', python, 'config/asr-requirements.lock.txt']);
+    await sync(rt, ['pip', 'sync', '--python', python, 'config/locks/asr-requirements.lock.txt']);
     stage('recognition-models');
     await run(python, ['tools/setup/provision-streaming-asr.py']);
     return python;
@@ -81,7 +81,13 @@ export function speechSetup({
   async function router() {
     stage('router-dependencies');
     const { rt, python } = await venv('router-venv');
-    await sync(rt, ['pip', 'sync', '--python', python, 'config/router-requirements.lock.txt']);
+    await sync(rt, [
+      'pip',
+      'sync',
+      '--python',
+      python,
+      'config/locks/router-requirements.lock.txt',
+    ]);
     try {
       await run(python, ['-c', 'import onnxruntime']);
     } catch (error) {

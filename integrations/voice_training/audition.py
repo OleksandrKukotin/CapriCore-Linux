@@ -148,7 +148,7 @@ def export_voice(config, adapter, name):
             "Export references must match the dataset used to train this adapter"
         )
     upstream = json.loads(
-        (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+        (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
     )
     if metadata["upstream"] != upstream or metadata["language"] != config["language"]:
         raise ValueError("Adapter does not match this engine and language")

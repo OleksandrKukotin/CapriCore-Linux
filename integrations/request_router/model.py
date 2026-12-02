@@ -42,7 +42,7 @@ def guard(text, context=()):
 
 
 def settings():
-    config = json.loads((ROOT / 'config/request-router.json').read_text(encoding='utf-8'))
+    config = json.loads((ROOT / 'config/router/request-router.json').read_text(encoding='utf-8'))
     if (config.get('schemaVersion') != 1 or type(config.get('enabled')) is not bool
             or type(config.get('cpuThreads')) is not int or not 1 <= config['cpuThreads'] <= 8):
         raise ValueError('Invalid request router configuration')
@@ -55,7 +55,7 @@ def settings():
 
 class Encoder:
     def __init__(self, config):
-        upstream = json.loads((ROOT / 'config/request-router-upstream.json').read_text(encoding='utf-8'))
+        upstream = json.loads((ROOT / 'config/router/request-router-upstream.json').read_text(encoding='utf-8'))
         paths = {}
         for key, item in upstream['files'].items():
             target = (config['folder'] / item['file']).resolve()
@@ -89,7 +89,7 @@ class Router:
         config = config or settings()
         self.encoder = Encoder(config)
         target = (ROOT / config['headFile']).resolve()
-        if target != ROOT / 'config/request-router-head.json':
+        if target != ROOT / 'config/router/request-router-head.json':
             raise ValueError('Unknown request classifier head')
         self.head = json.loads(target.read_text(encoding='utf-8'))
         self.weights = np.array(self.head['weights'], dtype=np.float32)

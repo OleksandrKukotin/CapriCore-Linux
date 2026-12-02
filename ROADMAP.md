@@ -3,7 +3,7 @@
 What comes next for the Linux fork, in rough order. Updated 2026-11-29, after
 the 2.0.0-alpha.2 release.
 
-The [Windows heritage](windows-heritage.md) page has the design rules and the
+The [Windows heritage](docs/windows-heritage.md) page has the design rules and the
 planned Linux mechanism for each feature. This page tracks the order of work.
 
 ## Where things stand
@@ -63,10 +63,10 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 - [ ] Recompile the hashed and GPU locks for `x86_64-manylinux_2_28`: router
       and the legacy and Blackwell voice locks, all with
       `--generate-hashes` (the voice locks have none today; see the
-      [security audit](security-audit-2026-11-27.md)). Port or drop the AMD
+      [security audit](docs/security-audit-2026-11-27.md)). Port or drop the AMD
       profile: its lock lists only Windows ROCm wheels. This needs a good
       connection.
-- [ ] Re-measure `config/speech-storage.json`; its sizes are Windows numbers.
+- [ ] Re-measure `config/voice/speech-storage.json`; its sizes are Windows numbers.
 - [ ] Setup must die with a crashed Capri (heritage rule 3). `--pdeathsig`
       alone is not enough: it signals only the one process it is set on, and
       `uv`/`pip` children would keep running. Run a small watchdog under
@@ -106,11 +106,11 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 Each of these reports "not available on Linux yet". The mechanism planned for
 each is in the heritage doc.
 
-| Feature                                  | Planned Linux mechanism                                      | Heritage section                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Call audio                               | PipeWire null sink and monitor source                        | [Audio capture](windows-heritage.md#audio-capture-and-call-routing--p1)                               |
-| CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](windows-heritage.md#cpugpu-load-reservation--p1)                                   |
-| User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](windows-heritage.md#tool-sandbox--p1)                                                  |
-| Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](windows-heritage.md#installer-updater-uninstaller--p1)                                    |
-| Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
-| Virtual camera                           | v4l2loopback                                                 | [Virtual camera](windows-heritage.md#virtual-camera--p2)                                              |
+| Feature                                  | Planned Linux mechanism                                      | Heritage section                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Call audio                               | PipeWire null sink and monitor source                        | [Audio capture](docs/windows-heritage.md#audio-capture-and-call-routing--p1)                               |
+| CPU/GPU load control                     | cgroup v2 `CPUQuota` via a `systemd-run --user` scope        | [Load reservation](docs/windows-heritage.md#cpugpu-load-reservation--p1)                                   |
+| User tool sandbox                        | bubblewrap                                                   | [Tool sandbox](docs/windows-heritage.md#tool-sandbox--p1)                                                  |
+| Install, update, uninstall               | `.desktop` entry, XDG autostart, packaging                   | [Installer](docs/windows-heritage.md#installer-updater-uninstaller--p1)                                    |
+| Click/type agent (removed; roadmap TODO) | RemoteDesktop portal + libei for input, AT-SPI2 for controls | [Computer control](docs/windows-heritage.md#computer-control-and-task-recording--p2-wayland-makes-it-hard) |
+| Virtual camera                           | v4l2loopback                                                 | [Virtual camera](docs/windows-heritage.md#virtual-camera--p2)                                              |

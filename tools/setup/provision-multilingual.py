@@ -25,7 +25,7 @@ def valid(path, item):
 
 
 def provision(component):
-    catalog = json.loads((ROOT / 'config/multilingual-runtime.json').read_text(encoding='utf-8'))
+    catalog = json.loads((ROOT / 'config/voice/multilingual-runtime.json').read_text(encoding='utf-8'))
     spec = catalog[component]
     folder = (ROOT / spec['directory']).resolve()
     if not folder.is_relative_to(ROOT / 'data/speech'):
@@ -56,7 +56,7 @@ def provision(component):
 
 
 def provision_chinese():
-    spec = json.loads((ROOT / 'config/multilingual-runtime.json').read_text(encoding='utf-8'))['chinese']
+    spec = json.loads((ROOT / 'config/voice/multilingual-runtime.json').read_text(encoding='utf-8'))['chinese']
     folder = (ROOT / spec['directory']).resolve()
     if not folder.is_relative_to(ROOT / 'data/speech'):
         raise ValueError('Invalid segmenter directory')

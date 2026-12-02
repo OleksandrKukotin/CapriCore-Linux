@@ -12,7 +12,9 @@ import { settingsView } from './settings-view.mjs';
 const parent = path.join(root, '.runtime/credits-verification');
 mkdirSync(parent, { recursive: true });
 const folder = mkdtempSync(path.join(parent, 'motion-'));
-const roster = JSON.parse(readFileSync(path.join(root, 'config/hall-of-fame.json'), 'utf8'));
+const roster = JSON.parse(
+  readFileSync(path.join(root, 'config/content/hall-of-fame.json'), 'utf8'),
+);
 const server = createServer((_req, res) => {
   res.setHeader('content-type', 'application/json');
   res.end('{"data":[]}');

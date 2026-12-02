@@ -19,7 +19,9 @@ const translationUrl = new URL(
 if (translationUrl.protocol !== 'http:' || translationUrl.hostname !== '127.0.0.1')
   throw new Error('Translation must remain local');
 const source = JSON.parse(readFileSync(path.join(directory, 'en.json'), 'utf8')).messages;
-const config = JSON.parse(readFileSync(path.join(root, 'config/interface-locales.json'), 'utf8'));
+const config = JSON.parse(
+  readFileSync(path.join(root, 'config/locales/interface-locales.json'), 'utf8'),
+);
 const requested = process.argv
   .find((a) => a.startsWith('--locales='))
   ?.slice(10)

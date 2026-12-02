@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from integrations.request_router.model import Router
 
 router = Router()
-corpus = json.loads((ROOT / 'config/request-router-corpus.json').read_text(encoding='utf-8'))
+corpus = json.loads((ROOT / 'config/router/request-router-corpus.json').read_text(encoding='utf-8'))
 rows = []
 for label, texts in corpus['test'].items():
     for text in texts:

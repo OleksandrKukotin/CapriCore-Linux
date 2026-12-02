@@ -211,7 +211,7 @@ export function createDesktopResources({
     });
   }
   resources.set('/hall-of-fame.json', {
-    file: path.join(root, 'config/hall-of-fame.json'),
+    file: path.join(root, 'config/content/hall-of-fame.json'),
     type: 'application/json; charset=utf-8',
   });
   for (const name of ['pdf.mjs', 'pdf.worker.mjs'])

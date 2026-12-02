@@ -595,7 +595,7 @@ export class VoiceTrainingService {
       const previous = existsSync(file) ? readJson(file) : null;
       const selectionFile = voiceDataPath(this.root, 'data/speech/voice-selections.json');
       const previousSelections = existsSync(selectionFile) ? readJson(selectionFile) : null;
-      const models = readJson(path.join(this.root, 'config/tts-catalog.json')).models;
+      const models = readJson(path.join(this.root, 'config/voice/tts-catalog.json')).models;
       const languages = readVoiceSelections(this.root, models);
       await this.before();
       try {

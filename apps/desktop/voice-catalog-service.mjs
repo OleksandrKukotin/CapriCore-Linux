@@ -14,7 +14,7 @@ import {
   readTrainingSettings,
 } from '../../packages/runtime/src/voice-settings.mjs';
 import { writeJsonAtomic } from './storage.mjs';
-import builtinCatalog from '../../config/tts-catalog.json' with { type: 'json' };
+import builtinCatalog from '../../config/voice/tts-catalog.json' with { type: 'json' };
 import languages from '../shared/languages.json' with { type: 'json' };
 import { privateLogRecord } from '../../packages/runtime/src/privacy-log.mjs';
 import { isPlatformUnavailable } from '../../packages/runtime/src/host/platform.mjs';
@@ -129,7 +129,7 @@ export function readVoiceSelections(root, models) {
 }
 
 export function selectedVoiceModel(root, language, configRoot = root) {
-  const file = path.join(configRoot, 'config/tts-catalog.json');
+  const file = path.join(configRoot, 'config/voice/tts-catalog.json');
   const models = existsSync(file) ? readJson(file).models : builtinCatalog.models;
   const selected =
     readVoiceSelections(root, models)[language] ??
@@ -190,7 +190,7 @@ export class VoiceCatalogService {
       installKokoro,
       systemVoice,
     });
-    this.models = readJson(path.join(configRoot, 'config/tts-catalog.json')).models;
+    this.models = readJson(path.join(configRoot, 'config/voice/tts-catalog.json')).models;
     this.applying = false;
     this.task = null;
     this.controller = null;
@@ -223,7 +223,7 @@ export class VoiceCatalogService {
       }
       return voiceFilesInstalled(
         this.root,
-        readJson(path.join(this.configRoot, 'config/multilingual-runtime.json'))[
+        readJson(path.join(this.configRoot, 'config/voice/multilingual-runtime.json'))[
           model.component ?? 'tts'
         ],
       );

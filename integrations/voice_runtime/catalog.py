@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def selected_voice(language, root=ROOT):
-    catalog = json.loads((root / 'config/tts-catalog.json').read_text(encoding='utf-8'))
+    catalog = json.loads((root / 'config/voice/tts-catalog.json').read_text(encoding='utf-8'))
     file = root / 'data/speech/voice-selections.json'
     selected = ('chatterbox-turbo' if language == 'en'
                 else LANGUAGES.get(language, {}).get('voiceModel', 'chatterbox-multilingual-v3'))

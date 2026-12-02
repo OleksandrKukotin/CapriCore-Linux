@@ -3,7 +3,7 @@
  * Desktop features that need an OS backend. Each was implemented with a Windows
  * helper; the JS around it is kept and switched off here until its Linux backend
  * exists. Flip a flag only together with that backend. The planned mechanism for
- * each is described in windows-heritage.md.
+ * each is described in docs/windows-heritage.md.
  */
 export const platformFeatures = Object.freeze({
   /** Named audio endpoints for call routing (PipeWire). */
