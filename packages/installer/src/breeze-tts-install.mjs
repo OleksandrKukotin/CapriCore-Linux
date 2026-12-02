@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { existsSync, lstatSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import upstream from '../../../config/breeze-tts-upstream.json' with { type: 'json' };
+import upstream from '../../../config/voice/breeze-tts-upstream.json' with { type: 'json' };
 import { writeJsonAtomic } from '../../runtime/src/atomic-json.mjs';
 import { platformUnavailable } from '../../runtime/src/host/platform.mjs';
 import { downloadArtifact, operationLock } from '../../runtime/src/huggingface/artifacts.mjs';
@@ -19,7 +19,7 @@ const receipt = {
   model: model.sha256,
 };
 // Breeze-TTS-2.cpp publishes only a Windows x64 build. Enable this together
-// with a pinned Linux artifact in config/breeze-tts-upstream.json.
+// with a pinned Linux artifact in config/voice/breeze-tts-upstream.json.
 export const breezeSupported = false;
 const supported = breezeSupported;
 

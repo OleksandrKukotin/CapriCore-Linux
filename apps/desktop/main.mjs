@@ -1358,7 +1358,9 @@ async function initializeDesktop() {
     enabled: voiceAllowed && voiceEnabled && voiceVolume.value.volume > 0,
     language: voiceAvailable ? resolveLanguages(languages.value).speech : 'off',
   });
-  const asrConfig = JSON.parse(readFileSync(path.join(root, 'config/companion-asr.json'), 'utf8'));
+  const asrConfig = JSON.parse(
+    readFileSync(path.join(root, 'config/asr/companion-asr.json'), 'utf8'),
+  );
   const speechDefaults = {
     ...SPEECH_DEFAULTS,
     trailingSilenceSeconds: asrConfig.trailingSilenceSeconds,

@@ -103,7 +103,7 @@ def train(config):
         "adapter": {key: options[key] for key in ["rank", "alpha", "dropout"]},
         "seed": config["seed"],
         "upstream": json.loads(
-            (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+            (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
         ),
         "datasetSha256": digest(config["datasetPath"] / "dataset.json"),
         "provisionalTranscripts": json.loads(

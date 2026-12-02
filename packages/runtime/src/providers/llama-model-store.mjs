@@ -9,7 +9,7 @@ import {
   safeFileName,
 } from '../huggingface/artifacts.mjs';
 import { ggufMetadata } from './gguf-metadata.mjs';
-import pinned from '../../../../config/llama-models.json' with { type: 'json' };
+import pinned from '../../../../config/models/llama-models.json' with { type: 'json' };
 
 const registry = 'registry.ollama.ai';
 const registryHosts = new Set([
@@ -278,7 +278,7 @@ export class LlamaModelStore {
         ? noLinks(
             path.resolve(
               import.meta.dirname,
-              '../../../../config/Ministral-3-3B-Instruct-2512.jinja',
+              '../../../../config/models/Ministral-3-3B-Instruct-2512.jinja',
             ),
           )
         : undefined;

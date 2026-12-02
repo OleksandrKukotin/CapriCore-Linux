@@ -2,7 +2,7 @@
 
 Capri applies hash-pinned upstream fixes to the installed JavaScript files during
 postinstall and checks them again before starting OpenClaw. The manifest is
-[dependency-security-patches.json](../config/dependency-security-patches.json),
+[dependency-security-patches.json](../config/locks/dependency-security-patches.json),
 and the implementation is
 [dependency-security.mjs](../packages/runtime/src/providers/dependency-security.mjs).
 Unknown package versions or source hashes stop the patch operation before any

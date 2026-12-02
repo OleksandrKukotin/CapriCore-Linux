@@ -115,7 +115,7 @@ def save_adapter(t3, folder, metadata):
 def load_adapter(t3, folder, config):
     metadata = json.loads((folder / "adapter.json").read_text(encoding="utf-8"))
     expected = json.loads(
-        (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+        (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
     )
     if metadata["upstream"] != expected or metadata["language"] != config["language"]:
         raise ValueError("Adapter belongs to a different base model or language")
@@ -225,7 +225,7 @@ def build_cache(config):
             },
             "files": cache_files,
             "upstream": json.loads(
-                (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+                (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
             ),
         },
     )
@@ -241,7 +241,7 @@ def cached_rows(config, split):
     ] != digest(folder / "reference-bank.json"):
         raise ValueError("Cached tokens are stale; run cache again")
     if receipt["upstream"] != json.loads(
-        (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+        (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
     ):
         raise ValueError("Token cache belongs to another model revision")
     if receipt["manifests"][split] != digest(folder / f"{split}.jsonl"):

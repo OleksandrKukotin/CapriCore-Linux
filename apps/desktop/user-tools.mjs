@@ -454,7 +454,7 @@ export class UserTools {
   }
   // Tools ran in a Windows AppContainer with a job object and network block. The
   // Linux sandbox is bubblewrap (--unshare-all --die-with-parent) inside a
-  // systemd-run scope with MemoryMax/TasksMax; see windows-heritage.md.
+  // systemd-run scope with MemoryMax/TasksMax; see docs/windows-heritage.md.
   async isolated() {
     throw platformUnavailable('Sandboxed user tools');
   }

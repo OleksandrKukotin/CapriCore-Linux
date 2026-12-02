@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import storage from '../../../config/speech-storage.json' with { type: 'json' };
-import asr from '../../../config/asr-model-upstream.json' with { type: 'json' };
-import vad from '../../../config/asr-vad-upstream.json' with { type: 'json' };
-import classifier from '../../../config/request-router-upstream.json' with { type: 'json' };
-import candidates from '../../../config/multilingual-candidates.json' with { type: 'json' };
-import speech from '../../../config/multilingual-runtime.json' with { type: 'json' };
+import storage from '../../../config/voice/speech-storage.json' with { type: 'json' };
+import asr from '../../../config/asr/asr-model-upstream.json' with { type: 'json' };
+import vad from '../../../config/asr/asr-vad-upstream.json' with { type: 'json' };
+import classifier from '../../../config/router/request-router-upstream.json' with { type: 'json' };
+import candidates from '../../../config/voice/multilingual-candidates.json' with { type: 'json' };
+import speech from '../../../config/voice/multilingual-runtime.json' with { type: 'json' };
 
 const MiB = 2 ** 20;
 const modelBytes = ({ files }) =>

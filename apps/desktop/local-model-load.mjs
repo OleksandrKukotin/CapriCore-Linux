@@ -11,7 +11,7 @@ import { LOCAL_LOAD_DEFAULTS, localLoadSettings } from './local-model-load-polic
  * The CPU/GPU load limit for the managed language worker. Settings persist and
  * the policy (local-model-load-policy.mjs) is platform-neutral; enforcement was
  * a Windows Job Object helper. The Linux backend will be a cgroup v2 CPUQuota on
- * the llama-server scope (windows-heritage.md, "CPU/GPU load
+ * the llama-server scope (docs/windows-heritage.md, "CPU/GPU load
  * reservation"). Until then the control reports itself as unsupported.
  */
 export class LocalModelLoad {

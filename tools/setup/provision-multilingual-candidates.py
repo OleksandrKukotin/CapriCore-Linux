@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[2]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--component',choices=['tts','asr','all'],default='all')
 args=parser.parse_args()
-manifest=json.loads((ROOT/'config/multilingual-candidates.json').read_text(encoding='utf-8'))
+manifest=json.loads((ROOT/'config/voice/multilingual-candidates.json').read_text(encoding='utf-8'))
 for component in ('tts','asr'):
     if args.component not in (component,'all'):
         continue

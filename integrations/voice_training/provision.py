@@ -11,10 +11,10 @@ from integrations.model_download import ModelDownloadError, _regular_path, downl
 
 def download_model(config, *, root=ROOT, download=download_verified):
     upstream = json.loads(
-        (root / "config/voice-upstream.json").read_text(encoding="utf-8")
+        (root / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
     )
     metadata = json.loads(
-        (root / "config/voice-model-download.json").read_text(encoding="utf-8")
+        (root / "config/voice/voice-model-download.json").read_text(encoding="utf-8")
     )
     model = upstream["model"]
     if (
@@ -74,7 +74,7 @@ def verify_source():
     import importlib.metadata
 
     upstream = json.loads(
-        (ROOT / "config/voice-upstream.json").read_text(encoding="utf-8")
+        (ROOT / "config/voice/voice-upstream.json").read_text(encoding="utf-8")
     )
     installed = json.loads(
         importlib.metadata.distribution("chatterbox-tts").read_text("direct_url.json")

@@ -6,7 +6,9 @@ import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
 import { validateLocaleTranslation } from './interface-locale-validation.mjs';
 
 const directory = path.join(root, 'apps/desktop/locales');
-const config = JSON.parse(readFileSync(path.join(root, 'config/interface-locales.json'), 'utf8'));
+const config = JSON.parse(
+  readFileSync(path.join(root, 'config/locales/interface-locales.json'), 'utf8'),
+);
 const source = JSON.parse(readFileSync(path.join(directory, 'en.json'), 'utf8')).messages;
 const placeholders = (text) =>
   [...text.matchAll(/\{(\w+)\}/g)]

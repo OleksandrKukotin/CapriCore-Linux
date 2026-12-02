@@ -2,11 +2,11 @@
 
 Open **Settings → Credits**, below **Report a bug**. The Hall of Fame honours the core team, major supporters and community helpers, and early access supporters listed by GitHub nickname. The curated `majorSupporters` and `communityHelpers` groups accept display names, including spaces and underscores, independently of GitHub logins.
 
-The packaged `config/hall-of-fame.json` contains public nicknames and the four credited team roles. Capri reads this local file only when Credits is opened. It does not contact GitHub, load remote avatars, or request authentication to display the list. Names are displayed as text and are excluded from interface translation. Search filters the local list without sending the query anywhere.
+The packaged `config/content/hall-of-fame.json` contains public nicknames and the four credited team roles. Capri reads this local file only when Credits is opened. It does not contact GitHub, load remote avatars, or request authentication to display the list. Names are displayed as text and are excluded from interface translation. Search filters the local list without sending the query anywhere.
 
 ## Updating the acknowledgements
 
-The roster is a frozen snapshot imported from upstream `CapriChooms/Capri`, kept as attribution. Upstream's importer needed collaborator access to that private repository, so this fork removed it. Edit `config/hall-of-fame.json` by hand to add names.
+The roster is a frozen snapshot imported from upstream `CapriChooms/Capri`, kept as attribution. Upstream's importer needed collaborator access to that private repository, so this fork removed it. Edit `config/content/hall-of-fame.json` by hand to add names.
 
 ## Presentation
 

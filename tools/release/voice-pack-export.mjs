@@ -10,7 +10,9 @@ import { noLinks } from '../../packages/installer/src/policy.mjs';
 // A release pack is a separate binary artifact. Never export the surrounding
 // dataset, training runs, reviews, history or the author's local configuration.
 export function exportVoicePack({ source, destination, upstream } = {}) {
-  upstream ??= JSON.parse(readFileSync(path.join(root, 'config/voice-upstream.json'), 'utf8'));
+  upstream ??= JSON.parse(
+    readFileSync(path.join(root, 'config/voice/voice-upstream.json'), 'utf8'),
+  );
   const { profile, entries } = validateVoicePack(source, upstream.model);
   const original = JSON.parse(readFileSync(path.join(source, 'adapter.json'), 'utf8'));
   if (!isDeepStrictEqual(original.upstream, upstream) || original.language !== 'en')

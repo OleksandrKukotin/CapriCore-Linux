@@ -5,7 +5,7 @@ import { platformUnavailable } from '../../packages/runtime/src/host/platform.mj
 
 /**
  * Built the Windows helper for this integration. The Linux backend will use
- * AT-SPI2 for the accessibility tree and the RemoteDesktop portal (libei) for input; see windows-heritage.md.
+ * AT-SPI2 for the accessibility tree and the RemoteDesktop portal (libei) for input; see docs/windows-heritage.md.
  */
 export function ensureDesktopActions() {
   throw platformUnavailable('Desktop application actions');

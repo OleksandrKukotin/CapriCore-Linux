@@ -23,6 +23,33 @@ resolved. Force pushes and deletion of `main` are blocked. Do not request an
 administrative bypass to merge a failing change. Maintainers review and merge
 contributions; opening a pull request does not grant direct write access.
 
+## Repository layout
+
+| Folder          | Holds                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `apps/`         | The Electron desktop app (`desktop`), the Wayland layer-shell overlay (`overlay`) and data both share (`shared`).                    |
+| `packages/`     | Node libraries: `runtime` (host APIs and the CLI), `installer` (speech and voice downloads), `core`, `skills` and `skill-sdk`.       |
+| `integrations/` | OpenClaw plugins and the Python speech, recognition and routing services.                                                            |
+| `config/`       | Settings and shipped data. See below.                                                                                                |
+| `tests/`        | Tests, in folders that match the source: `desktop/<domain>`, `runtime`, `installer`, `skills`, `integrations`, `tools` and `python`. |
+| `tools/`        | Developer scripts: checks, setup, release, verification and localization.                                                            |
+| `docs/`         | Guides, release notes, the Windows heritage notes and audits.                                                                        |
+
+**`config/`.** The top level holds only settings that the app reads by a fixed
+path and that a user may override with a `*.local.json` file beside them
+(`core.json`, `companion-voice.json`, `voice-training.json`), plus
+`release.json`, which names the running version. Everything else is shipped
+data, in a subfolder by subject: `models`, `voice`, `asr`, `router`, `locales`,
+`content` (lore, portraits, credits, links), `locks` (Python lock files,
+constraints and dependency pins), `licenses` and `workspace` (the default
+persona files).
+
+**Desktop domains.** Desktop code and its tests are grouped by domain: `app`
+(windows, startup, platform), `avatar`, `call`, `conversation`, `initiative`,
+`memory`, `models`, `screen`, `settings`, `voice` and `web`. Put a new test in
+the folder of the domain it covers. `npm test` finds `*.test.mjs` files in every
+folder under `tests/`; Python tests run as `python -m unittest tests.python.<name>_test`.
+
 ## Development and validation
 
 Use Windows x64 for desktop and native checks, the Node version in

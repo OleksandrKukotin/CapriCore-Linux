@@ -10,7 +10,9 @@ export class RequestRouter {
   constructor({ root, spawnImpl = spawn, exists = existsSync, config } = {}) {
     Object.assign(this, { root, spawnImpl, exists });
     try {
-      config ??= JSON.parse(readFileSync(path.join(root, 'config/request-router.json'), 'utf8'));
+      config ??= JSON.parse(
+        readFileSync(path.join(root, 'config/router/request-router.json'), 'utf8'),
+      );
       if (
         config.schemaVersion !== 1 ||
         typeof config.enabled !== 'boolean' ||

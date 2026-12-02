@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def contextual_phrases(root, language):
-    raw = (root / 'config/asr-vocabulary.json').read_bytes()
+    raw = (root / 'config/asr/asr-vocabulary.json').read_bytes()
     if len(raw) > 16384:
         raise ValueError('Recognition vocabulary exceeds limit')
     value = json.loads(raw)

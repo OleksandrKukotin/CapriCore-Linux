@@ -27,7 +27,7 @@ os.environ['TORCH_HOME']=str(ROOT/'data/speech/torch-cache')
 os.environ['PKUSEG_HOME']=str(ROOT/'data/speech/candidates/auxiliary/pkuseg')
 torch.set_num_threads(8)
 torch.set_num_interop_threads(1)
-manifest=json.loads((ROOT/'config/multilingual-candidates.json').read_text(encoding='utf-8'))['tts']
+manifest=json.loads((ROOT/'config/voice/multilingual-candidates.json').read_text(encoding='utf-8'))['tts']
 folder=ROOT/manifest['directory']
 for item in manifest['files']:
     target=folder/item['file']
@@ -36,7 +36,7 @@ for item in manifest['files']:
             raise ValueError('Candidate integrity check failed')
 output=ROOT/'data/voices/capri/multilingual/evaluations'/time.strftime('%Y%m%d-%H%M%S')
 output.mkdir(parents=True,exist_ok=False)
-cases=json.loads((ROOT/'config/language-quality-cases.json').read_text(encoding='utf-8'))
+cases=json.loads((ROOT/'config/models/language-quality-cases.json').read_text(encoding='utf-8'))
 report=dict(status='pending-quality-review',device='cpu',selectedEnglishVoiceChanged=False,
             candidateModel=manifest['model'],revision=manifest['revision'],candidateAdapter='none; zero-shot reference only',
             humanReview={name:'pending' for name in cases['requiredHumanReview']},samples=[])

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { root } from '../../packages/runtime/src/index.mjs';
 import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
 const glossary = JSON.parse(
-  readFileSync(path.join(root, 'config/interface-glossary.json'), 'utf8'),
+  readFileSync(path.join(root, 'config/locales/interface-glossary.json'), 'utf8'),
 );
 for (const [id, values] of Object.entries(glossary.locales)) {
   if (values.length !== glossary.keys.length) throw new Error('Invalid glossary width: ' + id);

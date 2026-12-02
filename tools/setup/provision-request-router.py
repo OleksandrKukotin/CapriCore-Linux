@@ -10,8 +10,8 @@ from pathlib import Path
 from integrations.model_download import download_verified
 
 ROOT = Path(__file__).resolve().parents[2]
-config = json.loads((ROOT / 'config/request-router.json').read_text(encoding='utf-8'))
-upstream = json.loads((ROOT / 'config/request-router-upstream.json').read_text(encoding='utf-8'))
+config = json.loads((ROOT / 'config/router/request-router.json').read_text(encoding='utf-8'))
+upstream = json.loads((ROOT / 'config/router/request-router-upstream.json').read_text(encoding='utf-8'))
 folder = (ROOT / config['modelDir']).resolve()
 if not folder.is_relative_to(ROOT / 'data/models/request-router'):
     raise ValueError('Router model must stay inside its own model directory')

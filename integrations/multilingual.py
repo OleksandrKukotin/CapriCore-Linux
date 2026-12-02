@@ -15,7 +15,7 @@ class MissingSpeechModel(ValueError):
 
 
 def verified_model(component):
-    spec = json.loads((ROOT / 'config/multilingual-runtime.json').read_text(encoding='utf-8'))[component]
+    spec = json.loads((ROOT / 'config/voice/multilingual-runtime.json').read_text(encoding='utf-8'))[component]
     folder = (ROOT / spec['directory']).resolve()
     if not folder.is_relative_to(ROOT / 'data/speech'):
         raise ValueError('Model path is outside the speech directory')

@@ -71,7 +71,7 @@ def main():
     parser.add_argument('--profile', choices=['auto', 'legacy', 'blackwell', 'amd'], default='auto')
     args = parser.parse_args()
     devices, warning = gpu_inventory()
-    spec = json.loads((ROOT / 'config/voice-runtime.json').read_text(encoding='utf-8'))
+    spec = json.loads((ROOT / 'config/voice/voice-runtime.json').read_text(encoding='utf-8'))
     profile = select_profile(devices, os.environ.get('CUDA_VISIBLE_DEVICES'), args.profile, spec['blackwellMinimumComputeMajor'])
     amd = []
     if profile == 'amd' or (profile == 'legacy' and not devices and args.profile == 'auto'):

@@ -14,7 +14,9 @@ export const COMMUNITY_LINKS = Object.freeze({
 
 export function loadCommunityLinks(root) {
   try {
-    const value = JSON.parse(readFileSync(path.join(root, 'config/community.json'), 'utf8'));
+    const value = JSON.parse(
+      readFileSync(path.join(root, 'config/content/community.json'), 'utf8'),
+    );
     if (!value || typeof value !== 'object' || Array.isArray(value)) return COMMUNITY_LINKS;
     const links = Object.fromEntries(
       Object.entries(COMMUNITY_LINKS).map(([id, fallback]) => [

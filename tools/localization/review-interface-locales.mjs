@@ -6,10 +6,12 @@ import { root, settings } from '../../packages/runtime/src/index.mjs';
 import { validateLocaleTranslation, protectedWords } from './interface-locale-validation.mjs';
 import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
 const directory = path.join(root, 'apps/desktop/locales');
-const config = JSON.parse(readFileSync(path.join(root, 'config/interface-locales.json'), 'utf8'));
+const config = JSON.parse(
+  readFileSync(path.join(root, 'config/locales/interface-locales.json'), 'utf8'),
+);
 const source = JSON.parse(readFileSync(path.join(directory, 'en.json'), 'utf8')).messages;
 const glossary = JSON.parse(
-  readFileSync(path.join(root, 'config/interface-glossary.json'), 'utf8'),
+  readFileSync(path.join(root, 'config/locales/interface-glossary.json'), 'utf8'),
 );
 const locked = new Set([...glossary.keys, 'Languages…']);
 const revision = createHash('sha256').update(JSON.stringify(source)).digest('hex');

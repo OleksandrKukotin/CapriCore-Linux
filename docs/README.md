@@ -4,11 +4,11 @@ These guides describe **CapriCore-Linux**, the Linux-only fork of CapriCore. Sta
 with the [project overview and Linux status](../README.md) and
 [installation from source](installation.md). What the removed Windows code did, and
 the Linux mechanism planned for each feature, is in
-[Windows heritage](../windows-heritage.md).
+[Windows heritage](windows-heritage.md).
 
 The upstream Windows docs were removed from this fork. Read them in git history
 with `git show ee17bfe:docs/<file>`; the ideas still worth building are in
-[legacy ideas](../legacy-ideas.md).
+[legacy ideas](legacy-ideas.md).
 
 ## Guides
 
@@ -23,9 +23,9 @@ with `git show ee17bfe:docs/<file>`; the ideas still worth building are in
 
 ## Plans and security
 
-- [Linux roadmap](../ROADMAP.md) and [legacy ideas](../legacy-ideas.md).
+- [Linux roadmap](../ROADMAP.md) and [legacy ideas](legacy-ideas.md).
 - [Security policy](../SECURITY.md) and the
-  [2026-11-27 security audit](../security-audit-2026-11-27.md).
+  [2026-11-27 security audit](security-audit-2026-11-27.md).
 - [Contribute through a fork and pull request](../CONTRIBUTING.md).
 - [Report a bug](https://github.com/OleksandrKukotin/CapriCore-Linux/issues/new/choose).
 

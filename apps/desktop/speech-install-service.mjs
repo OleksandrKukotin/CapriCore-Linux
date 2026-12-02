@@ -9,7 +9,7 @@ import {
   closeSync,
 } from 'node:fs';
 import path from 'node:path';
-import voiceDownload from '../../config/voice-model-download.json' with { type: 'json' };
+import voiceDownload from '../../config/voice/voice-model-download.json' with { type: 'json' };
 import {
   installSpeechComponents,
   speechComponentSelection,

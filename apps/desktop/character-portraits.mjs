@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import catalogue from '../../config/cyberpunk-portraits.json' with { type: 'json' };
+import catalogue from '../../config/content/cyberpunk-portraits.json' with { type: 'json' };
 
 // 208 comparisons of neighbouring luminance samples. Retain mean color to
 // distinguish otherwise similar outlines. No original pixels are stored here.

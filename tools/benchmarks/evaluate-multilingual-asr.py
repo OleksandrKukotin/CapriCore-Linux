@@ -41,7 +41,7 @@ def pcm(file):
         return np.frombuffer(source.readframes(source.getnframes()),dtype='<i2').astype(np.float32)/32768
 
 
-spec=json.loads((ROOT/'config/multilingual-candidates.json').read_text(encoding='utf-8'))['asr']
+spec=json.loads((ROOT/'config/voice/multilingual-candidates.json').read_text(encoding='utf-8'))['asr']
 folder=ROOT/spec['directory']
 paths={}
 for item in spec['files']:

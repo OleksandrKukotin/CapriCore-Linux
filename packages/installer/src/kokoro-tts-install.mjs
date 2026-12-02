@@ -4,7 +4,7 @@
 // there is nothing to unpack or execute: two verified files and a receipt.
 import { existsSync, lstatSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import upstream from '../../../config/kokoro-tts-upstream.json' with { type: 'json' };
+import upstream from '../../../config/voice/kokoro-tts-upstream.json' with { type: 'json' };
 import { writeJsonAtomic } from '../../runtime/src/atomic-json.mjs';
 import { operationLock } from '../../runtime/src/huggingface/artifacts.mjs';
 import { fetchArtifact } from './download.mjs';

@@ -110,7 +110,7 @@ export async function installSpeechComponents(
   let stage = 'checking';
   const report = (patch) => emit({ stage, ...patch });
   try {
-    const config = readJson(path.join(root, 'config/companion-asr.json'));
+    const config = readJson(path.join(root, 'config/asr/companion-asr.json'));
     const needVoice = selection.speech !== 'off' && !voiceReady(root, selection.speech);
     const needAsr =
       selection.recognition !== 'off' && !recognitionReady(root, selection.recognition, config);
@@ -162,7 +162,7 @@ export async function installSpeechComponents(
     if (needVoice) {
       await step('voice-pack', async () => {
         const settings = readJson(path.join(root, 'config/companion-voice.json'));
-        const expected = readJson(path.join(root, 'config/voice-upstream.json')).model;
+        const expected = readJson(path.join(root, 'config/voice/voice-upstream.json')).model;
         let folder = path.resolve(root, settings.profileDir);
         if (!folder.startsWith(root + path.sep))
           throw new Error('The voice profile must stay inside Capri.');
