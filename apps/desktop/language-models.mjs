@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { installedBreezeTts } from '../../packages/installer/src/breeze-tts-install.mjs';
-import { loadBreezeProfile } from './breeze-voice.mjs';
-import { ESPEAK_BACKEND, espeakExecutable } from './espeak-voice.mjs';
+import { loadBreezeProfile } from './main/voice/breeze-voice.mjs';
+import { ESPEAK_BACKEND, espeakExecutable } from './main/voice/espeak-voice.mjs';
 import { installedKokoroTts } from '../../packages/installer/src/kokoro-tts-install.mjs';
 import { isDeepStrictEqual } from 'node:util';
 import parakeet from '../../config/asr/asr-model-upstream.json' with { type: 'json' };
@@ -11,7 +11,7 @@ import candidates from '../../config/voice/multilingual-candidates.json' with { 
 import multilingual from '../../config/voice/multilingual-runtime.json' with { type: 'json' };
 import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
 import { venvSitePackages } from '../../packages/runtime/src/host/python.mjs';
-import { selectedVoiceModel, voicePython } from './voice-catalog-service.mjs';
+import { selectedVoiceModel, voicePython } from './main/voice/voice-catalog-service.mjs';
 import {
   readVoiceSettings,
   readTrainingSettings,

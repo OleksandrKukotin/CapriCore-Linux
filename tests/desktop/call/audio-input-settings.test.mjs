@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { AudioInputSettings } from '../../../apps/desktop/audio-input-settings.mjs';
+import { AudioInputSettings } from '../../../apps/desktop/main/voice/audio-input-settings.mjs';
 import { microphoneConstraints } from '../../../apps/desktop/renderer/microphone.mjs';
 
 const devices = [

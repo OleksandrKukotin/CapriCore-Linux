@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { wantsVoiceFollowUp } from '../../../apps/desktop/voice-follow-up.mjs';
+import { wantsVoiceFollowUp } from '../../../apps/desktop/main/voice/voice-follow-up.mjs';
 import { settingsBounds, settingsHelpBounds } from '../../../apps/desktop/main/settings-window.mjs';
 import {
   INITIATIVE_DEFAULTS,
@@ -18,7 +18,7 @@ import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
 import { TimeConversation } from '../../../apps/desktop/time-conversation.mjs';
 import { ReminderDelivery } from '../../../apps/desktop/reminder-delivery.mjs';
 import { speakReminder } from '../../../apps/desktop/reminder-playback.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { SleepService, visuallySleeping } from '../../../apps/desktop/sleep-service.mjs';
 import { ActionReplyFilter } from '../../../apps/desktop/action-replies.mjs';
 import { createIpcHandler, settingsVersion } from '../../../apps/desktop/main/ipc.mjs';

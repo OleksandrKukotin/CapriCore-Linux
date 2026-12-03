@@ -15,8 +15,11 @@ import {
   espeakExecutable,
   espeakPcm,
   runEspeak,
-} from '../../../apps/desktop/espeak-voice.mjs';
-import { voiceRuntimeKind, voiceRuntimes } from '../../../apps/desktop/voice-catalog-service.mjs';
+} from '../../../apps/desktop/main/voice/espeak-voice.mjs';
+import {
+  voiceRuntimeKind,
+  voiceRuntimes,
+} from '../../../apps/desktop/main/voice/voice-catalog-service.mjs';
 
 const VOICES = `Pty Language       Age/Gender VoiceName          File                 Other Languages
  5  cmn             --/M      Chinese_(Mandarin) sit/cmn              (zh-cmn 5)(zh 5)

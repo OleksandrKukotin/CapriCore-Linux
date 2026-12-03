@@ -5,8 +5,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
-import upstream from '../../config/voice/kokoro-tts-upstream.json' with { type: 'json' };
-import { installedKokoroTts } from '../../packages/installer/src/kokoro-tts-install.mjs';
+import upstream from '../../../../config/voice/kokoro-tts-upstream.json' with { type: 'json' };
+import { installedKokoroTts } from '../../../../packages/installer/src/kokoro-tts-install.mjs';
 import { espeakExecutable } from './espeak-voice.mjs';
 import { pauseAfter, phonemize, splitPhonemes, tokenize } from './kokoro-phonemes.mjs';
 

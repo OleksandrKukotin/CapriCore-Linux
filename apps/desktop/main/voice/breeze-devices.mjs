@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { modelDevice } from '../../packages/runtime/src/hardware/model-devices.mjs';
+import { modelDevice } from '../../../../packages/runtime/src/hardware/model-devices.mjs';
 
 const execute = promisify(execFile);
 

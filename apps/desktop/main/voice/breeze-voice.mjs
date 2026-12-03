@@ -5,15 +5,15 @@ import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { installedBreezeTts } from '../../packages/installer/src/breeze-tts-install.mjs';
+import { installedBreezeTts } from '../../../../packages/installer/src/breeze-tts-install.mjs';
 import {
   assertPrivatePath,
   writePrivateBytesAtomic,
-} from '../../packages/runtime/src/safe-file.mjs';
+} from '../../../../packages/runtime/src/safe-file.mjs';
 import {
   readModelDevices,
   voiceDevicePreference,
-} from '../../packages/runtime/src/model-device-settings.mjs';
+} from '../../../../packages/runtime/src/model-device-settings.mjs';
 import { breezeDeviceMatches, breezeEnvironment } from './breeze-devices.mjs';
 import { voiceApiPcm } from './external-tts.mjs';
 

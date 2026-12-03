@@ -7,12 +7,12 @@ import path from 'node:path';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
-import { ExternalTts, voiceApiPcm } from '../../../apps/desktop/external-tts.mjs';
+import { ExternalTts, voiceApiPcm } from '../../../apps/desktop/main/voice/external-tts.mjs';
 import {
   EXTERNAL_TTS_DEFAULTS,
   externalTtsSettings,
 } from '../../../apps/desktop/renderer/external-tts-settings.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { registerCompanionIpc } from '../../../apps/desktop/main/companion-ipc.mjs';
 
 const secret = 'fixture-voice-credential-12345';

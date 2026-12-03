@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createVoiceSkills } from '../../../apps/desktop/main/voice-skills.mjs';
+import { createVoiceSkills } from '../../../apps/desktop/main/voice/voice-skills.mjs';
 import { validateSpeechSettings } from '../../../apps/desktop/renderer/speech-settings.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 

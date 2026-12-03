@@ -7,7 +7,7 @@ import {
   PlainTextStream,
 } from '../../packages/runtime/src/text.mjs';
 import { ChatService } from '../../apps/desktop/chat-service.mjs';
-import { VoiceService } from '../../apps/desktop/voice-service.mjs';
+import { VoiceService } from '../../apps/desktop/main/voice/voice-service.mjs';
 import { TranscriptStore } from '../../apps/desktop/storage.mjs';
 import { mkdtempSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';

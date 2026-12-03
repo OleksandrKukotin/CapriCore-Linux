@@ -6,25 +6,25 @@ import {
   readJson,
   diskFree,
   assertDiskSpace,
-} from '../../packages/installer/src/policy.mjs';
-import { installationLock } from '../../packages/installer/src/lock.mjs';
-import { processStartedAt } from '../../packages/runtime/src/host/processes.mjs';
+} from '../../../../packages/installer/src/policy.mjs';
+import { installationLock } from '../../../../packages/installer/src/lock.mjs';
+import { processStartedAt } from '../../../../packages/runtime/src/host/processes.mjs';
 import {
   readVoiceSettings,
   readTrainingSettings,
-} from '../../packages/runtime/src/voice-settings.mjs';
-import { writeJsonAtomic } from './storage.mjs';
-import builtinCatalog from '../../config/voice/tts-catalog.json' with { type: 'json' };
-import languages from '../shared/languages.json' with { type: 'json' };
-import { privateLogRecord } from '../../packages/runtime/src/privacy-log.mjs';
-import { isPlatformUnavailable } from '../../packages/runtime/src/host/platform.mjs';
-import { writePrivateBytesAtomic } from '../../packages/runtime/src/safe-file.mjs';
-import { voiceRuntimeEnvironment } from '../../integrations/voice_runtime/environment.mjs';
+} from '../../../../packages/runtime/src/voice-settings.mjs';
+import { writeJsonAtomic } from '../../storage.mjs';
+import builtinCatalog from '../../../../config/voice/tts-catalog.json' with { type: 'json' };
+import languages from '../../../shared/languages.json' with { type: 'json' };
+import { privateLogRecord } from '../../../../packages/runtime/src/privacy-log.mjs';
+import { isPlatformUnavailable } from '../../../../packages/runtime/src/host/platform.mjs';
+import { writePrivateBytesAtomic } from '../../../../packages/runtime/src/safe-file.mjs';
+import { voiceRuntimeEnvironment } from '../../../../integrations/voice_runtime/environment.mjs';
 import {
   breezeSupported,
   installBreezeTts,
   installedBreezeTts,
-} from '../../packages/installer/src/breeze-tts-install.mjs';
+} from '../../../../packages/installer/src/breeze-tts-install.mjs';
 import {
   BREEZE_PROFILE_ERROR,
   loadBreezeProfile,
@@ -36,7 +36,7 @@ import { KOKORO_BACKEND } from './kokoro-voice.mjs';
 import {
   installKokoroTts,
   installedKokoroTts,
-} from '../../packages/installer/src/kokoro-tts-install.mjs';
+} from '../../../../packages/installer/src/kokoro-tts-install.mjs';
 
 const voiceDefaults = {
   en: 'chatterbox-turbo',

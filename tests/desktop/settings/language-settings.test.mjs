@@ -12,7 +12,7 @@ import {
   conversationInstruction,
   VOICE_PREVIEWS,
 } from '../../../apps/desktop/language-context.mjs';
-import { SentenceBuffer, VoiceService } from '../../../apps/desktop/voice-service.mjs';
+import { SentenceBuffer, VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 import {
   sentenceSubtitleCues,

@@ -1,4 +1,4 @@
-import { findWakePhrase } from './wake-phrase.mjs';
+import { findWakePhrase } from './main/voice/wake-phrase.mjs';
 
 /** Deliberate commands only; questions, quotations and negations stay ordinary conversation. */
 export function isClipCommand(value) {

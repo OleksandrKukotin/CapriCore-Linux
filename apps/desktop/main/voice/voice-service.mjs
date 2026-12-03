@@ -2,15 +2,15 @@ import { setTimeout as delay } from 'node:timers/promises';
 import {
   currentResponseTiming,
   markResponseTiming,
-} from '../../packages/runtime/src/response-timing.mjs';
+} from '../../../../packages/runtime/src/response-timing.mjs';
 
 import {
   SentenceBuffer,
   MAX_SPEECH_SENTENCE,
   speechLanguageMismatch,
-} from './renderer/speech-text.mjs';
-import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
-export { SentenceBuffer, spokenText, MAX_SPEECH_SENTENCE } from './renderer/speech-text.mjs';
+} from '../../renderer/speech-text.mjs';
+import { LANGUAGE_PACKS } from '../../renderer/language-settings.mjs';
+export { SentenceBuffer, spokenText, MAX_SPEECH_SENTENCE } from '../../renderer/speech-text.mjs';
 
 const VOICE_LANGUAGE_MISMATCH = 'CAPRI_VOICE_LANGUAGE_MISMATCH';
 const VOICE_SPEECH_LIMIT = 'CAPRI_VOICE_SPEECH_LIMIT';

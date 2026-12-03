@@ -4,8 +4,8 @@ import {
   speechSettingsSkill,
   voiceCallsSkill,
   voiceOutputSkill,
-} from '../../../packages/skills/src/voice.mjs';
-import { callAudioCommand } from './call-audio.mjs';
+} from '../../../../packages/skills/src/voice.mjs';
+import { callAudioCommand } from '../call-audio.mjs';
 
 /** The host owns audio, device grants and live call routing. */
 export function createVoiceSkills(

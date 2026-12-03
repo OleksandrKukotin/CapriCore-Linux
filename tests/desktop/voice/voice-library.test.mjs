@@ -12,8 +12,8 @@ import {
   voiceDataPath,
   voiceBackendChanged,
   voiceRuntimeKind,
-} from '../../../apps/desktop/voice-catalog-service.mjs';
-import { VoiceTrainingService } from '../../../apps/desktop/voice-training-service.mjs';
+} from '../../../apps/desktop/main/voice/voice-catalog-service.mjs';
+import { VoiceTrainingService } from '../../../apps/desktop/main/voice/voice-training-service.mjs';
 import { speechModelsInstalled } from '../../../apps/desktop/language-models.mjs';
 import {
   readVoiceSettings,

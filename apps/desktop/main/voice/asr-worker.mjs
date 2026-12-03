@@ -1,9 +1,9 @@
-import { inheritedEnvironment } from '../../packages/runtime/src/host/python.mjs';
+import { inheritedEnvironment } from '../../../../packages/runtime/src/host/python.mjs';
 import { EventEmitter } from 'node:events';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
+import { LANGUAGE_PACKS } from '../../renderer/language-settings.mjs';
 
 const reportedStartupCodes = new Set([
   'ASR_START_DEPENDENCIES',

@@ -48,7 +48,7 @@ busy.
 The model stays in memory while Kokoro is the selected voice: about 300 MB, rising to about 400 MB while it speaks.
 Choosing another voice, **Quit and unload models**, or quitting Capri frees it.
 
-How text becomes speech, in `apps/desktop/kokoro-phonemes.mjs` and
+How text becomes speech, in `apps/desktop/main/voice/kokoro-phonemes.mjs` and
 `kokoro-voice.mjs`: eSpeak NG turns the text into IPA phonemes the way the
 Python `kokoro-onnx` package does, punctuation included. Those phonemes map to
 token ids, and the model renders them with the voice's style for that length.
@@ -76,7 +76,7 @@ Norwegian `nb`, Brazilian Portuguese `pt-br`, French `fr-fr`; the others use
 eSpeak's voice of the same code.
 
 Capri speaks with eSpeak's female `f5` variant. The adapter lives in
-`apps/desktop/espeak-voice.mjs`. Each line is sent to `espeak-ng` through
+`apps/desktop/main/voice/espeak-voice.mjs`. Each line is sent to `espeak-ng` through
 standard input, so spoken text never appears in the process list. Its 22.05 kHz
 output is resampled to the 24 kHz PCM the player expects. Lines are limited to
 1,200 characters and 45 seconds of audio, the same limits as the other voices.

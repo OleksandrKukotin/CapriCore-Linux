@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { ASRWorker } from '../../../apps/desktop/asr-worker.mjs';
+import { ASRWorker } from '../../../apps/desktop/main/voice/asr-worker.mjs';
 import { recognitionModelsInstalled } from '../../../apps/desktop/language-models.mjs';
 import settings from '../../../config/asr/companion-asr.json' with { type: 'json' };
 import candidates from '../../../config/voice/multilingual-candidates.json' with { type: 'json' };

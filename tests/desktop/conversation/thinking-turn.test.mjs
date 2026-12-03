@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { ChatService, validateInput } from '../../../apps/desktop/chat-service.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { VisualService } from '../../../apps/desktop/visual-service.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 import {

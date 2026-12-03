@@ -11,9 +11,9 @@ import {
   resolveModelDevice,
 } from '../../packages/runtime/src/hardware/model-devices.mjs';
 import { probeHardware } from '../../packages/runtime/src/hardware/probe.mjs';
-import { selectedVoiceModel, voiceRuntimes } from './voice-catalog-service.mjs';
+import { selectedVoiceModel, voiceRuntimes } from './main/voice/voice-catalog-service.mjs';
 import { installedBreezeTts } from '../../packages/installer/src/breeze-tts-install.mjs';
-import { probeBreezeDevices } from './breeze-devices.mjs';
+import { probeBreezeDevices } from './main/voice/breeze-devices.mjs';
 import { createHash } from 'node:crypto';
 
 const basic = () => [

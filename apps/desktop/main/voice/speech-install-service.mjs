@@ -9,15 +9,15 @@ import {
   closeSync,
 } from 'node:fs';
 import path from 'node:path';
-import voiceDownload from '../../config/voice/voice-model-download.json' with { type: 'json' };
+import voiceDownload from '../../../../config/voice/voice-model-download.json' with { type: 'json' };
 import {
   installSpeechComponents,
   speechComponentSelection,
   SPEECH_GPU_UNSUPPORTED,
-} from '../../packages/installer/src/speech-components.mjs';
-import { noLinks, readJson } from '../../packages/installer/src/policy.mjs';
-import { writeJsonAtomic } from './storage.mjs';
-import { privateLogRecord } from '../../packages/runtime/src/privacy-log.mjs';
+} from '../../../../packages/installer/src/speech-components.mjs';
+import { noLinks, readJson } from '../../../../packages/installer/src/policy.mjs';
+import { writeJsonAtomic } from '../../storage.mjs';
+import { privateLogRecord } from '../../../../packages/runtime/src/privacy-log.mjs';
 
 /** Owns the installation lifetime; the renderer may close and reconnect without losing progress. */
 export class SpeechInstallService {

@@ -18,7 +18,7 @@ import {
   speechPackAsset,
   SPEECH_GPU_UNSUPPORTED,
 } from '../../packages/installer/src/speech-components.mjs';
-import { SpeechInstallService } from '../../apps/desktop/speech-install-service.mjs';
+import { SpeechInstallService } from '../../apps/desktop/main/voice/speech-install-service.mjs';
 import { cacheBundledVoicePack } from '../../packages/installer/src/voice-pack.mjs';
 import { listReleases } from '../../packages/installer/src/github-releases.mjs';
 import { downloadUpdate } from '../../packages/installer/src/release-download.mjs';

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { findWakePhrase, WakePhraseGate } from './wake-phrase.mjs';
-import { MAX_SPEECH_SENTENCE } from './renderer/speech-text.mjs';
-import { validateSpeechSettings, SPEECH_DEFAULTS } from './renderer/speech-settings.mjs';
-import { LANGUAGE_PACKS } from './renderer/language-settings.mjs';
+import { MAX_SPEECH_SENTENCE } from '../../renderer/speech-text.mjs';
+import { validateSpeechSettings, SPEECH_DEFAULTS } from '../../renderer/speech-settings.mjs';
+import { LANGUAGE_PACKS } from '../../renderer/language-settings.mjs';
 import { asrStartupStage } from './asr-worker.mjs';
 
 const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];

@@ -13,11 +13,11 @@ import { reasoningSkill } from '../../packages/skills/src/reasoning/index.mjs';
 import { webSearchSkill } from '../../packages/skills/src/web-search/index.mjs';
 import { createMediaSkills } from './main/media-skills.mjs';
 import { createConversationSkills, createOwnerMemory } from './main/conversation-skills.mjs';
-import { createVoiceSkills } from './main/voice-skills.mjs';
+import { createVoiceSkills } from './main/voice/voice-skills.mjs';
 import { SkillSettings } from './main/skill-settings.mjs';
 import { skillPreferences } from '../../packages/skills/src/settings-catalog.mjs';
 import { ACTION_SKILLS } from '../../packages/skills/src/action-tools.mjs';
-import { ExternalTts } from './external-tts.mjs';
+import { ExternalTts } from './main/voice/external-tts.mjs';
 import { ChatGPTPlanAuth, CHATGPT_RESOURCE } from './chatgpt-plan-auth.mjs';
 import { chatGPTCompletion } from './chatgpt-plan-completions.mjs';
 import { DesktopAiDiscovery } from './desktop-ai-discovery.mjs';
@@ -54,7 +54,7 @@ import {
   acknowledgeResponsePaint,
 } from '../../packages/runtime/src/response-timing.mjs';
 import { timingFetch } from '../../packages/runtime/src/response-probe.mjs';
-import { wantsVoiceFollowUp } from './voice-follow-up.mjs';
+import { wantsVoiceFollowUp } from './main/voice/voice-follow-up.mjs';
 import { handsFreeReply } from './lemonade-dialogue.mjs';
 import { screenFormState } from './main/screen-form-state.mjs';
 import { localizedDialog } from './main/localized-dialog.mjs';
@@ -109,7 +109,7 @@ import { crashReporter } from './main/crash-report.mjs';
 import { UpdateService } from './update-service.mjs';
 import { credentialStorage } from './credential-storage.mjs';
 import { installSpeechComponents } from '../../packages/installer/src/speech-components.mjs';
-import { SpeechInstallService } from './speech-install-service.mjs';
+import { SpeechInstallService } from './main/voice/speech-install-service.mjs';
 import { ModelService } from './model-service.mjs';
 import {
   HuggingFaceHub,
@@ -122,17 +122,22 @@ import {
   selectedVoiceModel,
   VoiceCatalogService,
   voiceBackendChanged,
-} from './voice-catalog-service.mjs';
-import { BREEZE_LICENSE_URL, BreezeVoice } from './breeze-voice.mjs';
-import { ESPEAK_BACKEND, ESPEAK_MISSING, EspeakVoice, espeakExecutable } from './espeak-voice.mjs';
+} from './main/voice/voice-catalog-service.mjs';
+import { BREEZE_LICENSE_URL, BreezeVoice } from './main/voice/breeze-voice.mjs';
+import {
+  ESPEAK_BACKEND,
+  ESPEAK_MISSING,
+  EspeakVoice,
+  espeakExecutable,
+} from './main/voice/espeak-voice.mjs';
 import {
   KOKORO_BACKEND,
   KOKORO_MISSING,
   KOKORO_NEEDS_ESPEAK,
   KokoroVoice,
-} from './kokoro-voice.mjs';
+} from './main/voice/kokoro-voice.mjs';
 import { ModelDeviceService } from './model-device-service.mjs';
-import { VoiceTrainingService } from './voice-training-service.mjs';
+import { VoiceTrainingService } from './main/voice/voice-training-service.mjs';
 import { ApplicationService } from '../../integrations/desktop-actions/service.mjs';
 import {
   saveModelProfile,
@@ -157,7 +162,7 @@ import {
   resourceMonitorNeedsProcessLoad,
 } from './renderer/resource-metrics.mjs';
 import { ContextSampler } from './context-usage.mjs';
-import { MutedVoiceResidency } from './voice-residency.mjs';
+import { MutedVoiceResidency } from './main/voice/voice-residency.mjs';
 import { ensureLanguageModelReady } from '../../packages/runtime/src/providers/model-residency.mjs';
 import { localRunnerOptions } from '../../packages/runtime/src/providers/runner-policy.mjs';
 import { conversationBudget } from './conversation-budget.mjs';
@@ -249,11 +254,11 @@ import {
   FULL_AVATAR_LAYOUT,
   validateAvatarLayout,
 } from './avatar-layout.mjs';
-import { VoiceService } from './voice-service.mjs';
+import { VoiceService } from './main/voice/voice-service.mjs';
 import { speechLanguageMismatch } from './renderer/speech-text.mjs';
-import { ASRWorker } from './asr-worker.mjs';
-import { MicrophoneService, audioPermission } from './microphone-service.mjs';
-import { AudioInputSettings } from './audio-input-settings.mjs';
+import { ASRWorker } from './main/voice/asr-worker.mjs';
+import { MicrophoneService, audioPermission } from './main/voice/microphone-service.mjs';
+import { AudioInputSettings } from './main/voice/audio-input-settings.mjs';
 import {
   AUDIO_ROUTING_DEFAULTS,
   audioRouteRequest,

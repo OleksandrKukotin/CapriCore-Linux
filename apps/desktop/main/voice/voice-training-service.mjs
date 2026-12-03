@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { inheritedEnvironment } from '../../packages/runtime/src/host/python.mjs';
+import { inheritedEnvironment } from '../../../../packages/runtime/src/host/python.mjs';
 import { execFile, spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -14,14 +14,14 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { readJson, noLinks } from '../../packages/installer/src/policy.mjs';
-import { voiceRuntimeEnvironment } from '../../integrations/voice_runtime/environment.mjs';
-import { writeJsonAtomic } from './storage.mjs';
+import { readJson, noLinks } from '../../../../packages/installer/src/policy.mjs';
+import { voiceRuntimeEnvironment } from '../../../../integrations/voice_runtime/environment.mjs';
+import { writeJsonAtomic } from '../../storage.mjs';
 import { voiceDataPath, readVoiceSelections } from './voice-catalog-service.mjs';
 import {
   readTrainingSettings,
   voiceOverridePath,
-} from '../../packages/runtime/src/voice-settings.mjs';
+} from '../../../../packages/runtime/src/voice-settings.mjs';
 
 const stages = new Set([
   'checking',

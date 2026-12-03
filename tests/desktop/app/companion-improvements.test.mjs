@@ -24,11 +24,11 @@ import {
 import { clearSavedMemory } from '../../../apps/desktop/memory-controls.mjs';
 import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
 import { AvatarStreamParser, avatarInstructions } from '../../../apps/desktop/avatar-protocol.mjs';
-import { WakePhraseGate } from '../../../apps/desktop/wake-phrase.mjs';
+import { WakePhraseGate } from '../../../apps/desktop/main/voice/wake-phrase.mjs';
 import { fetchArtifact } from '../../../packages/installer/src/download.mjs';
 import { StartupProgress, coreStartupFailure } from '../../../apps/desktop/startup-progress.mjs';
 import { StartupPanel } from '../../../apps/desktop/renderer/startup-panel.mjs';
-import { MicrophoneService } from '../../../apps/desktop/microphone-service.mjs';
+import { MicrophoneService } from '../../../apps/desktop/main/voice/microphone-service.mjs';
 import { EventEmitter } from 'node:events';
 import { pullModel } from '../../../packages/runtime/src/providers/pull-model.mjs';
 

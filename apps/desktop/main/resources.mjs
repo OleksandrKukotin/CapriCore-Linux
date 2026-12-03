@@ -185,7 +185,7 @@ export function createDesktopResources({
   for (const name of [
     'clip-command.mjs',
     'credits-epithets.mjs',
-    'wake-phrase.mjs',
+    'main/voice/wake-phrase.mjs',
     'avatar-layout.mjs',
     'avatar-body-regions.mjs',
     'avatar-grip-rig.mjs',
