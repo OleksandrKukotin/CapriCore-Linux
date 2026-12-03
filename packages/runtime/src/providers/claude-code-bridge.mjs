@@ -209,6 +209,10 @@ export function runClaude({
       finish(requestError(`Claude Code failed: ${reason.slice(0, 500)}`, 502));
     });
     signal?.addEventListener('abort', abort, { once: true });
+    // A CLI that exits or is killed before reading the whole prompt breaks the
+    // pipe (EPIPE). Unhandled, that error would crash the bridge; the close
+    // handler already reports why the request failed.
+    child.stdin.on('error', () => {});
     child.stdin.end(
       images.length
         ? JSON.stringify({
