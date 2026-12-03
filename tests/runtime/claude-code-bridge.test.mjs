@@ -132,6 +132,15 @@ test('a CLI error result or a crash is reported, and abort kills the process', a
   assert.equal(held.calls[0].child.killed, 'SIGTERM');
 });
 
+test('a CLI that exits before reading the prompt fails the request, not the bridge', async () => {
+  // A real process: a fake stdin can never raise EPIPE. Node exits at once on
+  // the unknown --tools flag, so a prompt larger than the pipe buffer is cut off.
+  await assert.rejects(
+    runClaude({ claude: process.execPath, prompt: 'x'.repeat(4 * 1024 * 1024) }),
+    { status: 502, message: /Claude Code failed/ },
+  );
+});
+
 async function withBridge(options, task) {
   const bridge = createClaudeCodeBridge({
     claude: '/bin/claude',
