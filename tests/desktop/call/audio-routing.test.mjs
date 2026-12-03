@@ -5,7 +5,7 @@ import {
   AUDIO_ROUTING_DEFAULTS,
   audioRouteRequest,
   audioRoutingPreferences,
-} from '../../../apps/desktop/audio-routing.mjs';
+} from '../../../apps/desktop/main/call/audio-routing.mjs';
 
 test('a first audio preference stores an endpoint ID independently of its display label', () => {
   const value = structuredClone(AUDIO_ROUTING_DEFAULTS);

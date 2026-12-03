@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import {
   repeatedPhrasing,
   dialogueStyleInstruction,
-} from '../../../apps/desktop/dialogue-style.mjs';
+} from '../../../apps/desktop/main/conversation/dialogue-style.mjs';
 import { generationParams } from '../../../packages/runtime/src/index.mjs';
 
 const reply = (text) => ({ role: 'assistant', text, status: 'complete' });

@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
 import { shadeBounds } from '../../../apps/desktop/renderer/dimming-settings.mjs';
 import { publishLaunchReceipt } from '../../../packages/runtime/src/host/launch-receipt.mjs';
-import { observationOptions } from '../../../apps/desktop/screen-observation.mjs';
+import { observationOptions } from '../../../apps/desktop/main/screen/screen-observation.mjs';
 import {
   validateLanguages,
   LANGUAGE_DEFAULTS,

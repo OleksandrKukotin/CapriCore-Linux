@@ -5,7 +5,7 @@ import test from 'node:test';
 import {
   settingsAvatarWindowId,
   watchAvatarSettingsWindow,
-} from '../../../apps/desktop/main/avatar-settings-window.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-settings-window.mjs';
 
 const url = 'capri://desktop/settings.html';
 const record = { windowId: '123456', processId: '4321' };

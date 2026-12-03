@@ -6,12 +6,12 @@ import {
   resolveLanguages,
   validateLanguages,
 } from '../../../apps/desktop/renderer/language-settings.mjs';
-import { uiText } from '../../../apps/desktop/interface-translations.mjs';
+import { uiText } from '../../../apps/desktop/main/app/interface-translations.mjs';
 import ukrainian from '../../../apps/desktop/locales/uk.json' with { type: 'json' };
 import {
   conversationInstruction,
   VOICE_PREVIEWS,
-} from '../../../apps/desktop/language-context.mjs';
+} from '../../../apps/desktop/main/conversation/language-context.mjs';
 import { SentenceBuffer, VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 import {

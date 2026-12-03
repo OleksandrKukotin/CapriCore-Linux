@@ -5,7 +5,7 @@ import {
   desktopAvatarCommand,
   isSettingsWindowTitle,
   randomAvatarDestination,
-} from '../../../apps/desktop/desktop-avatar-commands.mjs';
+} from '../../../apps/desktop/main/avatar/desktop-avatar-commands.mjs';
 
 test('spoken return and window seat commands are recognized without matching questions or quotes', () => {
   for (const text of ['Please return to your frame.', 'Capri, go back into your window.'])

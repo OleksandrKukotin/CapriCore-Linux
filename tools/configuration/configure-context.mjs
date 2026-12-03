@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { root, runtime, settings } from '../../packages/runtime/src/index.mjs';
 import { applyLocalContextPolicy } from '../../packages/runtime/src/config/context-policy.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 
 const rt = runtime(),
   config = JSON.parse(readFileSync(rt.configPath, 'utf8'));

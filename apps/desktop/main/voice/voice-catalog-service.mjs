@@ -13,7 +13,7 @@ import {
   readVoiceSettings,
   readTrainingSettings,
 } from '../../../../packages/runtime/src/voice-settings.mjs';
-import { writeJsonAtomic } from '../../storage.mjs';
+import { writeJsonAtomic } from '../app/storage.mjs';
 import builtinCatalog from '../../../../config/voice/tts-catalog.json' with { type: 'json' };
 import languages from '../../../shared/languages.json' with { type: 'json' };
 import { privateLogRecord } from '../../../../packages/runtime/src/privacy-log.mjs';

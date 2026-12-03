@@ -17,7 +17,7 @@ import {
   IMPORTED_CHAT_ERROR,
   verifyImportedChat,
 } from '../../packages/runtime/src/providers/model-residency.mjs';
-import { ModelService } from '../../apps/desktop/model-service.mjs';
+import { ModelService } from '../../apps/desktop/main/models/model-service.mjs';
 
 const config = JSON.parse(readFileSync(path.join(root, 'config/core.json'), 'utf8'));
 const profile = {

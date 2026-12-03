@@ -2,7 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { runtime, root, settings, generationParams } from '../../packages/runtime/src/index.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 
 const rt = runtime();
 const config = JSON.parse(readFileSync(rt.configPath, 'utf8'));

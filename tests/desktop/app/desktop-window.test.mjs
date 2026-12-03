@@ -6,7 +6,7 @@ import {
   spriteHit,
   validateRegions,
   visibleWindowBounds,
-} from '../../../apps/desktop/geometry.mjs';
+} from '../../../apps/desktop/main/app/geometry.mjs';
 
 test('corner placement respects the taskbar, negative monitor coordinates and missing monitors', () => {
   const area = { x: -1920, y: 0, width: 1920, height: 1040 },

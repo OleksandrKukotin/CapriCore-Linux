@@ -39,8 +39,12 @@ import { SpeechPanel } from './speech-panel.mjs';
 import { dimmingFeatherWidth, validateDimming, shadeBounds } from './dimming-settings.mjs';
 import { DimmingMask } from './dimming-mask.mjs';
 import { OverflowTicker } from './overflow-ticker.mjs';
-import { isClipCommand } from './clip-command.mjs';
-import { avatarTapsSleeping, isSleepCommand, visuallySleeping } from './sleep-service.mjs';
+import { isClipCommand } from '../main/screen/clip-command.mjs';
+import {
+  avatarTapsSleeping,
+  isSleepCommand,
+  visuallySleeping,
+} from '../main/app/sleep-service.mjs';
 import { WakeFeedback, playScreenshotShutter } from './wake-feedback.mjs';
 import { PresenceModel, SIGNAL_STATES } from './presence-model.mjs';
 import { SignalFX } from './signal-fx.mjs';
@@ -68,7 +72,7 @@ import {
   moveAvatar,
   zoomAvatar,
   validateAvatarLayout,
-} from './avatar-layout.mjs';
+} from '../main/avatar/avatar-layout.mjs';
 
 const api = window.capri;
 const headpat = new AvatarHeadpat(document.getElementById('avatar-viewport'), () =>
@@ -447,7 +451,7 @@ let avatarDetachPhase = 'attached';
 let windowFootprint;
 let lastPointer = null;
 // Main reads where the pointer entered this window after a drag on Wayland,
-// which is how it learns the window's position there (main/window-origin.mjs).
+// which is how it learns the window's position there (main/app/window-origin.mjs).
 for (const type of ['pointerover', 'pointermove'])
   addEventListener(
     type,

@@ -12,7 +12,7 @@ import {
 } from '../../packages/installer/src/github-releases.mjs';
 import { REPOSITORY } from '../../packages/installer/src/releases.mjs';
 import { downloadUpdate } from '../../packages/installer/src/release-download.mjs';
-import { UpdateService } from '../../apps/desktop/update-service.mjs';
+import { UpdateService } from '../../apps/desktop/main/app/update-service.mjs';
 
 const api = `https://api.github.com/repos/${REPOSITORY}/releases`;
 const token = 'synthetic-optional-credential';

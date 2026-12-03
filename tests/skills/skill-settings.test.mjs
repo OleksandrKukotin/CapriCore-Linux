@@ -9,7 +9,7 @@ import {
   showComposerSkill,
   skillPreferences,
 } from '../../packages/skills/src/settings-catalog.mjs';
-import { SkillSettings } from '../../apps/desktop/main/skill-settings.mjs';
+import { SkillSettings } from '../../apps/desktop/main/app/skill-settings.mjs';
 import {
   SETTINGS_GROUPS,
   settingsSection,

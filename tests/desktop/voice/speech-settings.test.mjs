@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { Preferences } from '../../../apps/desktop/preferences.mjs';
+import { Preferences } from '../../../apps/desktop/main/app/preferences.mjs';
 import {
   SPEECH_DEFAULTS,
   validateSpeechSettings,

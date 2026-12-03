@@ -10,12 +10,12 @@ import {
   CAMERA_RUNTIME_FOLDER,
   CALL_CAMERA_FILES,
   CAMERA_LICENSE_FILE,
-} from '../../../apps/desktop/call-camera-protocol.mjs';
-import { CallCamera } from '../../../apps/desktop/main/call-camera.mjs';
+} from '../../../apps/desktop/main/call/call-camera-protocol.mjs';
+import { CallCamera } from '../../../apps/desktop/main/call/call-camera.mjs';
 import {
   CAMERA_BUNDLES_FOLDER,
   readCameraBundleReceipt,
-} from '../../../apps/desktop/main/camera-bundle.mjs';
+} from '../../../apps/desktop/main/call/camera-bundle.mjs';
 import { cameraI420 } from '../../../apps/desktop/renderer/call-camera-frame.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';
 

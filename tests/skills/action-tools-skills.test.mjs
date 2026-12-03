@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CompanionActions } from '../../apps/desktop/companion-actions.mjs';
+import { CompanionActions } from '../../apps/desktop/main/conversation/companion-actions.mjs';
 import { CapriCore } from '../../packages/core/src/index.mjs';
 import {
   ACTION_SKILLS,

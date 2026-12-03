@@ -4,14 +4,14 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { WebSearch } from '../../../apps/desktop/web-search.mjs';
+import { WebSearch } from '../../../apps/desktop/main/web/web-search.mjs';
 import {
   automaticFactCandidate,
   changeOwnerFact,
   listOwnerFacts,
   saveOwnerFact,
-} from '../../../apps/desktop/owner-notes.mjs';
-import { ScreenObservation } from '../../../apps/desktop/screen-observation.mjs';
+} from '../../../apps/desktop/main/memory/owner-notes.mjs';
+import { ScreenObservation } from '../../../apps/desktop/main/screen/screen-observation.mjs';
 import { SAMPLE_BYTES } from '../../../apps/desktop/renderer/screen-change.mjs';
 import {
   showComposerSkill,

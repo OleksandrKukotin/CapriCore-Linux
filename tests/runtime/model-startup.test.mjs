@@ -10,7 +10,7 @@ import {
   consumeMicrophoneRestart,
   saveMicrophoneRestart,
   startModelServices,
-} from '../../apps/desktop/model-startup.mjs';
+} from '../../apps/desktop/main/models/model-startup.mjs';
 
 test('first-launch warmup defaults on and an explicit opt-out is consumed once', (t) => {
   const state = mkdtempSync(path.join(tmpdir(), 'capri-first-launch-'));

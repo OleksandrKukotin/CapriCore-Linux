@@ -328,7 +328,7 @@ recording is not possible on Wayland without a portal; plan for that.
 (`PrintWindow(PW_CLIENTONLY | PW_RENDERFULLCONTENT)` for Chromium windows).
 
 **Linux:** `grim` / `wlr-screencopy` on wlroots, the ScreenCast portal
-elsewhere. Done for wlroots in `apps/desktop/screen-frame-worker.mjs`: every
+elsewhere. Done for wlroots in `apps/desktop/main/screen/screen-frame-worker.mjs`: every
 Linux capture samples monitors in the main process. Chromium's
 `desktopCapturer` is not used there, because under XWayland it shows Wayland
 windows as black and on native Wayland each request opens the portal picker.
@@ -341,7 +341,7 @@ built by `tools/release/build-camera.mjs`.
 
 **Linux:** `v4l2loopback` kernel module (`modprobe v4l2loopback
 card_label="Capri" exclusive_caps=1`), then write frames to `/dev/videoN`; or a
-PipeWire video source node. The JS protocol `apps/desktop/call-camera-protocol.mjs`
+PipeWire video source node. The JS protocol `apps/desktop/main/call/call-camera-protocol.mjs`
 is platform-neutral and kept.
 
 ## Installer, updater, uninstaller — P1

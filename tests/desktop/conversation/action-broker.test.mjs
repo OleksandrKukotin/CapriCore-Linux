@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { request } from 'node:http';
-import { ActionBroker, ActionApprovals } from '../../../apps/desktop/action-broker.mjs';
+import {
+  ActionBroker,
+  ActionApprovals,
+} from '../../../apps/desktop/main/conversation/action-broker.mjs';
 const parent = path.resolve('.runtime/action-unit');
 mkdirSync(parent, { recursive: true });
 test('local broker requires its secret, exact host and non-browser origin', async () => {

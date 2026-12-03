@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { root } from '../../packages/runtime/src/index.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 const glossary = JSON.parse(
   readFileSync(path.join(root, 'config/locales/interface-glossary.json'), 'utf8'),
 );

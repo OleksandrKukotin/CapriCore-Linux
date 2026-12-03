@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { crashReporter } from '../../../apps/desktop/main/crash-report.mjs';
+import { crashReporter } from '../../../apps/desktop/main/app/crash-report.mjs';
 
 test('a renderer crash reveals the logs once and asks before exporting', async () => {
   const actions = [];

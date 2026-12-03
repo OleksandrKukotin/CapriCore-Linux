@@ -8,16 +8,16 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { cpSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { SettingsWindow } from '../../../apps/desktop/main/settings-window.mjs';
+import { SettingsWindow } from '../../../apps/desktop/main/app/settings-window.mjs';
 import {
   INITIATIVE_DEFAULTS,
   validateInitiative,
   initiativeLimit,
-} from '../../../apps/desktop/initiative-settings.mjs';
-import { observationText } from '../../../apps/desktop/screen-observation.mjs';
-import { InitiativePolicy } from '../../../apps/desktop/initiative-policy.mjs';
-import { CompanionActions } from '../../../apps/desktop/companion-actions.mjs';
-import { ActionApprovals } from '../../../apps/desktop/action-broker.mjs';
+} from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
+import { observationText } from '../../../apps/desktop/main/screen/screen-observation.mjs';
+import { InitiativePolicy } from '../../../apps/desktop/main/initiative/initiative-policy.mjs';
+import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
+import { ActionApprovals } from '../../../apps/desktop/main/conversation/action-broker.mjs';
 
 test('screen permission waits for real confirmation and opens only the picker once', async () => {
   let opened = 0;

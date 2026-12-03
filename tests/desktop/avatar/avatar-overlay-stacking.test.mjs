@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import test from 'node:test';
-import { AvatarDetach } from '../../../apps/desktop/main/avatar-detach.mjs';
+import { AvatarDetach } from '../../../apps/desktop/main/avatar/avatar-detach.mjs';
 
 class Overlay extends EventEmitter {
   constructor(options) {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ScreenCapturePolicy } from '../../../apps/desktop/screen-capture-policy.mjs';
+import { ScreenCapturePolicy } from '../../../apps/desktop/main/screen/screen-capture-policy.mjs';
 function fixture() {
   let now = 1000,
     owner = { url: 'capri://desktop/index.html' };

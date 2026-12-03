@@ -5,7 +5,7 @@ import {
   isSleepCommand,
   SleepService,
   visuallySleeping,
-} from '../../../apps/desktop/sleep-service.mjs';
+} from '../../../apps/desktop/main/app/sleep-service.mjs';
 
 test('tap effects stay suppressed throughout sleep, disconnected resting visuals and the complete wake', () => {
   for (const [power, backend] of [

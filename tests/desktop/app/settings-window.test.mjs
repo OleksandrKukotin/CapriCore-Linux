@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { SettingsWindow } from '../../../apps/desktop/main/settings-window.mjs';
+import { SettingsWindow } from '../../../apps/desktop/main/app/settings-window.mjs';
 
 function fixture(idleCloseMs) {
   class View extends EventEmitter {

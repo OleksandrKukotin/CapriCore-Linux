@@ -13,7 +13,7 @@ import {
 } from '../../../apps/desktop/main/voice/breeze-voice.mjs';
 import { VoiceCatalogService } from '../../../apps/desktop/main/voice/voice-catalog-service.mjs';
 import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
-import { ModelDeviceService } from '../../../apps/desktop/model-device-service.mjs';
+import { ModelDeviceService } from '../../../apps/desktop/main/models/model-device-service.mjs';
 import { probeBreezeDevices } from '../../../apps/desktop/main/voice/breeze-devices.mjs';
 import {
   modelDevice,

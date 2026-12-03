@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { EventEmitter } from 'node:events';
 import { PassThrough, Writable } from 'node:stream';
 import { readFileSync } from 'node:fs';
-import { RequestRouter } from '../../apps/desktop/request-router.mjs';
+import { RequestRouter } from '../../apps/desktop/main/conversation/request-router.mjs';
 import { root } from '../../packages/runtime/src/index.mjs';
 
 function fixture(t, timeoutMs = 100) {

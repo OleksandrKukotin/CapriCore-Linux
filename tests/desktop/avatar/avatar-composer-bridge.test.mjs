@@ -8,7 +8,7 @@ import {
   readSelectedComposerFiles,
   sanitizeAvatarComposerState,
   validateAvatarComposerAction,
-} from '../../../apps/desktop/main/avatar-composer-bridge.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-composer-bridge.mjs';
 
 test('composer actions accept only the exact owner intent and bounded draft revisions', () => {
   for (const action of [

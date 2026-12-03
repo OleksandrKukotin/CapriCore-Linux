@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WindowOrigin, pointerInWindow } from '../../../apps/desktop/main/window-origin.mjs';
+import { WindowOrigin, pointerInWindow } from '../../../apps/desktop/main/app/window-origin.mjs';
 
 const window = {
   getContentBounds: () => ({ x: 0, y: 30, width: 400, height: 300 }),

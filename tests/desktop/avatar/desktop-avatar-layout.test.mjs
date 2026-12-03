@@ -12,9 +12,13 @@ import {
   registeredAvatarRect,
   zoomAvatar,
   validateAvatarLayout,
-} from '../../../apps/desktop/avatar-layout.mjs';
-import { spriteDragHit, spriteHit, validateRegions } from '../../../apps/desktop/geometry.mjs';
-import { requireCapriAvatar } from '../../../apps/desktop/avatar-catalog.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-layout.mjs';
+import {
+  spriteDragHit,
+  spriteHit,
+  validateRegions,
+} from '../../../apps/desktop/main/app/geometry.mjs';
+import { requireCapriAvatar } from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
 import { avatarPoseLandmarks } from '../../../apps/desktop/renderer/avatar-mouth.mjs';
 import { root } from '../../../packages/runtime/src/host/paths.mjs';
 

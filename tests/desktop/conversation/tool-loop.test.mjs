@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CoreFailureStream, ToolProgressGuard } from '../../../apps/desktop/tool-loop.mjs';
+import {
+  CoreFailureStream,
+  ToolProgressGuard,
+} from '../../../apps/desktop/main/conversation/tool-loop.mjs';
 
 test('ordinary words and OpenClaw explanations stream immediately, and a new-line diagnostic is held', () => {
   const normal = new CoreFailureStream();

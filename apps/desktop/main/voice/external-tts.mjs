@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { noLinks } from '../../../../packages/installer/src/policy.mjs';
-import { writeJsonAtomic } from '../../storage.mjs';
+import { writeJsonAtomic } from '../app/storage.mjs';
 import { apiKeyProblem, normalizeApiKey, validApiKey } from '../../renderer/api-key.mjs';
 import {
   EXTERNAL_TTS_DEFAULTS,

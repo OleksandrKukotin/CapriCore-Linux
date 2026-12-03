@@ -6,12 +6,18 @@ import {
   loadAvatarCatalog,
   ACTIVE_AVATAR_CATALOG,
   requireCapriAvatar,
-} from '../../../apps/desktop/avatar-catalog.mjs';
-import { AvatarState } from '../../../apps/desktop/avatar-state.mjs';
-import { AvatarStreamParser, avatarInstructions } from '../../../apps/desktop/avatar-protocol.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
+import { AvatarState } from '../../../apps/desktop/main/avatar/avatar-state.mjs';
+import {
+  AvatarStreamParser,
+  avatarInstructions,
+} from '../../../apps/desktop/main/avatar/avatar-protocol.mjs';
 import { AnimationDirector } from '../../../apps/desktop/renderer/animation-director.mjs';
 import { AvatarVisemes } from '../../../apps/desktop/renderer/avatar-mouth.mjs';
-import { registeredAvatarRect, sleepingAvatarRect } from '../../../apps/desktop/avatar-layout.mjs';
+import {
+  registeredAvatarRect,
+  sleepingAvatarRect,
+} from '../../../apps/desktop/main/avatar/avatar-layout.mjs';
 
 const catalog = loadAvatarCatalog(path.join(root, ACTIVE_AVATAR_CATALOG));
 const data = catalog.publicAnimation(),

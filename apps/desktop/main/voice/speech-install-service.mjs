@@ -16,7 +16,7 @@ import {
   SPEECH_GPU_UNSUPPORTED,
 } from '../../../../packages/installer/src/speech-components.mjs';
 import { noLinks, readJson } from '../../../../packages/installer/src/policy.mjs';
-import { writeJsonAtomic } from '../../storage.mjs';
+import { writeJsonAtomic } from '../app/storage.mjs';
 import { privateLogRecord } from '../../../../packages/runtime/src/privacy-log.mjs';
 
 /** Owns the installation lifetime; the renderer may close and reconnect without losing progress. */

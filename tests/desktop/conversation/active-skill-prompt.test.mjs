@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { interfaceInstruction } from '../../../apps/desktop/chat-service.mjs';
-import { desktopTurnContext } from '../../../apps/desktop/turn-context.mjs';
+import { interfaceInstruction } from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { desktopTurnContext } from '../../../apps/desktop/main/conversation/turn-context.mjs';
 
 test('disabled skills contribute neither instructions nor stale state', () => {
   const state = {

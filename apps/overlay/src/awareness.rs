@@ -10,7 +10,7 @@
 //! stdin: one JSON line `{"ignoredProcessIds":[..],"ignoredAppIds":[..],"idleSeconds":300}`,
 //! then held open; closing it ends the helper. stdout: a `ready` line naming the
 //! sources found, then one event per line in the schema `validateObservation`
-//! checks (apps/desktop/initiative-policy.mjs).
+//! checks (apps/desktop/main/initiative/initiative-policy.mjs).
 
 use serde::Deserialize;
 use serde_json::{Map, Value, json};

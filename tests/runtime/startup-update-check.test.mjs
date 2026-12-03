@@ -5,7 +5,7 @@ import path from 'node:path';
 import { mkdirSync, mkdtempSync, writeFileSync, readdirSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
-import { UpdateService } from '../../apps/desktop/update-service.mjs';
+import { UpdateService } from '../../apps/desktop/main/app/update-service.mjs';
 
 const parent = path.join(root, '.runtime/startup-update-check-unit');
 mkdirSync(parent, { recursive: true });

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { installTrayOnlyWindows } from '../../../apps/desktop/main/tray-only-windows.mjs';
+import { installTrayOnlyWindows } from '../../../apps/desktop/main/app/tray-only-windows.mjs';
 
 test('every companion surface stays off the taskbar after construction and visibility changes', () => {
   const app = new EventEmitter();

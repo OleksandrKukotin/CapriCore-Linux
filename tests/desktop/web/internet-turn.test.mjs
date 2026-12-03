@@ -4,20 +4,23 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { ChatService, validateInput } from '../../../apps/desktop/chat-service.mjs';
-import { CompanionActions } from '../../../apps/desktop/companion-actions.mjs';
-import { VisualService } from '../../../apps/desktop/visual-service.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
-import { lemonadeDialogue } from '../../../apps/desktop/lemonade-dialogue.mjs';
+import {
+  ChatService,
+  validateInput,
+} from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
+import { VisualService } from '../../../apps/desktop/main/screen/visual-service.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
+import { lemonadeDialogue } from '../../../apps/desktop/main/conversation/lemonade-dialogue.mjs';
 import {
   prepareInternetSearch,
   WEB_SEARCH_INSTRUCTION,
-} from '../../../apps/desktop/internet-search.mjs';
-import { THINKING_INSTRUCTION } from '../../../apps/desktop/thinking-mode.mjs';
+} from '../../../apps/desktop/main/web/internet-search.mjs';
+import { THINKING_INSTRUCTION } from '../../../apps/desktop/main/conversation/thinking-mode.mjs';
 import {
   sanitizeAvatarComposerState,
   validateAvatarComposerAction,
-} from '../../../apps/desktop/main/avatar-composer-bridge.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-composer-bridge.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 import { reasoningSkill } from '../../../packages/skills/src/reasoning/index.mjs';

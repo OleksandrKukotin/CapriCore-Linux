@@ -11,13 +11,13 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { AttachmentDrafts } from '../../../apps/desktop/attachments.mjs';
+import { AttachmentDrafts } from '../../../apps/desktop/main/conversation/attachments.mjs';
 import {
   AttachmentHistory,
   historyAttachments,
-} from '../../../apps/desktop/attachment-history.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
-import { resourceResponse } from '../../../apps/desktop/main/protocol.mjs';
+} from '../../../apps/desktop/main/conversation/attachment-history.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
+import { resourceResponse } from '../../../apps/desktop/main/app/protocol.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 
 function fixture(options = {}) {

@@ -11,8 +11,8 @@ import {
   stopManaged,
   personaPrompt,
 } from '../../packages/runtime/src/index.mjs';
-import { CompanionRpc } from '../../apps/desktop/gateway-rpc.mjs';
-import { ChatService } from '../../apps/desktop/chat-service.mjs';
+import { CompanionRpc } from '../../apps/desktop/main/conversation/gateway-rpc.mjs';
+import { ChatService } from '../../apps/desktop/main/conversation/chat-service.mjs';
 const parent = path.join(root, '.runtime/visual-context-verification');
 mkdirSync(parent, { recursive: true });
 const folder = mkdtempSync(path.join(parent, 'run-'));

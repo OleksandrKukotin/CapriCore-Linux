@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { writeJsonAtomic } from '../../storage.mjs';
+import { writeJsonAtomic } from '../app/storage.mjs';
 
 const cleanLabel = (value) =>
   value

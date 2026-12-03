@@ -5,7 +5,7 @@ import http from 'node:http';
 import {
   LocalModelResidencySampler,
   selectedModelResidency,
-} from '../../../apps/desktop/local-model-residency.mjs';
+} from '../../../apps/desktop/main/models/local-model-residency.mjs';
 
 const model = 'capri-selected:latest';
 const row = (size_vram, extra = {}) => ({ name: model, size: 100, size_vram, ...extra });

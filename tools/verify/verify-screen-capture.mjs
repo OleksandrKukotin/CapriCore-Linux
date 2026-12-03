@@ -14,7 +14,7 @@ import {
   startGateway,
   stopManaged,
 } from '../../packages/runtime/src/index.mjs';
-import { CompanionRpc } from '../../apps/desktop/gateway-rpc.mjs';
+import { CompanionRpc } from '../../apps/desktop/main/conversation/gateway-rpc.mjs';
 const parent = path.join(root, '.runtime/screen-verification');
 mkdirSync(parent, { recursive: true });
 const folder = mkdtempSync(path.join(parent, 'run-'));

@@ -6,13 +6,13 @@ import {
   AvatarClickReactions,
   avatarClickCue,
   avatarClickGenerator,
-} from '../../../apps/desktop/avatar-click-reactions.mjs';
-import { spritePressKind } from '../../../apps/desktop/geometry.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-click-reactions.mjs';
+import { spritePressKind } from '../../../apps/desktop/main/app/geometry.mjs';
 import {
   avatarBodyPartAt,
   avatarSeatHinge,
   avatarSeatSwing,
-} from '../../../apps/desktop/avatar-body-regions.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-body-regions.mjs';
 
 test('local cues cover all speech languages and respond to mood without using the model', () => {
   for (const { id } of languages.filter(({ speech }) => speech)) {

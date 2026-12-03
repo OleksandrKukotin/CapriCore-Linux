@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { HuggingFaceCredentials } from '../../../apps/desktop/huggingface-credentials.mjs';
+import { HuggingFaceCredentials } from '../../../apps/desktop/main/models/huggingface-credentials.mjs';
 
 const token = 'hf_' + 'SyntheticCredentialCanary'.repeat(2);
 const storage = {

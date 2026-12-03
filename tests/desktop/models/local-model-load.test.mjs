@@ -9,8 +9,8 @@ import {
   LOCAL_LOAD_DEFAULTS,
   localLoadSettings,
   LocalLoadPolicy,
-} from '../../../apps/desktop/local-model-load-policy.mjs';
-import { LocalModelLoad } from '../../../apps/desktop/local-model-load.mjs';
+} from '../../../apps/desktop/main/models/local-model-load-policy.mjs';
+import { LocalModelLoad } from '../../../apps/desktop/main/models/local-model-load.mjs';
 const sample = (gpuPercent, cpuPercent = 3) => ({ members: 1, cpuPercent, gpuPercent });
 const on = { enabled: true, percent: 60 };
 function folder(t) {

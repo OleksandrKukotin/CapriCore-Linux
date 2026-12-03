@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AvatarRoaming, chooseRoamingDisplay } from '../../../apps/desktop/avatar-roaming.mjs';
+import {
+  AvatarRoaming,
+  chooseRoamingDisplay,
+} from '../../../apps/desktop/main/avatar/avatar-roaming.mjs';
 import {
   COMPANION_DEFAULTS,
   validateCompanionSettings,
-} from '../../../apps/desktop/companion-settings.mjs';
-import { Preferences } from '../../../apps/desktop/preferences.mjs';
+} from '../../../apps/desktop/main/app/companion-settings.mjs';
+import { Preferences } from '../../../apps/desktop/main/app/preferences.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';

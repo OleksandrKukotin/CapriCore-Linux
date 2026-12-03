@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { diagnosticModelId, privateLogRecord } from '../../../packages/runtime/src/privacy-log.mjs';
-import { rendererCrashReasons } from '../main/crash-report.mjs';
+import { rendererCrashReasons } from '../main/app/crash-report.mjs';
 
 const PRIVATE_FIELD =
   /(?:prompt|transcript|utterance|messages|history|personality|content|goal|query|parameters|arguments|clipboard|windowTitle|caption|fileName|filePath|executable|url|token|secret|password|headers|environment|recording|screenshot|image|audioData|text)/i;

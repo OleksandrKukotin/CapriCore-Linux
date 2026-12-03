@@ -9,7 +9,7 @@ import {
   EPITHET_NOUNS,
   normalizeCreditNames,
   validateEpithet,
-} from '../../../apps/desktop/credits-epithets.mjs';
+} from '../../../apps/desktop/main/app/credits-epithets.mjs';
 
 test('curated English callsigns have at least 4096 distinct two-word combinations', () => {
   for (const words of [EPITHET_ADJECTIVES, EPITHET_NOUNS]) {

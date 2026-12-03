@@ -13,7 +13,7 @@ import {
   INTERFACE_LOCALES,
   uiText,
   displayLanguage,
-} from '../../apps/desktop/interface-translations.mjs';
+} from '../../apps/desktop/main/app/interface-translations.mjs';
 const parent = path.join(root, '.runtime/interface-locales-verification');
 mkdirSync(parent, { recursive: true });
 const folder = mkdtempSync(path.join(parent, 'ui-')),

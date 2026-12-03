@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import test from 'node:test';
-import { MinimizedChip, chipUrl } from '../../../apps/desktop/main/minimized-chip.mjs';
+import { MinimizedChip, chipUrl } from '../../../apps/desktop/main/app/minimized-chip.mjs';
 
 function fixture(options = {}) {
   const handlers = new Map();

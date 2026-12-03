@@ -14,9 +14,9 @@ import path from 'node:path';
 import {
   readLegacyPrivateStorage,
   legacyPrivateFileReader,
-} from '../../../apps/desktop/legacy-private-storage.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
-import { AttachmentHistory } from '../../../apps/desktop/attachment-history.mjs';
+} from '../../../apps/desktop/main/app/legacy-private-storage.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
+import { AttachmentHistory } from '../../../apps/desktop/main/conversation/attachment-history.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 
 function fixture() {

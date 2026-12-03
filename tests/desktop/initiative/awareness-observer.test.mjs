@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { AwarenessObserver, CAPRI_APP_IDS } from '../../../apps/desktop/awareness-observer.mjs';
+import {
+  AwarenessObserver,
+  CAPRI_APP_IDS,
+} from '../../../apps/desktop/main/initiative/awareness-observer.mjs';
 import { ensureAwareness } from '../../../integrations/awareness/provision.mjs';
 
 function helper() {

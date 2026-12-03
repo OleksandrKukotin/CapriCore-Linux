@@ -41,13 +41,13 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       own `setBounds` calls, and the size clamp would undo it. Mark Capri's own
       resizes first, then save the rest.
 - [x] Out of her frame, only Capri's sprite and reply catch clicks: the
-      overlay's input region (`main/layer-overlay.mjs`, `capri-overlay embed`).
+      overlay's input region (`main/app/layer-overlay.mjs`, `capri-overlay embed`).
 - [x] Show the avatar through the layer-shell overlay: each overlay page
       renders offscreen, its changed regions stream to `capri-overlay`, and
       pointer events come back as page input. Roaming and teleports work.
 - [x] Dropping Capri on the window returns her. Wayland hides the window's
       position, so Capri learns it from where the page sees the pointer after a
-      drop (`main/window-origin.mjs`); the window glows while she is dragged.
+      drop (`main/app/window-origin.mjs`); the window glows while she is dragged.
 - [ ] Perching on other windows needs their positions (window enumeration).
 - [ ] HiDPI: overlay frames render at scale 1 and the compositor scales them.
 - [ ] Inside the window, its transparent area still catches clicks.

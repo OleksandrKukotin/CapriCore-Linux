@@ -16,7 +16,7 @@ import {
 import path from 'node:path';
 import { readJson, noLinks } from '../../../../packages/installer/src/policy.mjs';
 import { voiceRuntimeEnvironment } from '../../../../integrations/voice_runtime/environment.mjs';
-import { writeJsonAtomic } from '../../storage.mjs';
+import { writeJsonAtomic } from '../app/storage.mjs';
 import { voiceDataPath, readVoiceSelections } from './voice-catalog-service.mjs';
 import {
   readTrainingSettings,

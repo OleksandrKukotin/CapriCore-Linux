@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CallAudioSetup, virtualCallCable } from '../../../apps/desktop/call-audio-setup.mjs';
-import { VirtualCableInstaller } from '../../../apps/desktop/virtual-cable-installer.mjs';
+import {
+  CallAudioSetup,
+  virtualCallCable,
+} from '../../../apps/desktop/main/call/call-audio-setup.mjs';
+import { VirtualCableInstaller } from '../../../apps/desktop/main/call/virtual-cable-installer.mjs';
 
 const pair = [
   { kind: 'audiooutput', deviceId: 'playback', label: 'CABLE Input (VB-Audio Virtual Cable)' },

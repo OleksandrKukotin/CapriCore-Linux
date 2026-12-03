@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
-import { speechModelsInstalled } from '../../apps/desktop/language-models.mjs';
+import { speechModelsInstalled } from '../../apps/desktop/main/voice/language-models.mjs';
 
 const parent = path.join(root, '.runtime/voice-installation-unit');
 mkdirSync(parent, { recursive: true });

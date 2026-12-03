@@ -13,7 +13,7 @@ import {
   externalTtsSettings,
 } from '../../../apps/desktop/renderer/external-tts-settings.mjs';
 import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
-import { registerCompanionIpc } from '../../../apps/desktop/main/companion-ipc.mjs';
+import { registerCompanionIpc } from '../../../apps/desktop/main/app/companion-ipc.mjs';
 
 const secret = 'fixture-voice-credential-12345';
 const storage = {

@@ -10,8 +10,8 @@ import {
   readFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { DesktopCatalog } from '../../../apps/desktop/desktop-catalog.mjs';
-import { ActionApprovals } from '../../../apps/desktop/action-broker.mjs';
+import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
+import { ActionApprovals } from '../../../apps/desktop/main/conversation/action-broker.mjs';
 import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
 const parent = path.resolve('.runtime/catalog-unit');
 mkdirSync(parent, { recursive: true });

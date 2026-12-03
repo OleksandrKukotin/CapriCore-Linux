@@ -6,9 +6,9 @@ import { root } from '../../packages/runtime/src/host/paths.mjs';
 import { DeveloperDiagnostics } from './diagnostics/developer.mjs';
 import { createDiagnosticReport } from './diagnostics/report.mjs';
 import { saveDiagnosticReport } from './diagnostics/save.mjs';
-import { uiText } from './interface-translations.mjs';
-import { crashReporter, crashReportInput } from './main/crash-report.mjs';
-import { localizedDialog } from './main/localized-dialog.mjs';
+import { uiText } from './main/app/interface-translations.mjs';
+import { crashReporter, crashReportInput } from './main/app/crash-report.mjs';
+import { localizedDialog } from './main/app/localized-dialog.mjs';
 
 // The launcher starts this process after the main Electron process has stopped.
 // Only native dialogs and diagnostics are needed, so do not start any renderer.

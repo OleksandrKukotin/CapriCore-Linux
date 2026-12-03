@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CallAudioDiagnostics } from '../../../apps/desktop/main/call-audio-diagnostics.mjs';
+import { CallAudioDiagnostics } from '../../../apps/desktop/main/call/call-audio-diagnostics.mjs';
 
 const speechKeys = [
   'requested',

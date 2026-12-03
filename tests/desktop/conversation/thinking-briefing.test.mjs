@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { thinkingBriefing } from '../../../apps/desktop/thinking-briefing.mjs';
+import { thinkingBriefing } from '../../../apps/desktop/main/conversation/thinking-briefing.mjs';
 
 const publicBriefing = {
   text: 'Those remainders look sneaky — let me check where they meet.',

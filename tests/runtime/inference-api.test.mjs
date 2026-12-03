@@ -20,7 +20,7 @@ import {
   openRouterFreeReplyTimeoutMs,
   readApiSettings,
   unreachableApiError,
-} from '../../apps/desktop/inference-api.mjs';
+} from '../../apps/desktop/main/models/inference-api.mjs';
 import { createGatewayConfiguration } from '../../packages/runtime/src/context.mjs';
 import { settings } from '../../packages/runtime/src/config/settings.mjs';
 import { buildOpenAICompletionsParams } from '@openclaw/ai/transports';

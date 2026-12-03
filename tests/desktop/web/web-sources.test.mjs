@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { publicWebSourceUrl, webSources } from '../../../apps/desktop/web-sources.mjs';
-import { formatWebSearchContext } from '../../../apps/desktop/web-search.mjs';
+import { publicWebSourceUrl, webSources } from '../../../apps/desktop/main/web/web-sources.mjs';
+import { formatWebSearchContext } from '../../../apps/desktop/main/web/web-search.mjs';
 
 test('web source URLs allow public HTTP and HTTPS while retaining valid citation paths', () => {
   for (const url of [

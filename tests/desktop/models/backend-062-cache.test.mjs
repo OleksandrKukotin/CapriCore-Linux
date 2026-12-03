@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync, statSync, utimesSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
-import { DesktopCatalog } from '../../../apps/desktop/desktop-catalog.mjs';
-import { sseData } from '../../../apps/desktop/chat-service.mjs';
+import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
+import { sseData } from '../../../apps/desktop/main/conversation/chat-service.mjs';
 const parent = path.resolve('.runtime/0.6.2/backend-tests');
 mkdirSync(parent, { recursive: true });
 test('cached catalog copies cannot mutate permissions and external changes invalidate it even with restored modification time', async () => {

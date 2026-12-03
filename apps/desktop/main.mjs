@@ -5,47 +5,50 @@ import {
   openRouterFreeReplyTimeoutMs,
   readApiSettings,
   unreachableApiError,
-} from './inference-api.mjs';
+} from './main/models/inference-api.mjs';
 import { CapriCore } from '../../packages/core/src/index.mjs';
 import { computerSkill } from '../../packages/skills/src/computer.mjs';
 import { avatarSkill } from '../../packages/skills/src/avatar/index.mjs';
 import { reasoningSkill } from '../../packages/skills/src/reasoning/index.mjs';
 import { webSearchSkill } from '../../packages/skills/src/web-search/index.mjs';
-import { createMediaSkills } from './main/media-skills.mjs';
-import { createConversationSkills, createOwnerMemory } from './main/conversation-skills.mjs';
+import { createMediaSkills } from './main/conversation/media-skills.mjs';
+import {
+  createConversationSkills,
+  createOwnerMemory,
+} from './main/conversation/conversation-skills.mjs';
 import { createVoiceSkills } from './main/voice/voice-skills.mjs';
-import { SkillSettings } from './main/skill-settings.mjs';
+import { SkillSettings } from './main/app/skill-settings.mjs';
 import { skillPreferences } from '../../packages/skills/src/settings-catalog.mjs';
 import { ACTION_SKILLS } from '../../packages/skills/src/action-tools.mjs';
 import { ExternalTts } from './main/voice/external-tts.mjs';
-import { ChatGPTPlanAuth, CHATGPT_RESOURCE } from './chatgpt-plan-auth.mjs';
-import { chatGPTCompletion } from './chatgpt-plan-completions.mjs';
-import { DesktopAiDiscovery } from './desktop-ai-discovery.mjs';
-import { AvatarRoaming, chooseRoamingDisplay } from './avatar-roaming.mjs';
-import { LocalModelLoad } from './local-model-load.mjs';
-import { openLocalModelFolder } from './local-model-folder.mjs';
+import { ChatGPTPlanAuth, CHATGPT_RESOURCE } from './main/models/chatgpt-plan-auth.mjs';
+import { chatGPTCompletion } from './main/models/chatgpt-plan-completions.mjs';
+import { DesktopAiDiscovery } from './main/models/desktop-ai-discovery.mjs';
+import { AvatarRoaming, chooseRoamingDisplay } from './main/avatar/avatar-roaming.mjs';
+import { LocalModelLoad } from './main/models/local-model-load.mjs';
+import { openLocalModelFolder } from './main/models/local-model-folder.mjs';
 import { isLemonadeNpuEndpoint, isLocalApiEndpoint } from './renderer/inference-endpoint.mjs';
-import { WebSearch } from './web-search.mjs';
-import { webSources } from './web-sources.mjs';
-import { visualReplyFailure } from './visual-response.mjs';
+import { WebSearch } from './main/web/web-search.mjs';
+import { webSources } from './main/web/web-sources.mjs';
+import { visualReplyFailure } from './main/screen/visual-response.mjs';
 import {
   VOICE_VOLUME_DEFAULT,
   validateVoiceVolume,
   voiceVolumeSettings,
 } from './renderer/voice-volume.mjs';
-import { FullComputerAccess } from './full-computer-access.mjs';
-import { ComputerRequests } from './computer-requests.mjs';
+import { FullComputerAccess } from './main/app/full-computer-access.mjs';
+import { ComputerRequests } from './main/app/computer-requests.mjs';
 import { callApplicationBridge } from '../../integrations/desktop-actions/service.mjs';
 import {
   diagnosticModelId,
   writeModelSelectionLog,
 } from '../../packages/runtime/src/privacy-log.mjs';
-import { createSecureWindow } from './main/secure-window.mjs';
+import { createSecureWindow } from './main/app/secure-window.mjs';
 import {
   configureWindowGraphics,
   saveSoftwareRendering,
   softwareRenderingRequested,
-} from './main/window-graphics.mjs';
+} from './main/app/window-graphics.mjs';
 import {
   ResponseTimingLog,
   configureResponseTimings,
@@ -55,41 +58,41 @@ import {
 } from '../../packages/runtime/src/response-timing.mjs';
 import { timingFetch } from '../../packages/runtime/src/response-probe.mjs';
 import { wantsVoiceFollowUp } from './main/voice/voice-follow-up.mjs';
-import { handsFreeReply } from './lemonade-dialogue.mjs';
-import { screenFormState } from './main/screen-form-state.mjs';
-import { localizedDialog } from './main/localized-dialog.mjs';
-import { SettingsWindow } from './main/settings-window.mjs';
-import { AvatarComposer } from './main/avatar-composer.mjs';
-import { MinimizedChip } from './main/minimized-chip.mjs';
-import { CallAudioDiagnostics } from './main/call-audio-diagnostics.mjs';
-import { CallCamera } from './main/call-camera.mjs';
-import { CallCameraBackground } from './main/call-camera-background.mjs';
-import { CAMERA_BACKGROUND_IMAGE_BYTES } from './call-camera-protocol.mjs';
+import { handsFreeReply } from './main/conversation/lemonade-dialogue.mjs';
+import { screenFormState } from './main/screen/screen-form-state.mjs';
+import { localizedDialog } from './main/app/localized-dialog.mjs';
+import { SettingsWindow } from './main/app/settings-window.mjs';
+import { AvatarComposer } from './main/avatar/avatar-composer.mjs';
+import { MinimizedChip } from './main/app/minimized-chip.mjs';
+import { CallAudioDiagnostics } from './main/call/call-audio-diagnostics.mjs';
+import { CallCamera } from './main/call/call-camera.mjs';
+import { CallCameraBackground } from './main/call/call-camera-background.mjs';
+import { CAMERA_BACKGROUND_IMAGE_BYTES } from './main/call/call-camera-protocol.mjs';
 import { DeveloperDiagnostics } from './diagnostics/developer.mjs';
 import { replyHistory } from './renderer/reply-pages.mjs';
 import {
   validateAvatarComposerAction,
   sanitizeAvatarComposerState,
   readSelectedComposerFiles,
-} from './main/avatar-composer-bridge.mjs';
-import { SETTINGS_CHANNELS } from './main/settings-channels.mjs';
+} from './main/avatar/avatar-composer-bridge.mjs';
+import { SETTINGS_CHANNELS } from './main/app/settings-channels.mjs';
 import {
   PANEL_SECTIONS,
   SETTINGS_SECTIONS,
   settingsSection,
 } from './renderer/settings-registry.mjs';
 import { publishLaunchReceipt } from '../../packages/runtime/src/host/launch-receipt.mjs';
-import { CompanionActions } from './companion-actions.mjs';
-import { DesktopCatalog } from './desktop-catalog.mjs';
-import { ApplicationAccess } from './application-access.mjs';
-import { BrainKnowledge } from './brain-knowledge.mjs';
-import { PrivateMemory } from './private-memory.mjs';
-import { privateDialogue } from './private-dialogue.mjs';
-import { UserTools } from './user-tools.mjs';
+import { CompanionActions } from './main/conversation/companion-actions.mjs';
+import { DesktopCatalog } from './main/app/desktop-catalog.mjs';
+import { ApplicationAccess } from './main/app/application-access.mjs';
+import { BrainKnowledge } from './main/memory/brain-knowledge.mjs';
+import { PrivateMemory } from './main/memory/private-memory.mjs';
+import { privateDialogue } from './main/conversation/private-dialogue.mjs';
+import { UserTools } from './main/conversation/user-tools.mjs';
 import { interfaceThemeColors } from './renderer/interface-theme.mjs';
 import { FileService } from '../../integrations/filesystem/service.mjs';
-import { ReminderDelivery } from './reminder-delivery.mjs';
-import { speakReminder } from './reminder-playback.mjs';
+import { ReminderDelivery } from './main/initiative/reminder-delivery.mjs';
+import { speakReminder } from './main/initiative/reminder-playback.mjs';
 import {
   observationOptions,
   prepareScreenObservationContext,
@@ -97,27 +100,27 @@ import {
   isModelImagesUnsupported,
   MODEL_IMAGES_UNSUPPORTED_MESSAGE,
   selectedScreenSource,
-} from './screen-observation.mjs';
-import { PointerController, WINDOW_MOTION_INTERVAL_MS } from './main/pointer-controller.mjs';
-import { createDesktopResources } from './main/resources.mjs';
-import { createIpcHandler, settingsVersion } from './main/ipc.mjs';
-import { resourceResponse } from './main/protocol.mjs';
-import { registerScreenIpc } from './main/screen-ipc.mjs';
-import { registerAccessIpc } from './main/access-ipc.mjs';
-import { registerCompanionIpc } from './main/companion-ipc.mjs';
-import { crashReporter } from './main/crash-report.mjs';
-import { UpdateService } from './update-service.mjs';
-import { credentialStorage } from './credential-storage.mjs';
+} from './main/screen/screen-observation.mjs';
+import { PointerController, WINDOW_MOTION_INTERVAL_MS } from './main/app/pointer-controller.mjs';
+import { createDesktopResources } from './main/app/resources.mjs';
+import { createIpcHandler, settingsVersion } from './main/app/ipc.mjs';
+import { resourceResponse } from './main/app/protocol.mjs';
+import { registerScreenIpc } from './main/screen/screen-ipc.mjs';
+import { registerAccessIpc } from './main/app/access-ipc.mjs';
+import { registerCompanionIpc } from './main/app/companion-ipc.mjs';
+import { crashReporter } from './main/app/crash-report.mjs';
+import { UpdateService } from './main/app/update-service.mjs';
+import { credentialStorage } from './main/app/credential-storage.mjs';
 import { installSpeechComponents } from '../../packages/installer/src/speech-components.mjs';
 import { SpeechInstallService } from './main/voice/speech-install-service.mjs';
-import { ModelService } from './model-service.mjs';
+import { ModelService } from './main/models/model-service.mjs';
 import {
   HuggingFaceHub,
   hasSpeculativeDraft,
 } from '../../packages/runtime/src/huggingface/hub.mjs';
 import { HF_DRAFT_CHAT_ERROR } from '../../packages/runtime/src/hardware/imported-model.mjs';
-import { HuggingFaceService } from './huggingface-service.mjs';
-import { HuggingFaceCredentials } from './huggingface-credentials.mjs';
+import { HuggingFaceService } from './main/models/huggingface-service.mjs';
+import { HuggingFaceCredentials } from './main/models/huggingface-credentials.mjs';
 import {
   selectedVoiceModel,
   VoiceCatalogService,
@@ -136,7 +139,7 @@ import {
   KOKORO_NEEDS_ESPEAK,
   KokoroVoice,
 } from './main/voice/kokoro-voice.mjs';
-import { ModelDeviceService } from './model-device-service.mjs';
+import { ModelDeviceService } from './main/models/model-device-service.mjs';
 import { VoiceTrainingService } from './main/voice/voice-training-service.mjs';
 import { ApplicationService } from '../../integrations/desktop-actions/service.mjs';
 import {
@@ -151,29 +154,29 @@ import {
   consumeMicrophoneRestart,
   saveMicrophoneRestart,
   startModelServices,
-} from './model-startup.mjs';
+} from './main/models/model-startup.mjs';
 import { memorySampler } from '../../packages/runtime/src/hardware/memory.mjs';
-import { ProcessLoadSampler } from './process-load.mjs';
+import { ProcessLoadSampler } from './main/app/process-load.mjs';
 import { probeResourceUsage } from './diagnostics/resources.mjs';
-import { LocalModelResidencySampler } from './local-model-residency.mjs';
-import { CpuSampler, resourceDiskUsage } from './system-resources.mjs';
+import { LocalModelResidencySampler } from './main/models/local-model-residency.mjs';
+import { CpuSampler, resourceDiskUsage } from './main/app/system-resources.mjs';
 import {
   resourceMonitorDisplay,
   resourceMonitorNeedsProcessLoad,
 } from './renderer/resource-metrics.mjs';
-import { ContextSampler } from './context-usage.mjs';
+import { ContextSampler } from './main/conversation/context-usage.mjs';
 import { MutedVoiceResidency } from './main/voice/voice-residency.mjs';
 import { ensureLanguageModelReady } from '../../packages/runtime/src/providers/model-residency.mjs';
 import { localRunnerOptions } from '../../packages/runtime/src/providers/runner-policy.mjs';
-import { conversationBudget } from './conversation-budget.mjs';
-import { Confirmations } from './main/confirmations.mjs';
+import { conversationBudget } from './main/conversation/conversation-budget.mjs';
+import { Confirmations } from './main/app/confirmations.mjs';
 import {
   COMPANION_DEFAULTS,
   monitorDisplayChange,
   validateCompanionSettings,
-} from './companion-settings.mjs';
+} from './main/app/companion-settings.mjs';
 import { teleportEffectSettings } from './renderer/teleport-effects.mjs';
-import { clearSavedMemory } from './memory-controls.mjs';
+import { clearSavedMemory } from './main/memory/memory-controls.mjs';
 import {
   automaticFactCandidate,
   changeOwnerFact,
@@ -181,16 +184,16 @@ import {
   recallOwnerNote,
   saveOwnerFact,
   saveOwnerNote,
-} from './owner-notes.mjs';
-import { StartupProgress, coreStartupFailure } from './startup-progress.mjs';
-import { loadStartupIntro, startupIntroSnapshot } from './startup-intro-assets.mjs';
-import { StartupIntroGate } from './main/startup-intro.mjs';
+} from './main/memory/owner-notes.mjs';
+import { StartupProgress, coreStartupFailure } from './main/app/startup-progress.mjs';
+import { loadStartupIntro, startupIntroSnapshot } from './main/app/startup-intro-assets.mjs';
+import { StartupIntroGate } from './main/app/startup-intro.mjs';
 import {
   recognitionModelsInstalled,
   speechModelsInstalled,
   ENGLISH_VOICE_SETUP_MESSAGE,
-} from './language-models.mjs';
-import { VOICE_PREVIEWS } from './language-context.mjs';
+} from './main/voice/language-models.mjs';
+import { VOICE_PREVIEWS } from './main/conversation/language-context.mjs';
 import {
   app,
   BrowserWindow,
@@ -231,10 +234,10 @@ import {
   startCore,
   stopCore,
 } from '../../packages/runtime/src/providers/core.mjs';
-import { ChatService, validateInput } from './chat-service.mjs';
-import { TranscriptStore, writeJsonAtomic } from './storage.mjs';
-import { readLegacyPrivateStorage } from './legacy-private-storage.mjs';
-import { installTrayOnlyWindows } from './main/tray-only-windows.mjs';
+import { ChatService, validateInput } from './main/conversation/chat-service.mjs';
+import { TranscriptStore, writeJsonAtomic } from './main/app/storage.mjs';
+import { readLegacyPrivateStorage } from './main/app/legacy-private-storage.mjs';
+import { installTrayOnlyWindows } from './main/app/tray-only-windows.mjs';
 import {
   WINDOW_RESIZE_EDGES,
   avatarDropOutside,
@@ -245,15 +248,15 @@ import {
   validateRegions,
   validWindowFootprint,
   visibleWindowBounds,
-} from './geometry.mjs';
-import { loadInstalledAvatar } from './avatar-catalog.mjs';
-import { matchCharacterPortrait } from './character-portraits.mjs';
-import { AvatarState } from './avatar-state.mjs';
+} from './main/app/geometry.mjs';
+import { loadInstalledAvatar } from './main/avatar/avatar-catalog.mjs';
+import { matchCharacterPortrait } from './main/avatar/character-portraits.mjs';
+import { AvatarState } from './main/avatar/avatar-state.mjs';
 import {
   DEFAULT_AVATAR_LAYOUT,
   FULL_AVATAR_LAYOUT,
   validateAvatarLayout,
-} from './avatar-layout.mjs';
+} from './main/avatar/avatar-layout.mjs';
 import { VoiceService } from './main/voice/voice-service.mjs';
 import { speechLanguageMismatch } from './renderer/speech-text.mjs';
 import { ASRWorker } from './main/voice/asr-worker.mjs';
@@ -264,30 +267,33 @@ import {
   audioRouteRequest,
   audioRoutingPreferences,
   localPlaybackDevices,
-} from './audio-routing.mjs';
-import { AudioEndpoints } from './audio-endpoints.mjs';
-import { clientPlacesWindows, platformFeatures } from './platform-features.mjs';
-import { SystemAudioCapture } from './system-audio-capture.mjs';
-import { callResponseGenerator } from './call-response.mjs';
-import { CallAudioSetup } from './call-audio-setup.mjs';
-import { VirtualCableInstaller } from './virtual-cable-installer.mjs';
+} from './main/call/audio-routing.mjs';
+import { AudioEndpoints } from './main/call/audio-endpoints.mjs';
+import { clientPlacesWindows, platformFeatures } from './main/app/platform-features.mjs';
+import { SystemAudioCapture } from './main/call/system-audio-capture.mjs';
+import { callResponseGenerator } from './main/call/call-response.mjs';
+import { CallAudioSetup } from './main/call/call-audio-setup.mjs';
+import { VirtualCableInstaller } from './main/call/virtual-cable-installer.mjs';
 import {
   callAudioPreferences,
   callAudioState,
   callOutputDevices,
   speakerSelectionAllowed,
-} from './main/call-audio.mjs';
+} from './main/call/call-audio.mjs';
 import {
   SPEECH_DEFAULTS,
   validateMicrophoneGain,
   validateSpeechSettings,
 } from './renderer/speech-settings.mjs';
 import { DIMMING_DEFAULTS, validateDimming } from './renderer/dimming-settings.mjs';
-import { RequestRouter } from './request-router.mjs';
+import { RequestRouter } from './main/conversation/request-router.mjs';
 import { randomUUID } from 'node:crypto';
 import { freemem } from 'node:os';
-import { Preferences } from './preferences.mjs';
-import { INFERENCE_STARTUP_DEFAULTS, inferenceStartupSettings } from './inference-startup.mjs';
+import { Preferences } from './main/app/preferences.mjs';
+import {
+  INFERENCE_STARTUP_DEFAULTS,
+  inferenceStartupSettings,
+} from './main/models/inference-startup.mjs';
 import { VOICE_EFFECT_DEFAULTS, validateVoiceEffects } from './renderer/voice-effects-settings.mjs';
 import {
   LANGUAGE_DEFAULTS,
@@ -299,60 +305,63 @@ import {
   languageBehaviorChanged,
   languageName,
 } from './renderer/language-settings.mjs';
-import { uiText } from './interface-translations.mjs';
+import { uiText } from './main/app/interface-translations.mjs';
 import { FilePermissions, protectedLocations } from '../../integrations/filesystem/permissions.mjs';
 import {
   APPLICATION_DEFAULTS,
   validateApplications,
 } from '../../integrations/desktop-actions/settings.mjs';
 import { ensureDesktopActions } from '../../integrations/desktop-actions/provision.mjs';
-import { INITIATIVE_DEFAULTS, validateInitiative } from './initiative-settings.mjs';
-import { AwarenessObserver } from './awareness-observer.mjs';
-import { WildTabs, wildTabReactionGenerator } from './wild-tabs.mjs';
-import { syncAwareness } from './awareness-sync.mjs';
-import { InitiativeService } from './initiative-service.mjs';
-import { initiativeGenerator } from './initiative-generator.mjs';
-import { CompanionRpc } from './gateway-rpc.mjs';
+import { INITIATIVE_DEFAULTS, validateInitiative } from './main/initiative/initiative-settings.mjs';
+import { AwarenessObserver } from './main/initiative/awareness-observer.mjs';
+import { WildTabs, wildTabReactionGenerator } from './main/initiative/wild-tabs.mjs';
+import { syncAwareness } from './main/initiative/awareness-sync.mjs';
+import { InitiativeService } from './main/initiative/initiative-service.mjs';
+import { initiativeGenerator } from './main/initiative/initiative-generator.mjs';
+import { CompanionRpc } from './main/conversation/gateway-rpc.mjs';
 import { ensureAwareness } from '../../integrations/awareness/provision.mjs';
-import { ScreenCapturePolicy } from './screen-capture-policy.mjs';
-import { VisualService, snapshotBytes } from './visual-service.mjs';
-import { AttachmentDrafts } from './attachments.mjs';
-import { AttachmentHistory } from './attachment-history.mjs';
-import { AttachmentViewer } from './main/attachment-viewer.mjs';
-import { ScreenObservation } from './screen-observation.mjs';
-import { screenObserverModel } from './screen-observer-model.mjs';
+import { ScreenCapturePolicy } from './main/screen/screen-capture-policy.mjs';
+import { VisualService, snapshotBytes } from './main/screen/visual-service.mjs';
+import { AttachmentDrafts } from './main/conversation/attachments.mjs';
+import { AttachmentHistory } from './main/conversation/attachment-history.mjs';
+import { AttachmentViewer } from './main/conversation/attachment-viewer.mjs';
+import { ScreenObservation } from './main/screen/screen-observation.mjs';
+import { screenObserverModel } from './main/screen/screen-observer-model.mjs';
 import { createPlaybackReader } from '../../integrations/perception/playback.mjs';
-import { isClipCommand } from './clip-command.mjs';
-import { avatarTapsSleeping, isSleepCommand, SleepService } from './sleep-service.mjs';
-import { ScreenshotFiles } from './screenshot-files.mjs';
-import { ScreenClipFrames } from './screen-clip-frames.mjs';
-import { ScreenFrameWorker } from './screen-frame-worker.mjs';
-import { ControlWindowLayer } from './main/control-window-layer.mjs';
-import { AvatarDetach, avatarDragCanTeleport } from './main/avatar-detach.mjs';
+import { isClipCommand } from './main/screen/clip-command.mjs';
+import { avatarTapsSleeping, isSleepCommand, SleepService } from './main/app/sleep-service.mjs';
+import { ScreenshotFiles } from './main/screen/screenshot-files.mjs';
+import { ScreenClipFrames } from './main/screen/screen-clip-frames.mjs';
+import { ScreenFrameWorker } from './main/screen/screen-frame-worker.mjs';
+import { ControlWindowLayer } from './main/app/control-window-layer.mjs';
+import { AvatarDetach, avatarDragCanTeleport } from './main/avatar/avatar-detach.mjs';
 import {
   LayerOverlayHost,
   layerOverlayBinary,
   layerOverlayScreen,
   layerOverlayWindowClass,
-} from './main/layer-overlay.mjs';
-import { WindowOrigin, pointerInWindow } from './main/window-origin.mjs';
-import { createAvatarScreenTargetDetector } from './main/avatar-screen-targets.mjs';
+} from './main/app/layer-overlay.mjs';
+import { WindowOrigin, pointerInWindow } from './main/app/window-origin.mjs';
+import { createAvatarScreenTargetDetector } from './main/avatar/avatar-screen-targets.mjs';
 import {
   ambientSurfaceClip,
   nextSurfaceActions,
   surfaceLanding,
-} from './main/avatar-surface-landing.mjs';
+} from './main/avatar/avatar-surface-landing.mjs';
 import { hangingCelActions, seatedCelActions } from './renderer/hanging-cels.mjs';
 import {
   settingsAvatarWindowId,
   watchAvatarSettingsWindow,
-} from './main/avatar-settings-window.mjs';
-import { isSettingsWindowTitle, randomAvatarDestination } from './desktop-avatar-commands.mjs';
+} from './main/avatar/avatar-settings-window.mjs';
+import {
+  isSettingsWindowTitle,
+  randomAvatarDestination,
+} from './main/avatar/desktop-avatar-commands.mjs';
 import {
   AvatarClickReactions,
   avatarClickCue,
   avatarClickGenerator,
-} from './avatar-click-reactions.mjs';
+} from './main/avatar/avatar-click-reactions.mjs';
 import {
   avatarDockFrame,
   avatarDockPoint,
@@ -360,7 +369,7 @@ import {
   nearestDisplayAvatarDock,
   pointInReservedDesktop,
   visibleAvatarDock,
-} from './avatar-docking.mjs';
+} from './main/avatar/avatar-docking.mjs';
 import {
   COMMUNICATION_STYLES,
   readCommunicationStyle,
@@ -732,7 +741,7 @@ async function initializeDesktop() {
     sessionType: process.env.XDG_SESSION_TYPE,
   });
   // There, Capri's out-of-frame avatar lives on layer-shell surfaces instead
-  // (KDE Plasma, wlroots); see main/layer-overlay.mjs. GNOME has none.
+  // (KDE Plasma, wlroots); see main/app/layer-overlay.mjs. GNOME has none.
   const layerOverlay =
     !windowPlacement && process.platform === 'linux' && !verification
       ? new LayerOverlayHost({ binary: layerOverlayBinary(root) })

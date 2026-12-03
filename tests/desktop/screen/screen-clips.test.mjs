@@ -4,9 +4,12 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { root } from '../../../packages/runtime/src/index.mjs';
-import { isClipCommand } from '../../../apps/desktop/clip-command.mjs';
-import { ScreenshotFiles, screenshotDimensions } from '../../../apps/desktop/screenshot-files.mjs';
-import { ScreenClipFrames } from '../../../apps/desktop/screen-clip-frames.mjs';
+import { isClipCommand } from '../../../apps/desktop/main/screen/clip-command.mjs';
+import {
+  ScreenshotFiles,
+  screenshotDimensions,
+} from '../../../apps/desktop/main/screen/screenshot-files.mjs';
+import { ScreenClipFrames } from '../../../apps/desktop/main/screen/screen-clip-frames.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 
 test('only deliberate clip/screenshot requests activate the local command', () => {

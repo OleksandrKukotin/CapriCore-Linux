@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { conversationOnly } from '../../apps/desktop/conversation-route.mjs';
+import { conversationOnly } from '../../apps/desktop/main/conversation/conversation-route.mjs';
 import {
   createGatewayConfiguration,
   applyModelProfile,

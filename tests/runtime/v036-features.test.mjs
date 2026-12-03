@@ -18,7 +18,7 @@ import {
 } from '../../packages/runtime/src/personality.mjs';
 import { REPOSITORY } from '../../packages/installer/src/releases.mjs';
 import { listReleases } from '../../packages/installer/src/github-releases.mjs';
-import { visuallySleeping } from '../../apps/desktop/sleep-service.mjs';
+import { visuallySleeping } from '../../apps/desktop/main/app/sleep-service.mjs';
 import { PresenceModel } from '../../apps/desktop/renderer/presence-model.mjs';
 
 const parent = path.join(root, '.runtime/v036-unit');

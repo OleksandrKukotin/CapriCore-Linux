@@ -47,7 +47,11 @@ import { SettingsGuide } from './settings-guide.mjs';
 import { interferenceFrame } from './presence-model.mjs';
 import { CALL_VOICE_VOLUME_DEFAULT } from './call-audio-settings.mjs';
 import { dimmingFeatherWidth } from './dimming-settings.mjs';
-import { CAMERA_BACKGROUND_COLOR, CAMERA_HEIGHT, CAMERA_WIDTH } from '../call-camera-protocol.mjs';
+import {
+  CAMERA_BACKGROUND_COLOR,
+  CAMERA_HEIGHT,
+  CAMERA_WIDTH,
+} from '../main/call/call-camera-protocol.mjs';
 
 const raw = window.capri,
   ui = new InterfaceLanguage(),

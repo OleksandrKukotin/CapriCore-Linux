@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, existsSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { InferenceApi } from '../../../apps/desktop/inference-api.mjs';
+import { InferenceApi } from '../../../apps/desktop/main/models/inference-api.mjs';
 
 const google = {
   enabled: true,

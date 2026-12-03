@@ -10,7 +10,7 @@ import {
   avatarComposerProximity,
   avatarComposerStateChannel,
   avatarComposerUrl,
-} from '../../../apps/desktop/main/avatar-composer.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-composer.mjs';
 
 const workArea = { x: -1600, y: -180, width: 1600, height: 900 };
 const body = { x: -920, y: 80, width: 140, height: 210 };

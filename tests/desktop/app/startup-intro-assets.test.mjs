@@ -19,9 +19,9 @@ import {
   startupIntroSnapshot,
   startupIntroSourceFiles,
   validateStartupIntro,
-} from '../../../apps/desktop/startup-intro-assets.mjs';
-import { createDesktopResources } from '../../../apps/desktop/main/resources.mjs';
-import { resourceResponse } from '../../../apps/desktop/main/protocol.mjs';
+} from '../../../apps/desktop/main/app/startup-intro-assets.mjs';
+import { createDesktopResources } from '../../../apps/desktop/main/app/resources.mjs';
+import { resourceResponse } from '../../../apps/desktop/main/app/protocol.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';
 
 const temporaryFolder = temporaryFolders('capri-startup-intro-assets-unit-');

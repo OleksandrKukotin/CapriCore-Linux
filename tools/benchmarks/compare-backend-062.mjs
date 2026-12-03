@@ -6,8 +6,8 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import assert from 'node:assert/strict';
-import { DesktopCatalog } from '../../apps/desktop/desktop-catalog.mjs';
-import { sseData } from '../../apps/desktop/chat-service.mjs';
+import { DesktopCatalog } from '../../apps/desktop/main/app/desktop-catalog.mjs';
+import { sseData } from '../../apps/desktop/main/conversation/chat-service.mjs';
 const root = process.cwd(),
   baselineCommit = '1e4868a632d4765acd8cb297d3ed49e60b94799d';
 const parent = path.join(root, '.runtime/0.6.2/benchmarks');
@@ -18,16 +18,17 @@ const oldSource = (file) =>
     encoding: 'utf8',
     windowsHide: true,
   });
-const catalogSource = oldSource('apps/desktop/desktop-catalog.mjs').replace(
+const catalogSource = oldSource('apps/desktop/main/app/desktop-catalog.mjs').replace(
   /(from\s+)(['"])(\.[^'"]+)\2/g,
   (_all, prefix, quote, specifier) =>
     prefix +
     quote +
-    new URL(specifier, pathToFileURL(path.join(root, 'apps/desktop/desktop-catalog.mjs'))).href +
+    new URL(specifier, pathToFileURL(path.join(root, 'apps/desktop/main/app/desktop-catalog.mjs')))
+      .href +
     quote,
 );
 writeFileSync(path.join(folder, 'catalog.mjs'), catalogSource);
-const streamSource = oldSource('apps/desktop/chat-service.mjs');
+const streamSource = oldSource('apps/desktop/main/conversation/chat-service.mjs');
 const limit = streamSource.match(/const MAX_EVENT = [^;]+;/)[0];
 writeFileSync(
   path.join(folder, 'stream.mjs'),

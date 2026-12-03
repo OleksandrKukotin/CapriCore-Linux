@@ -14,7 +14,7 @@ import {
   voiceRuntimeKind,
 } from '../../../apps/desktop/main/voice/voice-catalog-service.mjs';
 import { VoiceTrainingService } from '../../../apps/desktop/main/voice/voice-training-service.mjs';
-import { speechModelsInstalled } from '../../../apps/desktop/language-models.mjs';
+import { speechModelsInstalled } from '../../../apps/desktop/main/voice/language-models.mjs';
 import {
   readVoiceSettings,
   readTrainingSettings,

@@ -11,11 +11,11 @@ import {
   AVATAR_SOURCE_REPAIR_MESSAGE,
   loadInstalledAvatar,
   requireCapriAvatar,
-} from '../../../apps/desktop/avatar-catalog.mjs';
-import { createDesktopResources } from '../../../apps/desktop/main/resources.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
+import { createDesktopResources } from '../../../apps/desktop/main/app/resources.mjs';
 import { hangingCelAssetNames } from '../../../apps/desktop/renderer/hanging-cels.mjs';
-import { resourceResponse } from '../../../apps/desktop/main/protocol.mjs';
-import { musicArtworkSourceFiles } from '../../../apps/desktop/music-artwork.mjs';
+import { resourceResponse } from '../../../apps/desktop/main/app/protocol.mjs';
+import { musicArtworkSourceFiles } from '../../../apps/desktop/main/avatar/music-artwork.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';
 
 const temporaryFolder = temporaryFolders('capri-avatar-installation-unit-');

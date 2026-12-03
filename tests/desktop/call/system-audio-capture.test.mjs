@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SystemAudioCapture } from '../../../apps/desktop/system-audio-capture.mjs';
+import { SystemAudioCapture } from '../../../apps/desktop/main/call/system-audio-capture.mjs';
 import { MicrophoneClient } from '../../../apps/desktop/renderer/microphone.mjs';
 
 test('system audio requires exact frame, active session, recent consent and a real gesture', () => {

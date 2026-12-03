@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
-import { createDesktopResources } from '../../apps/desktop/main/resources.mjs';
+import { createDesktopResources } from '../../apps/desktop/main/app/resources.mjs';
 
 const runtimeConfiguration = new Set([
   'config/models/memory-estimates.json',

@@ -4,11 +4,17 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } fro
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { root } from '../../../packages/runtime/src/index.mjs';
-import { loadAvatarCatalog, requireCapriAvatar } from '../../../apps/desktop/avatar-catalog.mjs';
-import { AvatarStreamParser, avatarInstructions } from '../../../apps/desktop/avatar-protocol.mjs';
-import { AvatarState } from '../../../apps/desktop/avatar-state.mjs';
-import { ChatService } from '../../../apps/desktop/chat-service.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
+import {
+  loadAvatarCatalog,
+  requireCapriAvatar,
+} from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
+import {
+  AvatarStreamParser,
+  avatarInstructions,
+} from '../../../apps/desktop/main/avatar/avatar-protocol.mjs';
+import { AvatarState } from '../../../apps/desktop/main/avatar/avatar-state.mjs';
+import { ChatService } from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
 
 const catalog = requireCapriAvatar(root);
 const sprites = catalog.publicSprites();

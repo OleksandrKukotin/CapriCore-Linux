@@ -6,8 +6,8 @@ import path from 'node:path';
 import {
   INFERENCE_STARTUP_DEFAULTS,
   inferenceStartupSettings,
-} from '../../../apps/desktop/inference-startup.mjs';
-import { Preferences } from '../../../apps/desktop/preferences.mjs';
+} from '../../../apps/desktop/main/models/inference-startup.mjs';
+import { Preferences } from '../../../apps/desktop/main/app/preferences.mjs';
 
 test('API startup defaults skip local language weights and accept only the explicit boolean policy', () => {
   assert.deepEqual(INFERENCE_STARTUP_DEFAULTS, { skipLocalModelOnApi: true });

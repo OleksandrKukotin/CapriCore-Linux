@@ -7,7 +7,7 @@ import {
   interferenceFrame,
   interfaceFloat,
 } from '../../../apps/desktop/renderer/presence-model.mjs';
-import { spriteHit, validateRegions } from '../../../apps/desktop/geometry.mjs';
+import { spriteHit, validateRegions } from '../../../apps/desktop/main/app/geometry.mjs';
 
 test('presence follows text and audio independently and rejects stale text', () => {
   let clock = 0;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ControlWindowLayer } from '../../../apps/desktop/main/control-window-layer.mjs';
+import { ControlWindowLayer } from '../../../apps/desktop/main/app/control-window-layer.mjs';
 
 function fixture() {
   const saved = { alwaysOnTop: true },

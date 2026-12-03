@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { ChatService } from '../../../apps/desktop/chat-service.mjs';
-import { ContextSampler } from '../../../apps/desktop/context-usage.mjs';
-import { conversationBudget } from '../../../apps/desktop/conversation-budget.mjs';
+import { ChatService } from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { ContextSampler } from '../../../apps/desktop/main/conversation/context-usage.mjs';
+import { conversationBudget } from '../../../apps/desktop/main/conversation/conversation-budget.mjs';
 
 async function capture(text, extra = {}) {
   const store = {

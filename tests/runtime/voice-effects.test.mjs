@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { root } from '../../packages/runtime/src/index.mjs';
-import { Preferences } from '../../apps/desktop/preferences.mjs';
+import { Preferences } from '../../apps/desktop/main/app/preferences.mjs';
 import {
   VOICE_EFFECT_DEFAULTS,
   VOICE_EFFECT_PRESETS,

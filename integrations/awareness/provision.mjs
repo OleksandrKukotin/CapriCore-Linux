@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { layerOverlayBinary } from '../../apps/desktop/main/layer-overlay.mjs';
+import { layerOverlayBinary } from '../../apps/desktop/main/app/layer-overlay.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 

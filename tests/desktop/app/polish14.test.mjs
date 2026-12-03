@@ -4,18 +4,18 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { ActionApprovals } from '../../../apps/desktop/action-broker.mjs';
-import { Confirmations } from '../../../apps/desktop/main/confirmations.mjs';
-import { localizedDialog } from '../../../apps/desktop/main/localized-dialog.mjs';
-import { DesktopCatalog } from '../../../apps/desktop/desktop-catalog.mjs';
+import { ActionApprovals } from '../../../apps/desktop/main/conversation/action-broker.mjs';
+import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
+import { localizedDialog } from '../../../apps/desktop/main/app/localized-dialog.mjs';
+import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
 import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
 import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
 import { WakeFeedback } from '../../../apps/desktop/renderer/wake-feedback.mjs';
-import { settingsBounds } from '../../../apps/desktop/main/settings-window.mjs';
+import { settingsBounds } from '../../../apps/desktop/main/app/settings-window.mjs';
 import { SPEECH_DEFAULTS } from '../../../apps/desktop/renderer/speech-settings.mjs';
-import { INITIATIVE_DEFAULTS } from '../../../apps/desktop/initiative-settings.mjs';
-import { InitiativeService } from '../../../apps/desktop/initiative-service.mjs';
-import { registerCompanionIpc } from '../../../apps/desktop/main/companion-ipc.mjs';
+import { INITIATIVE_DEFAULTS } from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
+import { InitiativeService } from '../../../apps/desktop/main/initiative/initiative-service.mjs';
+import { registerCompanionIpc } from '../../../apps/desktop/main/app/companion-ipc.mjs';
 import { createServer } from 'node:http';
 
 async function fixture(t, bridge = async () => ({ ok: true })) {

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { AttachmentViewer } from '../../../apps/desktop/main/attachment-viewer.mjs';
+import { AttachmentViewer } from '../../../apps/desktop/main/conversation/attachment-viewer.mjs';
 
 function fixture({ delayed = false } = {}) {
   const id = randomUUID(),

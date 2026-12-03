@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { standaloneCalculation, toolDomain } from '../../../apps/desktop/task-route.mjs';
+import {
+  standaloneCalculation,
+  toolDomain,
+} from '../../../apps/desktop/main/conversation/task-route.mjs';
 import { isScientificExpression } from '../../../integrations/desktop-actions/math-expression.mjs';
 
 test('standalone math accepts complete scientific expressions while preserving factorials and app wording', () => {

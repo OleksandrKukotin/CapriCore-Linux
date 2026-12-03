@@ -5,7 +5,7 @@ import path from 'node:path';
 import {
   DesktopAiDiscovery,
   installedAiClis,
-} from '../../../apps/desktop/desktop-ai-discovery.mjs';
+} from '../../../apps/desktop/main/models/desktop-ai-discovery.mjs';
 
 test('CLI discovery inspects only fixed command filenames in PATH and never runs them or reads credentials', () => {
   const inspected = [],

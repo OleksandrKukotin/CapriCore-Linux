@@ -7,17 +7,17 @@ import {
   prepareScreenObservationContext,
   MODEL_IMAGES_UNSUPPORTED_MESSAGE,
   isModelImagesUnsupported,
-} from '../../../apps/desktop/screen-observation.mjs';
+} from '../../../apps/desktop/main/screen/screen-observation.mjs';
 import { screenChanged, SAMPLE_BYTES } from '../../../apps/desktop/renderer/screen-change.mjs';
 import {
   screenObserverModel,
   rejectUnsupportedModelImages,
-} from '../../../apps/desktop/screen-observer-model.mjs';
-import { ChatService } from '../../../apps/desktop/chat-service.mjs';
+} from '../../../apps/desktop/main/screen/screen-observer-model.mjs';
+import { ChatService } from '../../../apps/desktop/main/conversation/chat-service.mjs';
 import {
   CAPRI_VISUAL_REFERENCE,
   CAPRI_SCREEN_SELF,
-} from '../../../apps/desktop/screen-identity.mjs';
+} from '../../../apps/desktop/main/screen/screen-identity.mjs';
 
 const signature = (value = 0) => new Uint8Array(SAMPLE_BYTES).fill(value);
 test('text-only and failed screen observations let the turn proceed without old frames', async () => {

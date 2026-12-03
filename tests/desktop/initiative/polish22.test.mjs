@@ -5,23 +5,26 @@ import * as fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { wantsVoiceFollowUp } from '../../../apps/desktop/main/voice/voice-follow-up.mjs';
-import { settingsBounds, settingsHelpBounds } from '../../../apps/desktop/main/settings-window.mjs';
+import {
+  settingsBounds,
+  settingsHelpBounds,
+} from '../../../apps/desktop/main/app/settings-window.mjs';
 import {
   INITIATIVE_DEFAULTS,
   validateInitiative,
   quietHour,
-} from '../../../apps/desktop/initiative-settings.mjs';
-import { InitiativeService } from '../../../apps/desktop/initiative-service.mjs';
+} from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
+import { InitiativeService } from '../../../apps/desktop/main/initiative/initiative-service.mjs';
 import { FileService } from '../../../integrations/filesystem/service.mjs';
 import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
 import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
-import { TimeConversation } from '../../../apps/desktop/time-conversation.mjs';
-import { ReminderDelivery } from '../../../apps/desktop/reminder-delivery.mjs';
-import { speakReminder } from '../../../apps/desktop/reminder-playback.mjs';
+import { TimeConversation } from '../../../apps/desktop/main/initiative/time-conversation.mjs';
+import { ReminderDelivery } from '../../../apps/desktop/main/initiative/reminder-delivery.mjs';
+import { speakReminder } from '../../../apps/desktop/main/initiative/reminder-playback.mjs';
 import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
-import { SleepService, visuallySleeping } from '../../../apps/desktop/sleep-service.mjs';
-import { ActionReplyFilter } from '../../../apps/desktop/action-replies.mjs';
-import { createIpcHandler, settingsVersion } from '../../../apps/desktop/main/ipc.mjs';
+import { SleepService, visuallySleeping } from '../../../apps/desktop/main/app/sleep-service.mjs';
+import { ActionReplyFilter } from '../../../apps/desktop/main/conversation/action-replies.mjs';
+import { createIpcHandler, settingsVersion } from '../../../apps/desktop/main/app/ipc.mjs';
 
 const cleanup = new Map();
 async function temp(t) {
