@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import test from 'node:test';
-import { MicrophoneService } from '../../../apps/desktop/microphone-service.mjs';
+import { MicrophoneService } from '../../../apps/desktop/main/voice/microphone-service.mjs';
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 

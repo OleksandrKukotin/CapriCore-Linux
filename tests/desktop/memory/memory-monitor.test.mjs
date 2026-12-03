@@ -17,24 +17,27 @@ import {
   ResourceWarnings,
   sparkline,
 } from '../../../apps/desktop/renderer/memory-hud.mjs';
-import { ProcessLoadSampler } from '../../../apps/desktop/process-load.mjs';
+import { ProcessLoadSampler } from '../../../apps/desktop/main/app/process-load.mjs';
 import {
   cpuPackageTemperature,
   CpuSampler,
   readCpuTemperature,
   resourceDiskUsage,
-} from '../../../apps/desktop/system-resources.mjs';
+} from '../../../apps/desktop/main/app/system-resources.mjs';
 import {
   resourceMonitorDisplay,
   resourceMonitorNeedsProcessLoad,
 } from '../../../apps/desktop/renderer/resource-metrics.mjs';
-import { ContextSampler, contextUsage } from '../../../apps/desktop/context-usage.mjs';
+import {
+  ContextSampler,
+  contextUsage,
+} from '../../../apps/desktop/main/conversation/context-usage.mjs';
 import {
   COMPANION_DEFAULTS,
   monitorDisplayChange,
   validateCompanionSettings,
-} from '../../../apps/desktop/companion-settings.mjs';
-import { startModelServices } from '../../../apps/desktop/model-startup.mjs';
+} from '../../../apps/desktop/main/app/companion-settings.mjs';
+import { startModelServices } from '../../../apps/desktop/main/models/model-startup.mjs';
 
 test('memory readings reject unavailable values and choose pressure per GPU, never pool incompatible cards', () => {
   const gpus = parseGpuMemory(

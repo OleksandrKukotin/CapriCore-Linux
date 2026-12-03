@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import test from 'node:test';
-import { AvatarDetach, avatarDragCanTeleport } from '../../../apps/desktop/main/avatar-detach.mjs';
+import {
+  AvatarDetach,
+  avatarDragCanTeleport,
+} from '../../../apps/desktop/main/avatar/avatar-detach.mjs';
 import {
   avatarDockFrame,
   avatarDockPoint,
@@ -11,8 +14,8 @@ import {
   nearestDisplayAvatarDock,
   pointInReservedDesktop,
   visibleAvatarDock,
-} from '../../../apps/desktop/avatar-docking.mjs';
-import { avatarDropOutside, spriteGrabPoint } from '../../../apps/desktop/geometry.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-docking.mjs';
+import { avatarDropOutside, spriteGrabPoint } from '../../../apps/desktop/main/app/geometry.mjs';
 import {
   arrivalStart,
   boltOnlyFrames,

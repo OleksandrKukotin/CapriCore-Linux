@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { Preferences } from '../../../apps/desktop/preferences.mjs';
+import { Preferences } from '../../../apps/desktop/main/app/preferences.mjs';
 import {
   callAudioCommand,
   callAudioState,
   callAudioPreferences,
   callOutputDevices,
   speakerSelectionAllowed,
-} from '../../../apps/desktop/main/call-audio.mjs';
+} from '../../../apps/desktop/main/call/call-audio.mjs';
 
 test('a muted call voice survives preference reload without enabling model-selected call replies', (t) => {
   const parent = path.resolve(tmpdir());

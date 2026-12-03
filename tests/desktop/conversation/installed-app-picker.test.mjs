@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chmodSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { DesktopCatalog } from '../../../apps/desktop/desktop-catalog.mjs';
+import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
 const parent = path.resolve('.runtime/0.6.2/app-picker-tests');
 mkdirSync(parent, { recursive: true });
 test('owner search caches discoveries without granting access and revalidates before an explicit launch grant', async () => {

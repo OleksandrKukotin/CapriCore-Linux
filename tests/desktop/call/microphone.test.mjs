@@ -5,11 +5,11 @@ import {
   MicrophoneService,
   EchoGuard,
   audioPermission,
-} from '../../../apps/desktop/microphone-service.mjs';
+} from '../../../apps/desktop/main/voice/microphone-service.mjs';
 import { PCMFramer } from '../../../apps/desktop/renderer/microphone-worklet.mjs';
 import { MicrophoneClient } from '../../../apps/desktop/renderer/microphone.mjs';
-import { handsFreeReply } from '../../../apps/desktop/lemonade-dialogue.mjs';
-import { validateCompanionSettings } from '../../../apps/desktop/companion-settings.mjs';
+import { handsFreeReply } from '../../../apps/desktop/main/conversation/lemonade-dialogue.mjs';
+import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
 
 function fixture(config = {}) {
   const worker = new EventEmitter();

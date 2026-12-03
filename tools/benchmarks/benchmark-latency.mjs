@@ -2,10 +2,13 @@
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
-import { ChatService } from '../../apps/desktop/chat-service.mjs';
-import { VoiceService } from '../../apps/desktop/voice-service.mjs';
-import { TranscriptStore } from '../../apps/desktop/storage.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
+import { ChatService } from '../../apps/desktop/main/conversation/chat-service.mjs';
+import { VoiceService } from '../../apps/desktop/main/voice/voice-service.mjs';
+import { TranscriptStore } from '../../apps/desktop/main/app/storage.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 import {
   root,
   settings,

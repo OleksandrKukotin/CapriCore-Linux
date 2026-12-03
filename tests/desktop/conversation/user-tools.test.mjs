@@ -10,8 +10,11 @@ import {
   rmSync,
 } from 'node:fs';
 import path from 'node:path';
-import { UserTools } from '../../../apps/desktop/user-tools.mjs';
-import { toolManifest, validateToolArguments } from '../../../apps/desktop/tool-manifest.mjs';
+import { UserTools } from '../../../apps/desktop/main/conversation/user-tools.mjs';
+import {
+  toolManifest,
+  validateToolArguments,
+} from '../../../apps/desktop/main/conversation/tool-manifest.mjs';
 const parent = path.resolve('.runtime/0.6.2/tool-tests');
 mkdirSync(parent, { recursive: true });
 // Use an owned copy of the runtime so tests never touch the host's.

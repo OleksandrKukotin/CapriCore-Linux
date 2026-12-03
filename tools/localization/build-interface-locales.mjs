@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { root } from '../../packages/runtime/src/index.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 import { validateLocaleTranslation } from './interface-locale-validation.mjs';
 
 const directory = path.join(root, 'apps/desktop/locales');

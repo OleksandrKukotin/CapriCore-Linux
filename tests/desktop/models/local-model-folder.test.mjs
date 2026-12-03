@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { mkdtemp, mkdir, stat } from 'node:fs/promises';
-import { openLocalModelFolder } from '../../../apps/desktop/local-model-folder.mjs';
+import { openLocalModelFolder } from '../../../apps/desktop/main/models/local-model-folder.mjs';
 
 test('opening an empty model store works before any model is installed and separates HF downloads', async () => {
   const parent = path.resolve('.runtime/model-folder-tests');

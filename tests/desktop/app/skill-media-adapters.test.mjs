@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createMediaSkills } from '../../../apps/desktop/main/media-skills.mjs';
+import { createMediaSkills } from '../../../apps/desktop/main/conversation/media-skills.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 
 test('media skills keep lifecycle and settings output while excluding live capture data', async () => {

@@ -7,7 +7,10 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { _electron as electron } from 'playwright-core';
 import { root, runtime, initialize, environment } from '../../packages/runtime/src/index.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 const catalog = loadAvatarCatalog(path.join(root, ACTIVE_AVATAR_CATALOG));
 
 const parent = path.join(root, '.runtime/visual-verification');

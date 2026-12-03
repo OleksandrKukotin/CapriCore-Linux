@@ -5,8 +5,11 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { ChatService } from '../../apps/desktop/chat-service.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
+import { ChatService } from '../../apps/desktop/main/conversation/chat-service.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 import {
   root,
   settings,

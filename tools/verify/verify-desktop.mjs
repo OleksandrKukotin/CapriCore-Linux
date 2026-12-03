@@ -15,7 +15,10 @@ import {
   stopManaged,
   chat as coreChat,
 } from '../../packages/runtime/src/index.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 
 const real = process.argv.includes('--real');
 const routing = process.argv.includes('--routing');

@@ -4,10 +4,13 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { ChatService } from '../../apps/desktop/chat-service.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
-import { AvatarStreamParser } from '../../apps/desktop/avatar-protocol.mjs';
-import { repeatedPhrasing } from '../../apps/desktop/dialogue-style.mjs';
+import { ChatService } from '../../apps/desktop/main/conversation/chat-service.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
+import { AvatarStreamParser } from '../../apps/desktop/main/avatar/avatar-protocol.mjs';
+import { repeatedPhrasing } from '../../apps/desktop/main/conversation/dialogue-style.mjs';
 import { plainDialogueText } from '../../packages/runtime/src/text.mjs';
 import { root, settings, runtime } from '../../packages/runtime/src/index.mjs';
 import { defaultPersonality } from '../../packages/runtime/src/personality.mjs';

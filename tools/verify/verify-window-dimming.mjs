@@ -277,7 +277,7 @@ try {
       win.setBounds(initial, false);
       return { initial, after, scale: screen.getDisplayMatching(after).scaleFactor };
     },
-    path.join(root, 'apps/desktop/main/pointer-controller.mjs'),
+    path.join(root, 'apps/desktop/main/app/pointer-controller.mjs'),
   );
   assert.ok(
     Math.abs(drag.initial.width - drag.after.width) <= 1 &&

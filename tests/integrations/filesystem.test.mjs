@@ -7,7 +7,7 @@ import { root } from '../../packages/runtime/src/index.mjs';
 import { FilePermissions } from '../../integrations/filesystem/permissions.mjs';
 import { FileService } from '../../integrations/filesystem/service.mjs';
 import plugin from '../../integrations/filesystem/index.mjs';
-import { ActionBroker } from '../../apps/desktop/action-broker.mjs';
+import { ActionBroker } from '../../apps/desktop/main/conversation/action-broker.mjs';
 
 async function fixture(t) {
   const parent = path.join(root, '.runtime/test-data');

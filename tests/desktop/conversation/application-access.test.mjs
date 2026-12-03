@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { ApplicationAccess } from '../../../apps/desktop/application-access.mjs';
+import { ApplicationAccess } from '../../../apps/desktop/main/app/application-access.mjs';
 const parent = path.resolve('.runtime/0.6.2/test-access');
 mkdirSync(parent, { recursive: true });
 test('pause persists before cancellation, blocks writes and preserves unrelated capabilities', async () => {

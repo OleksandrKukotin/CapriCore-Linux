@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { settingsApi } from '../../../apps/desktop/renderer/settings-api.mjs';
 import { ConfirmationRequests } from '../../../apps/desktop/renderer/confirmation-requests.mjs';
-import { Confirmations } from '../../../apps/desktop/main/confirmations.mjs';
+import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
 
 test('restart is an explicit current choice and cannot approve an unrelated confirmation', async () => {
   const events = [];

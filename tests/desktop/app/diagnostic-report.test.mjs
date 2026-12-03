@@ -13,12 +13,12 @@ import {
 import { redactor } from '../../../apps/desktop/diagnostics/redact.mjs';
 import { diagnosticState } from '../../../apps/desktop/diagnostics/state.mjs';
 import { diagnosticZip } from '../../../apps/desktop/diagnostics/archive.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
-import { registerCompanionIpc } from '../../../apps/desktop/main/companion-ipc.mjs';
-import { createIpcHandler } from '../../../apps/desktop/main/ipc.mjs';
-import { SETTINGS_CHANNELS } from '../../../apps/desktop/main/settings-channels.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
+import { registerCompanionIpc } from '../../../apps/desktop/main/app/companion-ipc.mjs';
+import { createIpcHandler } from '../../../apps/desktop/main/app/ipc.mjs';
+import { SETTINGS_CHANNELS } from '../../../apps/desktop/main/app/settings-channels.mjs';
 import { readFileSync } from 'node:fs';
-import { ACTIVE_AVATAR_CATALOG } from '../../../apps/desktop/avatar-catalog.mjs';
+import { ACTIVE_AVATAR_CATALOG } from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
 import { probeResourceUsage } from '../../../apps/desktop/diagnostics/resources.mjs';
 import {
   privateLog,

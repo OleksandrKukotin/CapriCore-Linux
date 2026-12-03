@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { validateCompanionSettings } from '../../../apps/desktop/companion-settings.mjs';
-import { AvatarDetach } from '../../../apps/desktop/main/avatar-detach.mjs';
+import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
+import { AvatarDetach } from '../../../apps/desktop/main/avatar/avatar-detach.mjs';
 import { dragLightningGeometry } from '../../../apps/desktop/renderer/avatar-drag-tether.mjs';
 
 const command = {

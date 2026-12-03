@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HuggingFaceService } from '../../../apps/desktop/huggingface-service.mjs';
+import { HuggingFaceService } from '../../../apps/desktop/main/models/huggingface-service.mjs';
 
 function deferred() {
   let resolve;

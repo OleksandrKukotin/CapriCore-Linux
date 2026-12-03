@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { callResponseGenerator } from '../../../apps/desktop/call-response.mjs';
+import { callResponseGenerator } from '../../../apps/desktop/main/call/call-response.mjs';
 
 test('call routing sees one approved prompt and cannot call tools or access private history', async () => {
   const signal = new AbortController().signal;

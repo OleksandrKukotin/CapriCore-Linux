@@ -4,10 +4,13 @@ import {
   INITIATIVE_DEFAULTS,
   validateInitiative,
   quietHour,
-} from '../../../apps/desktop/initiative-settings.mjs';
-import { InitiativePolicy, validateObservation } from '../../../apps/desktop/initiative-policy.mjs';
-import { InitiativeService } from '../../../apps/desktop/initiative-service.mjs';
-import { initiativeGenerator } from '../../../apps/desktop/initiative-generator.mjs';
+} from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
+import {
+  InitiativePolicy,
+  validateObservation,
+} from '../../../apps/desktop/main/initiative/initiative-policy.mjs';
+import { InitiativeService } from '../../../apps/desktop/main/initiative/initiative-service.mjs';
+import { initiativeGenerator } from '../../../apps/desktop/main/initiative/initiative-generator.mjs';
 
 const timestamp = 1800000000000;
 function fixture() {

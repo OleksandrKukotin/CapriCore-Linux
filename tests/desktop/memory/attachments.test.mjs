@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { crc32 } from 'node:zlib';
-import { AttachmentDrafts } from '../../../apps/desktop/attachments.mjs';
-import { VisualService } from '../../../apps/desktop/visual-service.mjs';
+import { AttachmentDrafts } from '../../../apps/desktop/main/conversation/attachments.mjs';
+import { VisualService } from '../../../apps/desktop/main/screen/visual-service.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 
 function officeFixture(member, text) {

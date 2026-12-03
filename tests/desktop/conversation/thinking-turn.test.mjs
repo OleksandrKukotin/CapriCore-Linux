@@ -2,19 +2,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { ChatService, validateInput } from '../../../apps/desktop/chat-service.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
-import { VisualService } from '../../../apps/desktop/visual-service.mjs';
+import {
+  ChatService,
+  validateInput,
+} from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
+import { VisualService } from '../../../apps/desktop/main/screen/visual-service.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
 import {
   THINKING_INSTRUCTION,
   validateThinkingBriefing,
   VisibleAnswerStream,
-} from '../../../apps/desktop/thinking-mode.mjs';
+} from '../../../apps/desktop/main/conversation/thinking-mode.mjs';
 import {
   sanitizeAvatarComposerState,
   validateAvatarComposerAction,
-} from '../../../apps/desktop/main/avatar-composer-bridge.mjs';
+} from '../../../apps/desktop/main/avatar/avatar-composer-bridge.mjs';
 
 function fixture(options = {}) {
   const messages = [],

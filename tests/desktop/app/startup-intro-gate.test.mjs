@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { StartupIntroGate } from '../../../apps/desktop/main/startup-intro.mjs';
+import { StartupIntroGate } from '../../../apps/desktop/main/app/startup-intro.mjs';
 
 test('a cold process grants exactly one startup presentation and pending reads have no side effects', () => {
   const gate = new StartupIntroGate({ enabled: true });

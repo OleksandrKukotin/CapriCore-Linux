@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VisibleAnswerStream } from '../../../apps/desktop/thinking-mode.mjs';
+import { VisibleAnswerStream } from '../../../apps/desktop/main/conversation/thinking-mode.mjs';
 
 function visible(chunks) {
   const stream = new VisibleAnswerStream();

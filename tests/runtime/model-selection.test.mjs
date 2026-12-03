@@ -12,7 +12,7 @@ import {
   saveModelProfile,
   saveContextWindow,
 } from '../../packages/runtime/src/hardware/model-profile.mjs';
-import { ModelService } from '../../apps/desktop/model-service.mjs';
+import { ModelService } from '../../apps/desktop/main/models/model-service.mjs';
 import { pullModel } from '../../packages/runtime/src/providers/pull-model.mjs';
 const hardware = {
   ramBytes: 48 * 2 ** 30,

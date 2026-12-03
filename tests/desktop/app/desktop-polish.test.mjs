@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Confirmations } from '../../../apps/desktop/main/confirmations.mjs';
-import { ScreenCapturePolicy } from '../../../apps/desktop/screen-capture-policy.mjs';
-import { VoiceService } from '../../../apps/desktop/voice-service.mjs';
+import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
+import { ScreenCapturePolicy } from '../../../apps/desktop/main/screen/screen-capture-policy.mjs';
+import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import {
   savePersonality,
   readPersonality,

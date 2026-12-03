@@ -14,7 +14,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
-import { registerCompanionIpc } from '../../apps/desktop/main/companion-ipc.mjs';
+import { registerCompanionIpc } from '../../apps/desktop/main/app/companion-ipc.mjs';
 import { personaPrompt, initialize, runtime } from '../../packages/runtime/src/context.mjs';
 import {
   defaultPersonality,

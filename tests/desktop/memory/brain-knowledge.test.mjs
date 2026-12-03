@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync, unlinkSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
-import { BrainKnowledge } from '../../../apps/desktop/brain-knowledge.mjs';
+import { BrainKnowledge } from '../../../apps/desktop/main/memory/brain-knowledge.mjs';
 const parent = path.resolve('.runtime/0.6.2/brain-tests');
 mkdirSync(parent, { recursive: true });
 test('offline indexing retrieves source fragments, never shares with an API by default and removes deleted sources', async () => {

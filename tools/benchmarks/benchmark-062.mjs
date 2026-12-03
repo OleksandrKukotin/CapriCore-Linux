@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { DesktopCatalog } from '../../apps/desktop/desktop-catalog.mjs';
-import { sseData } from '../../apps/desktop/chat-service.mjs';
+import { DesktopCatalog } from '../../apps/desktop/main/app/desktop-catalog.mjs';
+import { sseData } from '../../apps/desktop/main/conversation/chat-service.mjs';
 import { root } from '../../packages/runtime/src/host/paths.mjs';
 
 const phase = process.argv[2];

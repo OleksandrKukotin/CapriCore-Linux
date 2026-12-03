@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { VisualService, snapshotBytes } from '../../../apps/desktop/visual-service.mjs';
+import { VisualService, snapshotBytes } from '../../../apps/desktop/main/screen/visual-service.mjs';
 import { visionImage } from '../../fixtures/vision-image.mjs';
-import { CAPRI_SCREEN_SELF } from '../../../apps/desktop/screen-identity.mjs';
+import { CAPRI_SCREEN_SELF } from '../../../apps/desktop/main/screen/screen-identity.mjs';
 
 test('snapshot inference preserves the typed image warning and hides other provider error details', async () => {
   for (const [code, unsupported] of [

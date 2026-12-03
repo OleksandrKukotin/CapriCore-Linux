@@ -10,8 +10,8 @@ import {
   layerOverlayBinary,
   layerOverlayScreen,
   layerOverlayWindowClass,
-} from '../../../apps/desktop/main/layer-overlay.mjs';
-import { spriteDragBounds, spriteDragHit } from '../../../apps/desktop/geometry.mjs';
+} from '../../../apps/desktop/main/app/layer-overlay.mjs';
+import { spriteDragBounds, spriteDragHit } from '../../../apps/desktop/main/app/geometry.mjs';
 
 /** Decode the frames written to the overlay's stdin. */
 function decode(buffer) {

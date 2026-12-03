@@ -12,11 +12,15 @@ import path from 'node:path';
 import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
-import { ChatService, sseData, validateInput } from '../../../apps/desktop/chat-service.mjs';
-import { CompanionActions } from '../../../apps/desktop/companion-actions.mjs';
-import { createOwnerMemory } from '../../../apps/desktop/main/conversation-skills.mjs';
-import { clearSavedMemory } from '../../../apps/desktop/memory-controls.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
+import {
+  ChatService,
+  sseData,
+  validateInput,
+} from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
+import { createOwnerMemory } from '../../../apps/desktop/main/conversation/conversation-skills.mjs';
+import { clearSavedMemory } from '../../../apps/desktop/main/memory/memory-controls.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 import { root } from '../../../packages/runtime/src/index.mjs';
 import {
@@ -30,7 +34,7 @@ import {
   ownerNoteRequest,
   recallOwnerNote,
   saveOwnerNote,
-} from '../../../apps/desktop/owner-notes.mjs';
+} from '../../../apps/desktop/main/memory/owner-notes.mjs';
 
 const fixtureDirectory = (name) => mkdtempSync(path.join(os.tmpdir(), `capri-${name}-`));
 function store() {

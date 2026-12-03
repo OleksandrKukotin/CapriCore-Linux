@@ -15,8 +15,8 @@ import {
   voiceRuntime,
   voiceRuntimeKind,
   voiceRuntimes,
-} from '../../apps/desktop/voice-catalog-service.mjs';
-import { speechModelsInstalled } from '../../apps/desktop/language-models.mjs';
+} from '../../apps/desktop/main/voice/voice-catalog-service.mjs';
+import { speechModelsInstalled } from '../../apps/desktop/main/voice/language-models.mjs';
 import { readVoiceSettings } from '../../packages/runtime/src/voice-settings.mjs';
 import { requiresPrivacyRestart } from '../../packages/runtime/src/host/processes.mjs';
 import { voiceDeviceLaunch } from '../../packages/runtime/src/hardware/model-devices.mjs';

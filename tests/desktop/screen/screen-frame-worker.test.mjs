@@ -11,7 +11,7 @@ import {
   kdeSession,
   waylandDisplay,
   workspaceCrop,
-} from '../../../apps/desktop/screen-frame-worker.mjs';
+} from '../../../apps/desktop/main/screen/screen-frame-worker.mjs';
 
 function png(width, height) {
   const bytes = Buffer.alloc(40);

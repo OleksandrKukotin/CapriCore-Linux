@@ -5,7 +5,7 @@ import { GlitchSchedule } from '../../../apps/desktop/renderer/glitch-settings.m
 import {
   COMPANION_DEFAULTS,
   validateCompanionSettings,
-} from '../../../apps/desktop/companion-settings.mjs';
+} from '../../../apps/desktop/main/app/companion-settings.mjs';
 
 test('existing companion preferences gain bounded visual settings without losing wake options', () => {
   const value = validateCompanionSettings({ wakeSound: 'off', buttonFeedback: false });

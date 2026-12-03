@@ -9,7 +9,7 @@ import path from 'node:path';
 import { probeHardware } from '../../../packages/runtime/src/hardware/probe.mjs';
 import { redactor } from './redact.mjs';
 import { diagnosticZip } from './archive.mjs';
-import { ACTIVE_AVATAR_CATALOG } from '../avatar-catalog.mjs';
+import { ACTIVE_AVATAR_CATALOG } from '../main/avatar/avatar-catalog.mjs';
 import { diagnosticState, isDiagnosticControlValue } from './state.mjs';
 import { diagnosticModelId } from '../../../packages/runtime/src/privacy-log.mjs';
 

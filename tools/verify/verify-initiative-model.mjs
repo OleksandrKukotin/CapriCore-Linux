@@ -12,12 +12,15 @@ import {
   settings,
   personaPrompt,
 } from '../../packages/runtime/src/index.mjs';
-import { ChatService } from '../../apps/desktop/chat-service.mjs';
-import { CompanionRpc } from '../../apps/desktop/gateway-rpc.mjs';
-import { initiativeGenerator } from '../../apps/desktop/initiative-generator.mjs';
-import { InitiativeService } from '../../apps/desktop/initiative-service.mjs';
-import { INITIATIVE_DEFAULTS } from '../../apps/desktop/initiative-settings.mjs';
-import { loadAvatarCatalog, ACTIVE_AVATAR_CATALOG } from '../../apps/desktop/avatar-catalog.mjs';
+import { ChatService } from '../../apps/desktop/main/conversation/chat-service.mjs';
+import { CompanionRpc } from '../../apps/desktop/main/conversation/gateway-rpc.mjs';
+import { initiativeGenerator } from '../../apps/desktop/main/initiative/initiative-generator.mjs';
+import { InitiativeService } from '../../apps/desktop/main/initiative/initiative-service.mjs';
+import { INITIATIVE_DEFAULTS } from '../../apps/desktop/main/initiative/initiative-settings.mjs';
+import {
+  loadAvatarCatalog,
+  ACTIVE_AVATAR_CATALOG,
+} from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 const parent = path.join(root, '.runtime/initiative-verification');
 mkdirSync(parent, { recursive: true });
 const folder = mkdtempSync(path.join(parent, 'run-'));

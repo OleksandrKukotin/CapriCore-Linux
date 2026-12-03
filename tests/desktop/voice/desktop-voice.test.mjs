@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { SentenceBuffer, VoiceService, spokenText } from '../../../apps/desktop/voice-service.mjs';
+import {
+  SentenceBuffer,
+  VoiceService,
+  spokenText,
+} from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { VoicePlayer } from '../../../apps/desktop/renderer/voice-player.mjs';
 import { VOICE_EFFECT_PRESETS } from '../../../apps/desktop/renderer/voice-effects-settings.mjs';
 import { speechLanguageMismatch } from '../../../apps/desktop/renderer/speech-text.mjs';
 import { randomUUID } from 'node:crypto';
-import { ChatService } from '../../../apps/desktop/chat-service.mjs';
+import { ChatService } from '../../../apps/desktop/main/conversation/chat-service.mjs';
 import {
   configureResponseTimings,
   withResponseTiming,

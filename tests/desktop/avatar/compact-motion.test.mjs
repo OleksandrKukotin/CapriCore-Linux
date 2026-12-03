@@ -6,7 +6,7 @@ import {
   floatLimits,
   validateMotionSettings,
 } from '../../../apps/desktop/renderer/motion-settings.mjs';
-import { validateCompanionSettings } from '../../../apps/desktop/companion-settings.mjs';
+import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
 
 test('compact replies preserve real speaking state, allow manual expansion and default to revealing', () => {
   for (const expand of [false, true]) {

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import plugin from '../../../integrations/companion-tools/index.mjs';
-import { UserTools } from '../../../apps/desktop/user-tools.mjs';
-import { CompanionActions } from '../../../apps/desktop/companion-actions.mjs';
+import { UserTools } from '../../../apps/desktop/main/conversation/user-tools.mjs';
+import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
 const parent = path.resolve('.runtime/0.6.2/tool-bridge');
 mkdirSync(parent, { recursive: true });
 test('owner-only model definitions route validated tool calls through the authenticated host bridge and never include secrets', async () => {

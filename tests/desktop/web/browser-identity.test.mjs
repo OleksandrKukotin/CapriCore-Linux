@@ -2,11 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { browserExecutableCandidate } from '../../../apps/desktop/browser-identity.mjs';
+import { browserExecutableCandidate } from '../../../apps/desktop/main/app/browser-identity.mjs';
 import {
   exactApplications,
   matchingApplications,
-} from '../../../apps/desktop/application-target.mjs';
+} from '../../../apps/desktop/main/app/application-target.mjs';
 
 const app = (name, file) => ({
   name,

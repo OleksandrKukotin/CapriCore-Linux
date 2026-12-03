@@ -8,8 +8,8 @@ import {
   INSTALLATION_SCOPE_ID,
 } from '../../integrations/filesystem/permissions.mjs';
 import { FileService } from '../../integrations/filesystem/service.mjs';
-import { DesktopCatalog } from '../../apps/desktop/desktop-catalog.mjs';
-import { ActionApprovals } from '../../apps/desktop/action-broker.mjs';
+import { DesktopCatalog } from '../../apps/desktop/main/app/desktop-catalog.mjs';
+import { ActionApprovals } from '../../apps/desktop/main/conversation/action-broker.mjs';
 
 async function fixture() {
   const parent = path.resolve('.runtime/test-data');

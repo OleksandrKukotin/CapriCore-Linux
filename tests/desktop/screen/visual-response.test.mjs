@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { visualReplyFailure } from '../../../apps/desktop/visual-response.mjs';
+import { visualReplyFailure } from '../../../apps/desktop/main/screen/visual-response.mjs';
 
 test('visual errors explain truncation and timeout without blaming the attached file', () => {
   const limited = visualReplyFailure({ code: 'CAPRI_VISUAL_TRUNCATED' });

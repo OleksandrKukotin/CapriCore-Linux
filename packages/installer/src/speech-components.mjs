@@ -5,7 +5,7 @@ import { LANGUAGE_PACKS } from '../../../apps/desktop/renderer/language-settings
 import {
   speechModelsInstalled,
   recognitionModelsInstalled,
-} from '../../../apps/desktop/language-models.mjs';
+} from '../../../apps/desktop/main/voice/language-models.mjs';
 import { voiceGpuSupported } from '../../runtime/src/hardware/voice-gpu.mjs';
 import { probeHardware } from '../../runtime/src/hardware/probe.mjs';
 import { findExecutable } from '../../runtime/src/host/paths.mjs';

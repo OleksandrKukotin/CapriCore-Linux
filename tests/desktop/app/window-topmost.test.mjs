@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import test from 'node:test';
-import { createSecureWindow } from '../../../apps/desktop/main/secure-window.mjs';
-import { setWindowAlwaysOnTop } from '../../../apps/desktop/main/window-topmost.mjs';
+import { createSecureWindow } from '../../../apps/desktop/main/app/secure-window.mjs';
+import { setWindowAlwaysOnTop } from '../../../apps/desktop/main/app/window-topmost.mjs';
 
 test('ordinary pinning toggles always-on-top without a special window level', () => {
   const calls = [];

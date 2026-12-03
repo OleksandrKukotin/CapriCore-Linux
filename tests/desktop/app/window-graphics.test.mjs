@@ -6,7 +6,7 @@ import path from 'node:path';
 import {
   configureWindowGraphics,
   saveSoftwareRendering,
-} from '../../../apps/desktop/main/window-graphics.mjs';
+} from '../../../apps/desktop/main/app/window-graphics.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';
 
 const temp = temporaryFolders('capri-window-graphics-');

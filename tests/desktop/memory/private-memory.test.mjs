@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { PrivateMemory } from '../../../apps/desktop/private-memory.mjs';
-import { privateDialogue } from '../../../apps/desktop/private-dialogue.mjs';
+import { PrivateMemory } from '../../../apps/desktop/main/memory/private-memory.mjs';
+import { privateDialogue } from '../../../apps/desktop/main/conversation/private-dialogue.mjs';
 const parent = path.resolve('.runtime/0.6.2/private-tests');
 mkdirSync(parent, { recursive: true });
 test('private notes and names are encrypted, authenticated, locked and isolated from ordinary transcripts', async () => {

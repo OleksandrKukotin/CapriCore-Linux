@@ -4,11 +4,14 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import configured from '../../../config/content/community.json' with { type: 'json' };
-import { COMMUNITY_LINKS, loadCommunityLinks } from '../../../apps/desktop/community-links.mjs';
+import {
+  COMMUNITY_LINKS,
+  loadCommunityLinks,
+} from '../../../apps/desktop/main/app/community-links.mjs';
 import {
   COMMUNITY_LINKS as legacyLinks,
   registerCompanionIpc,
-} from '../../../apps/desktop/main/companion-ipc.mjs';
+} from '../../../apps/desktop/main/app/companion-ipc.mjs';
 
 const PROJECT = 'https://github.com/OleksandrKukotin/CapriCore-Linux';
 const parent = path.join(process.cwd(), '.runtime/community-links-tests');

@@ -10,15 +10,15 @@ import {
   ChatGPTPlanAuth,
   verifyChatGPTIdentity,
   planJson,
-} from '../../../apps/desktop/chatgpt-plan-auth.mjs';
+} from '../../../apps/desktop/main/models/chatgpt-plan-auth.mjs';
 import {
   chatGPTCompletion,
   chatGPTResponsesRequest,
-} from '../../../apps/desktop/chatgpt-plan-completions.mjs';
-import { InferenceApi, apiSettings } from '../../../apps/desktop/inference-api.mjs';
-import { chatGPTModelCapabilities } from '../../../apps/desktop/chatgpt-plan-models.mjs';
-import { ChatService, sseData } from '../../../apps/desktop/chat-service.mjs';
-import { TranscriptStore } from '../../../apps/desktop/storage.mjs';
+} from '../../../apps/desktop/main/models/chatgpt-plan-completions.mjs';
+import { InferenceApi, apiSettings } from '../../../apps/desktop/main/models/inference-api.mjs';
+import { chatGPTModelCapabilities } from '../../../apps/desktop/main/models/chatgpt-plan-models.mjs';
+import { ChatService, sseData } from '../../../apps/desktop/main/conversation/chat-service.mjs';
+import { TranscriptStore } from '../../../apps/desktop/main/app/storage.mjs';
 
 const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = {

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { registerAccessIpc } from '../../../apps/desktop/main/access-ipc.mjs';
-import { createConversationSkills } from '../../../apps/desktop/main/conversation-skills.mjs';
-import { createIpcHandler } from '../../../apps/desktop/main/ipc.mjs';
+import { registerAccessIpc } from '../../../apps/desktop/main/app/access-ipc.mjs';
+import { createConversationSkills } from '../../../apps/desktop/main/conversation/conversation-skills.mjs';
+import { createIpcHandler } from '../../../apps/desktop/main/app/ipc.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 
 test('conversation skills keep existing results and separate owner and chat capabilities', async () => {

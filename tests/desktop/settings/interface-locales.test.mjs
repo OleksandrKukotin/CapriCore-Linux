@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { COMMUNITY_LINKS } from '../../../apps/desktop/community-links.mjs';
+import { COMMUNITY_LINKS } from '../../../apps/desktop/main/app/community-links.mjs';
 import { FAQ_KEYS, faqContent } from '../../../apps/desktop/renderer/faq-content.mjs';
 import { SETTINGS_SECTIONS } from '../../../apps/desktop/renderer/settings-registry.mjs';
 import {
@@ -9,7 +9,7 @@ import {
   interfaceLocale,
   uiText,
   displayLanguage,
-} from '../../../apps/desktop/interface-translations.mjs';
+} from '../../../apps/desktop/main/app/interface-translations.mjs';
 import {
   LANGUAGE_DEFAULTS,
   validateLanguages,

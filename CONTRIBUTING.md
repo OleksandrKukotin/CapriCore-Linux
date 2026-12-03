@@ -46,8 +46,14 @@ persona files).
 
 **Desktop domains.** Desktop code and its tests are grouped by domain: `app`
 (windows, startup, platform), `avatar`, `call`, `conversation`, `initiative`,
-`memory`, `models`, `screen`, `settings`, `voice` and `web`. Put a new test in
-the folder of the domain it covers. `npm test` finds `*.test.mjs` files in every
+`memory`, `models`, `screen`, `settings`, `voice` and `web`. Main-process
+modules live in `apps/desktop/main/<domain>/` (there is no `settings` folder
+there: settings UI is renderer code); `apps/desktop/` itself keeps only the
+entry points (`main.mjs`, `crash-reporter.mjs`, the preloads), `diagnostics`,
+`renderer` and the locales. A main-process module that the renderer also
+imports is listed by its path in `main/app/resources.mjs`, and the renderer
+imports it as `../main/<domain>/<name>.mjs`. Put a new module or test in the
+folder of the domain it covers. `npm test` finds `*.test.mjs` files in every
 folder under `tests/`; Python tests run as `python -m unittest tests.python.<name>_test`.
 
 ## Development and validation

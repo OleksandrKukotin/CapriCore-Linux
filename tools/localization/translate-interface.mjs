@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { root, settings } from '../../packages/runtime/src/index.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 
 const translationModel = process.env.CAPRI_TRANSLATION_MODEL ?? settings.model;
 if (!/^[a-zA-Z0-9:._/-]{1,128}$/.test(translationModel))

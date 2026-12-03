@@ -28,9 +28,9 @@ import { AvatarMouthLayer, avatarPoseLandmarks } from './avatar-mouth.mjs';
 import { AvatarDragTether } from './avatar-drag-tether.mjs';
 import { applyInterfaceTheme } from './interface-theme.mjs';
 import { SIGNAL_STATES } from './presence-model.mjs';
-import { avatarGripPose, avatarGripSwing } from '../avatar-grip-rig.mjs';
-import { avatarSeatHinge, avatarSeatSwing } from '../avatar-body-regions.mjs';
-import { avatarPoseSegments, avatarPoseSwing } from '../avatar-pose-motion.mjs';
+import { avatarGripPose, avatarGripSwing } from '../main/avatar/avatar-grip-rig.mjs';
+import { avatarSeatHinge, avatarSeatSwing } from '../main/avatar/avatar-body-regions.mjs';
+import { avatarPoseSegments, avatarPoseSwing } from '../main/avatar/avatar-pose-motion.mjs';
 
 const effect = document.getElementById('teleport-effect');
 const parked = document.getElementById('parked-avatar');

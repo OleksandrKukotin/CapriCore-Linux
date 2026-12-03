@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ScreenWatch, waitForScreenFrame } from '../../../apps/desktop/renderer/screen-watch.mjs';
 import { screenFrameCanvas, screenPng } from '../../../apps/desktop/renderer/screen-mosaic.mjs';
-import { registerScreenIpc } from '../../../apps/desktop/main/screen-ipc.mjs';
-import { CompanionActions } from '../../../apps/desktop/companion-actions.mjs';
+import { registerScreenIpc } from '../../../apps/desktop/main/screen/screen-ipc.mjs';
+import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
 import {
   ScreenPanel,
   screenImageWarning,
   screenObservationText,
 } from '../../../apps/desktop/renderer/screen-panel.mjs';
-import { screenFormState } from '../../../apps/desktop/main/screen-form-state.mjs';
+import { screenFormState } from '../../../apps/desktop/main/screen/screen-form-state.mjs';
 
 test('detailed screen frames keep 1080p and oversized PNGs fall back to the background size', async (t) => {
   const previous = globalThis.document;

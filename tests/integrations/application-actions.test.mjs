@@ -9,7 +9,7 @@ import {
   validateApplicationCommand,
 } from '../../integrations/desktop-actions/service.mjs';
 import { validateApplications } from '../../integrations/desktop-actions/settings.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 
 async function fixture(t, bridge, showCalculatorWindow) {
   const parent = path.join(root, '.runtime/test-data');

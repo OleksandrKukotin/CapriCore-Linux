@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import lore from '../../../config/content/cyberpunk-lore.json' with { type: 'json' };
 import portraits from '../../../config/content/cyberpunk-portraits.json' with { type: 'json' };
-import { cyberpunkLoreContext, portraitEvidence } from '../../../apps/desktop/cyberpunk-lore.mjs';
+import {
+  cyberpunkLoreContext,
+  portraitEvidence,
+} from '../../../apps/desktop/main/avatar/cyberpunk-lore.mjs';
 import {
   matchCharacterPortrait,
   portraitGrid,
   portraitSignature,
-} from '../../../apps/desktop/character-portraits.mjs';
+} from '../../../apps/desktop/main/avatar/character-portraits.mjs';
 
 test('fictional lore is retrieved on demand, in any chat, without owner memory', () => {
   assert.equal(cyberpunkLoreContext('Summarize the calendar for 2020.'), '');

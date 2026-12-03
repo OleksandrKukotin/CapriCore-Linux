@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   conversationBudget,
   readConversationBudget,
-} from '../../../apps/desktop/conversation-budget.mjs';
+} from '../../../apps/desktop/main/conversation/conversation-budget.mjs';
 const base = { model: 'gemma4:12b', contextTokens: 32768 };
 const session = {
   model: base.model,

@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import catalog from '../../../config/voice/tts-catalog.json' with { type: 'json' };
 import upstream from '../../../config/voice/kokoro-tts-upstream.json' with { type: 'json' };
-import { espeakExecutable } from '../../../apps/desktop/espeak-voice.mjs';
+import { espeakExecutable } from '../../../apps/desktop/main/voice/espeak-voice.mjs';
 import {
   inlineGroups,
   pauseAfter,
@@ -15,7 +15,7 @@ import {
   splitPhonemes,
   splitPunctuation,
   tokenize,
-} from '../../../apps/desktop/kokoro-phonemes.mjs';
+} from '../../../apps/desktop/main/voice/kokoro-phonemes.mjs';
 import {
   KOKORO_MISSING,
   KOKORO_NEEDS_ESPEAK,
@@ -23,8 +23,11 @@ import {
   physicalCores,
   readVoiceStyle,
   trimSilence,
-} from '../../../apps/desktop/kokoro-voice.mjs';
-import { voiceRuntimeKind, voiceRuntimes } from '../../../apps/desktop/voice-catalog-service.mjs';
+} from '../../../apps/desktop/main/voice/kokoro-voice.mjs';
+import {
+  voiceRuntimeKind,
+  voiceRuntimes,
+} from '../../../apps/desktop/main/voice/voice-catalog-service.mjs';
 import {
   installKokoroTts,
   installedKokoroTts,

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { registerScreenIpc } from '../../../apps/desktop/main/screen-ipc.mjs';
-import { createIpcHandler } from '../../../apps/desktop/main/ipc.mjs';
+import { registerScreenIpc } from '../../../apps/desktop/main/screen/screen-ipc.mjs';
+import { createIpcHandler } from '../../../apps/desktop/main/app/ipc.mjs';
 import { mkdtempSync, mkdirSync, copyFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { root } from '../../../packages/runtime/src/host/paths.mjs';

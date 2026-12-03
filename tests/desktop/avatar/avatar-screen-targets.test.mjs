@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createAvatarScreenTargetDetector } from '../../../apps/desktop/main/avatar-screen-targets.mjs';
+import { createAvatarScreenTargetDetector } from '../../../apps/desktop/main/avatar/avatar-screen-targets.mjs';
 
 const leftDip = { x: -1280, y: -160, width: 1280, height: 900 };
 const leftPhysical = { x: -1920, y: -240, width: 1920, height: 1350 };

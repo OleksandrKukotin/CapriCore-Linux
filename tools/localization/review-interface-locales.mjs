@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { root, settings } from '../../packages/runtime/src/index.mjs';
 import { validateLocaleTranslation, protectedWords } from './interface-locale-validation.mjs';
-import { writeJsonAtomic } from '../../apps/desktop/storage.mjs';
+import { writeJsonAtomic } from '../../apps/desktop/main/app/storage.mjs';
 const directory = path.join(root, 'apps/desktop/locales');
 const config = JSON.parse(
   readFileSync(path.join(root, 'config/locales/interface-locales.json'), 'utf8'),

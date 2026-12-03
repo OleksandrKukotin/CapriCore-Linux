@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
-import { WebSearch, formatWebSearchContext } from '../../../apps/desktop/web-search.mjs';
+import { WebSearch, formatWebSearchContext } from '../../../apps/desktop/main/web/web-search.mjs';
 
 const response = (html, options = {}) =>
   new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' }, ...options });

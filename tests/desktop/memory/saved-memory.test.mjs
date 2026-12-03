@@ -14,7 +14,7 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { readSavedMemory } from '../../../apps/desktop/saved-memory.mjs';
+import { readSavedMemory } from '../../../apps/desktop/main/memory/saved-memory.mjs';
 import { EMPTY_OWNER_MEMORY } from '../../../packages/runtime/src/owner-memory.mjs';
 
 function fixture() {

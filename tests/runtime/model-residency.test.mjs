@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { ensureLanguageModelReady } from '../../packages/runtime/src/providers/model-residency.mjs';
-import { MutedVoiceResidency } from '../../apps/desktop/voice-residency.mjs';
+import { MutedVoiceResidency } from '../../apps/desktop/main/voice/voice-residency.mjs';
 
 test('CPU preparation never warms the language model on the GPU or mistakes a GPU runner for a CPU runner', async () => {
   let prepared;

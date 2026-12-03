@@ -5,11 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { paths } from '../../../packages/runtime/src/host/paths.mjs';
-import { resourceResponse } from '../../../apps/desktop/main/protocol.mjs';
-import { createDesktopResources } from '../../../apps/desktop/main/resources.mjs';
-import { createIpcHandler } from '../../../apps/desktop/main/ipc.mjs';
-import { SETTINGS_CHANNELS } from '../../../apps/desktop/main/settings-channels.mjs';
-import { PointerController } from '../../../apps/desktop/main/pointer-controller.mjs';
+import { resourceResponse } from '../../../apps/desktop/main/app/protocol.mjs';
+import { createDesktopResources } from '../../../apps/desktop/main/app/resources.mjs';
+import { createIpcHandler } from '../../../apps/desktop/main/app/ipc.mjs';
+import { SETTINGS_CHANNELS } from '../../../apps/desktop/main/app/settings-channels.mjs';
+import { PointerController } from '../../../apps/desktop/main/app/pointer-controller.mjs';
 
 test('window drag doubles native polling only until release, cancellation or shutdown', ({
   mock,
@@ -362,7 +362,9 @@ test('without pointer passthrough the window never becomes click-through', () =>
 });
 
 test('a Wayland client leaves window placement to the compositor', async () => {
-  const { clientPlacesWindows } = await import('../../../apps/desktop/platform-features.mjs');
+  const { clientPlacesWindows } = await import(
+    '../../../apps/desktop/main/app/platform-features.mjs'
+  );
   assert.equal(clientPlacesWindows({ platform: 'linux', ozonePlatform: 'wayland' }), false);
   assert.equal(clientPlacesWindows({ platform: 'linux', ozonePlatform: 'x11' }), true);
   // Electron normally names its backend; otherwise the session type decides.

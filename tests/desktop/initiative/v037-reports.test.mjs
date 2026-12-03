@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { syncAwareness } from '../../../apps/desktop/awareness-sync.mjs';
+import { syncAwareness } from '../../../apps/desktop/main/initiative/awareness-sync.mjs';
 import { voiceStartupError } from '../../../integrations/voice_runtime/startup-error.mjs';
 import { responsiveness } from '../../../packages/runtime/src/hardware/responsiveness.mjs';
 test('startup reduces concurrent model pressure when free RAM is low even on a larger-memory PC', () => {

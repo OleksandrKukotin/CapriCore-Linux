@@ -16,8 +16,8 @@ import {
   loadMusicArtwork,
   musicArtworkSourceFiles,
   MUSIC_ARTWORK_MANIFEST,
-} from '../../apps/desktop/music-artwork.mjs';
-import { requireCapriAvatar } from '../../apps/desktop/avatar-catalog.mjs';
+} from '../../apps/desktop/main/avatar/music-artwork.mjs';
+import { requireCapriAvatar } from '../../apps/desktop/main/avatar/avatar-catalog.mjs';
 
 const folder = path.join(root, '.runtime/music-artwork-tests');
 mkdirSync(folder, { recursive: true });

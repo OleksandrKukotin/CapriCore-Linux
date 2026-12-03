@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { WildTabs, wildTabReactionGenerator } from '../../../apps/desktop/wild-tabs.mjs';
-import { validateCompanionSettings } from '../../../apps/desktop/companion-settings.mjs';
+import {
+  WildTabs,
+  wildTabReactionGenerator,
+} from '../../../apps/desktop/main/initiative/wild-tabs.mjs';
+import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
 
 const claude = { service: 'Claude', tabId: 'tab-1', token: 'page-1' };
 

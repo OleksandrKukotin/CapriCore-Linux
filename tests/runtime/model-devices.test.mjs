@@ -18,7 +18,7 @@ import {
   modelsShareDevice,
   unrestrictedDeviceEnvironment,
 } from '../../packages/runtime/src/model-device-settings.mjs';
-import { ModelDeviceService } from '../../apps/desktop/model-device-service.mjs';
+import { ModelDeviceService } from '../../apps/desktop/main/models/model-device-service.mjs';
 import { loadCoreSettings } from '../../packages/runtime/src/config/settings.mjs';
 import { saveInferenceSettings } from '../../packages/runtime/src/hardware/model-profile.mjs';
 import { createGatewayConfiguration } from '../../packages/runtime/src/context.mjs';
