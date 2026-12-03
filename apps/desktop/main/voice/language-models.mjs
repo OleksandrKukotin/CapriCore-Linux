@@ -9,7 +9,7 @@ import parakeet from '../../../../config/asr/asr-model-upstream.json' with { typ
 import detector from '../../../../config/asr/asr-vad-upstream.json' with { type: 'json' };
 import candidates from '../../../../config/voice/multilingual-candidates.json' with { type: 'json' };
 import multilingual from '../../../../config/voice/multilingual-runtime.json' with { type: 'json' };
-import { LANGUAGE_PACKS } from '../../renderer/language-settings.mjs';
+import { LANGUAGE_PACKS } from '../../renderer/shared/language-settings.mjs';
 import { venvSitePackages } from '../../../../packages/runtime/src/host/python.mjs';
 import { selectedVoiceModel, voicePython } from './voice-catalog-service.mjs';
 import {

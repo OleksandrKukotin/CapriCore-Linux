@@ -10,9 +10,9 @@ import { localizedDialog } from '../../../apps/desktop/main/app/localized-dialog
 import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
 import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
 import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
-import { WakeFeedback } from '../../../apps/desktop/renderer/wake-feedback.mjs';
+import { WakeFeedback } from '../../../apps/desktop/renderer/voice/wake-feedback.mjs';
 import { settingsBounds } from '../../../apps/desktop/main/app/settings-window.mjs';
-import { SPEECH_DEFAULTS } from '../../../apps/desktop/renderer/speech-settings.mjs';
+import { SPEECH_DEFAULTS } from '../../../apps/desktop/renderer/voice/speech-settings.mjs';
 import { INITIATIVE_DEFAULTS } from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
 import { InitiativeService } from '../../../apps/desktop/main/initiative/initiative-service.mjs';
 import { registerCompanionIpc } from '../../../apps/desktop/main/app/companion-ipc.mjs';

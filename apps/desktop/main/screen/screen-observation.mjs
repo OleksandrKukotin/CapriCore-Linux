@@ -3,7 +3,7 @@ import {
   screenChanged,
   screenDifference,
   validScreenSample,
-} from '../../renderer/screen-change.mjs';
+} from '../../renderer/settings/screen-change.mjs';
 import { plainDialogueText } from '../../../../packages/runtime/src/text.mjs';
 
 export const SCREEN_VISION_REQUIRED =

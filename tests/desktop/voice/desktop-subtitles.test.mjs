@@ -6,7 +6,7 @@ import {
   sentenceSubtitleCues,
   locateSubtitleSpeech,
   subtitleSpeechPlan,
-} from '../../../apps/desktop/renderer/subtitles.mjs';
+} from '../../../apps/desktop/renderer/voice/subtitles.mjs';
 
 test('long captions preserve all content, including Cyrillic, emoji and unbroken text', () => {
   for (const text of [

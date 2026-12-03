@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SettingsLocation } from '../../../apps/desktop/renderer/settings-location.mjs';
+import { SettingsLocation } from '../../../apps/desktop/renderer/windows/settings/settings-location.mjs';
 
 const sections = ['general', 'appearance', 'models', 'api'];
 function fixture(value = null) {

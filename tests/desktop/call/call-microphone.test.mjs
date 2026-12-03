@@ -5,8 +5,8 @@ import {
   CallMicrophone,
   callMicrophoneConstraints,
   physicalCallInputs,
-} from '../../../apps/desktop/renderer/call-microphone.mjs';
-import { microphoneConstraints } from '../../../apps/desktop/renderer/microphone.mjs';
+} from '../../../apps/desktop/renderer/voice/call-microphone.mjs';
+import { microphoneConstraints } from '../../../apps/desktop/renderer/voice/microphone.mjs';
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 const input = (deviceId, label = 'Microphone (USB Audio)', groupId = deviceId) => ({

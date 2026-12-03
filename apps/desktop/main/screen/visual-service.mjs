@@ -22,7 +22,7 @@ import {
   screenSnapshotBytes,
   screenSnapshotHeight,
   screenSnapshotWidth,
-} from '../../renderer/screen-mosaic.mjs';
+} from '../../renderer/shared/screen-mosaic.mjs';
 
 const visualError = (code, message, details = {}) =>
   Object.assign(new Error(message), { code, ...details });

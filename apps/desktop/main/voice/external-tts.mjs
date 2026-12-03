@@ -3,11 +3,11 @@ import path from 'node:path';
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { noLinks } from '../../../../packages/installer/src/policy.mjs';
 import { writeJsonAtomic } from '../app/storage.mjs';
-import { apiKeyProblem, normalizeApiKey, validApiKey } from '../../renderer/api-key.mjs';
+import { apiKeyProblem, normalizeApiKey, validApiKey } from '../../renderer/settings/api-key.mjs';
 import {
   EXTERNAL_TTS_DEFAULTS,
   externalTtsSettings,
-} from '../../renderer/external-tts-settings.mjs';
+} from '../../renderer/voice/external-tts-settings.mjs';
 
 const MAX_PCM_BYTES = 24000 * 2 * 45;
 const TEST_TEXT = 'Hello! This is a voice connection test.';

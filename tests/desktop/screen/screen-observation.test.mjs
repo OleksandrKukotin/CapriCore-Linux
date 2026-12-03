@@ -8,7 +8,10 @@ import {
   MODEL_IMAGES_UNSUPPORTED_MESSAGE,
   isModelImagesUnsupported,
 } from '../../../apps/desktop/main/screen/screen-observation.mjs';
-import { screenChanged, SAMPLE_BYTES } from '../../../apps/desktop/renderer/screen-change.mjs';
+import {
+  screenChanged,
+  SAMPLE_BYTES,
+} from '../../../apps/desktop/renderer/settings/screen-change.mjs';
 import {
   screenObserverModel,
   rejectUnsupportedModelImages,

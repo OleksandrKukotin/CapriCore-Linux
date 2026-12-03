@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ModelsPanel } from '../../../apps/desktop/renderer/models-panel.mjs';
+import { ModelsPanel } from '../../../apps/desktop/renderer/settings/models-panel.mjs';
 
 function fixture(patch = {}) {
   const fields = new Map();

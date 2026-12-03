@@ -1,14 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { GLITCH_DEFAULTS, validateGlitchSettings } from '../../renderer/glitch-settings.mjs';
-import { MOTION_DEFAULTS, validateMotionSettings } from '../../renderer/motion-settings.mjs';
-import { TELEPORT_EFFECT_DEFAULTS, validTeleportEffect } from '../../renderer/teleport-effects.mjs';
-import { THEME_DEFAULTS, validateInterfaceTheme } from '../../renderer/interface-theme.mjs';
+import {
+  GLITCH_DEFAULTS,
+  validateGlitchSettings,
+} from '../../renderer/effects/glitch-settings.mjs';
+import {
+  MOTION_DEFAULTS,
+  validateMotionSettings,
+} from '../../renderer/effects/motion-settings.mjs';
+import {
+  TELEPORT_EFFECT_DEFAULTS,
+  validTeleportEffect,
+} from '../../renderer/effects/teleport-effects.mjs';
+import { THEME_DEFAULTS, validateInterfaceTheme } from '../../renderer/shared/interface-theme.mjs';
 import {
   DEFAULT_RESOURCE_GRAPHS,
   DEFAULT_RESOURCE_METERS,
   RESOURCE_REFRESH_INTERVALS,
   validateResourceMetrics,
-} from '../../renderer/resource-metrics.mjs';
+} from '../../renderer/shared/resource-metrics.mjs';
 export const COMPANION_DEFAULTS = Object.freeze({
   ...GLITCH_DEFAULTS,
   ...MOTION_DEFAULTS,

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { featherForSurface } from '../../../apps/desktop/renderer/dimming-mask.mjs';
+import { featherForSurface } from '../../../apps/desktop/renderer/effects/dimming-mask.mjs';
 import {
   DIMMING_DEFAULTS,
   dimmingFeatherWidth,
-} from '../../../apps/desktop/renderer/dimming-settings.mjs';
+} from '../../../apps/desktop/renderer/effects/dimming-settings.mjs';
 
 test('stored softness still maps evenly to a readable edge width', () => {
   assert.equal(dimmingFeatherWidth(DIMMING_DEFAULTS.softness), 14);

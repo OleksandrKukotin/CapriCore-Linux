@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   microphoneButtonState,
   setMicrophoneButtonBusy,
-} from '../../../apps/desktop/renderer/microphone-button.mjs';
+} from '../../../apps/desktop/renderer/voice/microphone-button.mjs';
 
 const ready = { ready: true, backendPhase: 'ready' };
 

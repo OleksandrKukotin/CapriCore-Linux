@@ -3,7 +3,7 @@ import { LOCAL_RUNNER_POLICY } from '../../../../packages/runtime/src/providers/
 import { randomUUID } from 'node:crypto';
 import { plainDialogueText } from '../../../../packages/runtime/src/text.mjs';
 import { communicationInstruction } from '../../../../packages/runtime/src/communication.mjs';
-import { LANGUAGE_DEFAULTS, languageName } from '../../renderer/language-settings.mjs';
+import { LANGUAGE_DEFAULTS, languageName } from '../../renderer/shared/language-settings.mjs';
 import { avatarParts, avatarReactionTone } from './avatar-body-regions.mjs';
 
 const welcoming = new Set([

@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   drawStartupIntro,
   startupIntroSample,
-} from '../../../apps/desktop/renderer/startup-intro-motion.mjs';
+} from '../../../apps/desktop/renderer/windows/main/startup-intro-motion.mjs';
 
 function recorder() {
   const calls = [];

@@ -8,9 +8,13 @@ import {
   SentenceBuffer,
   MAX_SPEECH_SENTENCE,
   speechLanguageMismatch,
-} from '../../renderer/speech-text.mjs';
-import { LANGUAGE_PACKS } from '../../renderer/language-settings.mjs';
-export { SentenceBuffer, spokenText, MAX_SPEECH_SENTENCE } from '../../renderer/speech-text.mjs';
+} from '../../renderer/voice/speech-text.mjs';
+import { LANGUAGE_PACKS } from '../../renderer/shared/language-settings.mjs';
+export {
+  SentenceBuffer,
+  spokenText,
+  MAX_SPEECH_SENTENCE,
+} from '../../renderer/voice/speech-text.mjs';
 
 const VOICE_LANGUAGE_MISMATCH = 'CAPRI_VOICE_LANGUAGE_MISMATCH';
 const VOICE_SPEECH_LIMIT = 'CAPRI_VOICE_SPEECH_LIMIT';

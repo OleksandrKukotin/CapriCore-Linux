@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createVoiceSkills } from '../../../apps/desktop/main/voice/voice-skills.mjs';
-import { validateSpeechSettings } from '../../../apps/desktop/renderer/speech-settings.mjs';
+import { validateSpeechSettings } from '../../../apps/desktop/renderer/voice/speech-settings.mjs';
 import { CapriCore } from '../../../packages/core/src/index.mjs';
 
 test('voice skills preserve the existing output and speech settings entry points', async () => {

@@ -24,8 +24,8 @@ import {
   prepareTeleportMotion,
   teleportViewport,
   transitStart,
-} from '../../../apps/desktop/renderer/avatar-teleport-motion.mjs';
-import { TELEPORT_LIGHTNING_DEFAULTS } from '../../../apps/desktop/renderer/teleport-effects.mjs';
+} from '../../../apps/desktop/renderer/avatar/avatar-teleport-motion.mjs';
+import { TELEPORT_LIGHTNING_DEFAULTS } from '../../../apps/desktop/renderer/effects/teleport-effects.mjs';
 
 const area = { x: -1600, y: -180, width: 1600, height: 900 };
 const geometry = {

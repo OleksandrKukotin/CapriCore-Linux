@@ -33,7 +33,7 @@ import {
   StartupProgress,
   coreStartupFailure,
 } from '../../../apps/desktop/main/app/startup-progress.mjs';
-import { StartupPanel } from '../../../apps/desktop/renderer/startup-panel.mjs';
+import { StartupPanel } from '../../../apps/desktop/renderer/windows/main/startup-panel.mjs';
 import { MicrophoneService } from '../../../apps/desktop/main/voice/microphone-service.mjs';
 import { EventEmitter } from 'node:events';
 import { pullModel } from '../../../packages/runtime/src/providers/pull-model.mjs';

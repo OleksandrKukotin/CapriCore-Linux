@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ReplyVisibility } from '../../../apps/desktop/renderer/reply-visibility.mjs';
+import { ReplyVisibility } from '../../../apps/desktop/renderer/windows/main/reply-visibility.mjs';
 function fixture() {
   let clock = 0,
     sequence = 0;

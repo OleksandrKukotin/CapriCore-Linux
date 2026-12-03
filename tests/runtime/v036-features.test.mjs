@@ -19,7 +19,7 @@ import {
 import { REPOSITORY } from '../../packages/installer/src/releases.mjs';
 import { listReleases } from '../../packages/installer/src/github-releases.mjs';
 import { visuallySleeping } from '../../apps/desktop/main/app/sleep-service.mjs';
-import { PresenceModel } from '../../apps/desktop/renderer/presence-model.mjs';
+import { PresenceModel } from '../../apps/desktop/renderer/avatar/presence-model.mjs';
 
 const parent = path.join(root, '.runtime/v036-unit');
 mkdirSync(parent, { recursive: true });

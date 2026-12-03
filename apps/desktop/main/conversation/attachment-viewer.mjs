@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { validateInterfaceTheme } from '../../renderer/interface-theme.mjs';
+import { validateInterfaceTheme } from '../../renderer/shared/interface-theme.mjs';
 import { ATTACHMENT_ID } from './attachment-history.mjs';
 
 const URL = 'capri://desktop/attachment-viewer.html';

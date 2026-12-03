@@ -2,7 +2,7 @@
 import {
   CALL_VOICE_VOLUME_DEFAULT,
   validateCallVoiceVolume,
-} from '../../renderer/call-audio-settings.mjs';
+} from '../../renderer/voice/call-audio-settings.mjs';
 
 const validDeviceId = (id) =>
   typeof id === 'string' &&

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detachedReplyLayout } from '../../../apps/desktop/renderer/detached-reply-layout.mjs';
+import { detachedReplyLayout } from '../../../apps/desktop/renderer/windows/avatar-detach/detached-reply-layout.mjs';
 const base = {
   width: 1000,
   height: 760,

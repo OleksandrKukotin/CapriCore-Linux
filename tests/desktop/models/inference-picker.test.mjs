@@ -5,7 +5,7 @@ import {
   inferenceChoices,
   InferencePicker,
   localResidencyPresentation,
-} from '../../../apps/desktop/renderer/inference-picker.mjs';
+} from '../../../apps/desktop/renderer/windows/main/inference-picker.mjs';
 
 test('local allocation labels distinguish measured CPU/GPU from unloaded or unknown without untranslated prose', () => {
   const calls = [];

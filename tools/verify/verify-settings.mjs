@@ -11,7 +11,7 @@ import { root } from '../../packages/runtime/src/index.mjs';
 import {
   SETTINGS_GROUPS,
   SETTINGS_SECTIONS,
-} from '../../apps/desktop/renderer/settings-registry.mjs';
+} from '../../apps/desktop/renderer/settings/settings-registry.mjs';
 
 const parent = path.join(root, '.runtime/desktop-verification');
 mkdirSync(parent, { recursive: true });

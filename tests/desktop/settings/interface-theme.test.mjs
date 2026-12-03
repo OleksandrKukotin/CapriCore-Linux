@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   applyInterfaceTheme,
   validateInterfaceTheme,
-} from '../../../apps/desktop/renderer/interface-theme.mjs';
+} from '../../../apps/desktop/renderer/shared/interface-theme.mjs';
 
 function palette(value) {
   const colors = {};

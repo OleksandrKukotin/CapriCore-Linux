@@ -7,7 +7,7 @@ import {
   managedProcess,
   stopManaged,
 } from '../../packages/runtime/src/index.mjs';
-import { LANGUAGE_PACKS } from '../../apps/desktop/renderer/language-settings.mjs';
+import { LANGUAGE_PACKS } from '../../apps/desktop/renderer/shared/language-settings.mjs';
 import { waitForVoiceReady } from './readiness.mjs';
 import { voiceStartupError, voiceStartupFailure } from './startup-error.mjs';
 import {

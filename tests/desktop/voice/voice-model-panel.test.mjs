@@ -5,7 +5,7 @@ import {
   voiceModelInstallLanguage,
   voiceModelInstallState,
   voiceModelInstallProgress,
-} from '../../../apps/desktop/renderer/voice-model-panel.mjs';
+} from '../../../apps/desktop/renderer/settings/voice-model-panel.mjs';
 
 const kokoro = { id: 'kokoro-82m-v1.0', backend: 'kokoro' };
 const breeze = { id: 'breeze-tts-2-q4-k', backend: 'breeze-tts' };

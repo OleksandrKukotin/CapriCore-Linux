@@ -52,7 +52,14 @@ there: settings UI is renderer code); `apps/desktop/` itself keeps only the
 entry points (`main.mjs`, `crash-reporter.mjs`, the preloads), `diagnostics`,
 `renderer` and the locales. A main-process module that the renderer also
 imports is listed by its path in `main/app/resources.mjs`, and the renderer
-imports it as `../main/<domain>/<name>.mjs`. Put a new module or test in the
+imports it by relative path (`../../main/<domain>/<name>.mjs` from a renderer
+folder). Renderer code lives in
+`apps/desktop/renderer/`: the HTML pages stay at its top level, because their
+`capri://desktop/<page>.html` URLs identify windows to the main process; each
+page's own scripts and styles are in `windows/<page>/`, and the rest is in
+`settings` (Settings panels), `avatar`, `voice`, `effects` and `shared`.
+A renderer file is served at its path under `renderer/` and must be listed in
+`main/app/resources.mjs`. Put a new module or test in the
 folder of the domain it covers. `npm test` finds `*.test.mjs` files in every
 folder under `tests/`; Python tests run as `python -m unittest tests.python.<name>_test`.
 

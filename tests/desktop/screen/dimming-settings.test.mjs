@@ -4,7 +4,7 @@ import {
   DIMMING_DEFAULTS,
   shadeBounds,
   validateDimming,
-} from '../../../apps/desktop/renderer/dimming-settings.mjs';
+} from '../../../apps/desktop/renderer/effects/dimming-settings.mjs';
 
 test('compact native bounds remove the float offset before clipping the shaded footprint', () => {
   const viewport = { width: 430, height: 700 };

@@ -16,7 +16,7 @@ import {
   contextDisplay,
   ResourceWarnings,
   sparkline,
-} from '../../../apps/desktop/renderer/memory-hud.mjs';
+} from '../../../apps/desktop/renderer/windows/main/memory-hud.mjs';
 import { ProcessLoadSampler } from '../../../apps/desktop/main/app/process-load.mjs';
 import {
   cpuPackageTemperature,
@@ -27,7 +27,7 @@ import {
 import {
   resourceMonitorDisplay,
   resourceMonitorNeedsProcessLoad,
-} from '../../../apps/desktop/renderer/resource-metrics.mjs';
+} from '../../../apps/desktop/renderer/shared/resource-metrics.mjs';
 import {
   ContextSampler,
   contextUsage,

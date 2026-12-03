@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { AudioInputSettings } from '../../../apps/desktop/main/voice/audio-input-settings.mjs';
-import { microphoneConstraints } from '../../../apps/desktop/renderer/microphone.mjs';
+import { microphoneConstraints } from '../../../apps/desktop/renderer/voice/microphone.mjs';
 
 const devices = [
   { kind: 'audioinput', deviceId: 'default', label: 'Default - Desk microphone' },

@@ -4,8 +4,8 @@ import { EventEmitter } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { findWakePhrase, WakePhraseGate } from '../../../apps/desktop/main/voice/wake-phrase.mjs';
 import { MicrophoneService } from '../../../apps/desktop/main/voice/microphone-service.mjs';
-import { MicrophoneClient } from '../../../apps/desktop/renderer/microphone.mjs';
-import { PresenceModel } from '../../../apps/desktop/renderer/presence-model.mjs';
+import { MicrophoneClient } from '../../../apps/desktop/renderer/voice/microphone.mjs';
+import { PresenceModel } from '../../../apps/desktop/renderer/avatar/presence-model.mjs';
 
 const options = { enabled: true, commandWindowMs: 3000, ambiguityHoldMs: 15 };
 async function fixture() {

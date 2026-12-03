@@ -12,8 +12,8 @@ import {
   AvatarStreamParser,
   avatarInstructions,
 } from '../../../apps/desktop/main/avatar/avatar-protocol.mjs';
-import { AnimationDirector } from '../../../apps/desktop/renderer/animation-director.mjs';
-import { AvatarVisemes } from '../../../apps/desktop/renderer/avatar-mouth.mjs';
+import { AnimationDirector } from '../../../apps/desktop/renderer/avatar/animation-director.mjs';
+import { AvatarVisemes } from '../../../apps/desktop/renderer/avatar/avatar-mouth.mjs';
 import {
   registeredAvatarRect,
   sleepingAvatarRect,
