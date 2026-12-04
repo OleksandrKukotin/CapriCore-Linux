@@ -13,7 +13,7 @@ import { SkillSettings } from '../../apps/desktop/main/app/skill-settings.mjs';
 import {
   SETTINGS_GROUPS,
   settingsSection,
-} from '../../apps/desktop/renderer/settings-registry.mjs';
+} from '../../apps/desktop/renderer/settings/settings-registry.mjs';
 
 function fixture(t) {
   const parent = path.resolve('.runtime/skill-settings-tests');

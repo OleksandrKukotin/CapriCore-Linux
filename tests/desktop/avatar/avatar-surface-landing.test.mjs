@@ -7,7 +7,7 @@ import {
   surfaceLanding,
 } from '../../../apps/desktop/main/avatar/avatar-surface-landing.mjs';
 import { desktopAvatarCommand } from '../../../apps/desktop/main/avatar/desktop-avatar-commands.mjs';
-import { createScreenInteractionClip } from '../../../apps/desktop/renderer/screen-interaction-motion.mjs';
+import { createScreenInteractionClip } from '../../../apps/desktop/renderer/avatar/screen-interaction-motion.mjs';
 import celBounds from '../../../assets/default/hanging-cels/geometry.json' with { type: 'json' };
 
 const art = JSON.parse(

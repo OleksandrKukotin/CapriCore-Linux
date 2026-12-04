@@ -5,10 +5,10 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { coreGuides } from '../../apps/desktop/renderer/settings-guide-core.mjs';
-import { skillGuides } from '../../apps/desktop/renderer/settings-guide-skills.mjs';
-import { advancedGuides } from '../../apps/desktop/renderer/settings-guide-advanced.mjs';
-import { settingsGuideSteps } from '../../apps/desktop/renderer/settings-guide.mjs';
+import { coreGuides } from '../../apps/desktop/renderer/windows/settings/settings-guide-core.mjs';
+import { skillGuides } from '../../apps/desktop/renderer/windows/settings/settings-guide-skills.mjs';
+import { advancedGuides } from '../../apps/desktop/renderer/windows/settings/settings-guide-advanced.mjs';
+import { settingsGuideSteps } from '../../apps/desktop/renderer/windows/settings/settings-guide.mjs';
 import { validateLocaleTranslation, placeholders } from './interface-locale-validation.mjs';
 import { writeJsonAtomic } from '../../packages/runtime/src/atomic-json.mjs';
 

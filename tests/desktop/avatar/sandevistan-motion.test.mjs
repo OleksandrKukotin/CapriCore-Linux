@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
-import { arrivalStart, fps } from '../../../apps/desktop/renderer/avatar-teleport-motion.mjs';
+import {
+  arrivalStart,
+  fps,
+} from '../../../apps/desktop/renderer/avatar/avatar-teleport-motion.mjs';
 import {
   SANDEVISTAN_TRAVEL_MS,
   drawSandevistan,
@@ -10,7 +13,7 @@ import {
   sandevistanPosition,
   sandevistanStamps,
   sandevistanViewport,
-} from '../../../apps/desktop/renderer/sandevistan-motion.mjs';
+} from '../../../apps/desktop/renderer/effects/sandevistan-motion.mjs';
 
 const motion = (effects) =>
   prepareSandevistan({

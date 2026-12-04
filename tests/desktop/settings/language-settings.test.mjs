@@ -5,7 +5,7 @@ import {
   LANGUAGE_PACKS,
   resolveLanguages,
   validateLanguages,
-} from '../../../apps/desktop/renderer/language-settings.mjs';
+} from '../../../apps/desktop/renderer/shared/language-settings.mjs';
 import { uiText } from '../../../apps/desktop/main/app/interface-translations.mjs';
 import ukrainian from '../../../apps/desktop/locales/uk.json' with { type: 'json' };
 import {
@@ -17,8 +17,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import {
   sentenceSubtitleCues,
   subtitleSpeechRanges,
-} from '../../../apps/desktop/renderer/subtitles.mjs';
-import { LanguagePanel } from '../../../apps/desktop/renderer/language-panel.mjs';
+} from '../../../apps/desktop/renderer/voice/subtitles.mjs';
+import { LanguagePanel } from '../../../apps/desktop/renderer/settings/language-panel.mjs';
 
 test('missing spoken language requires an explicit install or text-only choice before saving', async () => {
   for (const speech of ['en', 'pt'])
@@ -217,7 +217,7 @@ test('voice requests carry a fixed language per turn and text-only selection mak
 
 test('a retired interface language falls back to English without losing other language settings', async () => {
   const { restoreLanguages, validateLanguages, LANGUAGE_DEFAULTS } = await import(
-    '../../../apps/desktop/renderer/language-settings.mjs'
+    '../../../apps/desktop/renderer/shared/language-settings.mjs'
   );
   const saved = { ...LANGUAGE_DEFAULTS, interface: 'ru', conversation: 'uk', autoDetect: true };
   const restored = restoreLanguages(saved);
@@ -235,7 +235,7 @@ test('a retired interface language falls back to English without losing other la
 
 test('a retired Russian conversation, recognition or voice setting falls back to English', async () => {
   const { restoreLanguages, LANGUAGE_DEFAULTS } = await import(
-    '../../../apps/desktop/renderer/language-settings.mjs'
+    '../../../apps/desktop/renderer/shared/language-settings.mjs'
   );
   const restored = restoreLanguages({
     ...LANGUAGE_DEFAULTS,

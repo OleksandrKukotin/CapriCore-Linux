@@ -8,14 +8,14 @@ import {
   registeredCelFrame,
   seatedCelActions,
   validRegisteredCel,
-} from '../../../apps/desktop/renderer/hanging-cels.mjs';
+} from '../../../apps/desktop/renderer/avatar/hanging-cels.mjs';
 import {
   createScreenInteractionClip,
   createScreenInteractionRenderer,
   getScreenInteraction,
   sampleScreenInteraction,
   usesSurfacePerformance,
-} from '../../../apps/desktop/renderer/screen-interaction-motion.mjs';
+} from '../../../apps/desktop/renderer/avatar/screen-interaction-motion.mjs';
 
 const original = { src: 'capri://desktop/sprites/pose-ceiling.png' };
 function recordingCanvas() {
@@ -128,7 +128,7 @@ test('catch and scanner resume from their prop holds', () => {
 
 test('all catalogued surface clips sample at their start, midpoint and end', async () => {
   const { screenInteractionClips } = await import(
-    '../../../apps/desktop/renderer/screen-interaction-motion.mjs'
+    '../../../apps/desktop/renderer/avatar/screen-interaction-motion.mjs'
   );
   for (const id of Object.keys(screenInteractionClips)) {
     const interaction = getScreenInteraction(id);

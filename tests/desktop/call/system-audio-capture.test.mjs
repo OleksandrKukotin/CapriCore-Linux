@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SystemAudioCapture } from '../../../apps/desktop/main/call/system-audio-capture.mjs';
-import { MicrophoneClient } from '../../../apps/desktop/renderer/microphone.mjs';
+import { MicrophoneClient } from '../../../apps/desktop/renderer/voice/microphone.mjs';
 
 test('system audio requires exact frame, active session, recent consent and a real gesture', () => {
   let sessionId = 'current',

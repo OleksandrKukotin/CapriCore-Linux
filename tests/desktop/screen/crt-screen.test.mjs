@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { CRTScreen } from '../../../apps/desktop/renderer/crt-screen.mjs';
+import { CRTScreen } from '../../../apps/desktop/renderer/effects/crt-screen.mjs';
 
 test('the CRT keeps the last portrait during a sprite load and hides when it cannot draw', () => {
   const previous = {

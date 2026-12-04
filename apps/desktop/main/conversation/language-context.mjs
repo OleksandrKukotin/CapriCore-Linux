@@ -2,7 +2,7 @@ import {
   LANGUAGE_DEFAULTS,
   LANGUAGE_PACKS,
   languageName,
-} from '../../renderer/language-settings.mjs';
+} from '../../renderer/shared/language-settings.mjs';
 
 const delivery = {
   en: 'Reply only in English.',

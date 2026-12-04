@@ -16,7 +16,7 @@ import {
   CAMERA_BUNDLES_FOLDER,
   readCameraBundleReceipt,
 } from '../../../apps/desktop/main/call/camera-bundle.mjs';
-import { cameraI420 } from '../../../apps/desktop/renderer/call-camera-frame.mjs';
+import { cameraI420 } from '../../../apps/desktop/renderer/windows/main/call-camera-frame.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';
 
 const temp = temporaryFolders('capri-camera-test-');

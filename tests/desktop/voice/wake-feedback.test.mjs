@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { WakeFeedback, playWakeChime } from '../../../apps/desktop/renderer/wake-feedback.mjs';
+import {
+  WakeFeedback,
+  playWakeChime,
+} from '../../../apps/desktop/renderer/voice/wake-feedback.mjs';
 
 test('visual wake confirmation survives a fast submission but never implies capture after microphone off', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });

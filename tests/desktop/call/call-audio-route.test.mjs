@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isVerifiedSeparateCallCable } from '../../../apps/desktop/renderer/call-audio-route.mjs';
+import { isVerifiedSeparateCallCable } from '../../../apps/desktop/renderer/voice/call-audio-route.mjs';
 
 function fixture(family = '') {
   const devices = [

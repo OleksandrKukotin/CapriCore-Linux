@@ -38,7 +38,8 @@ export function checkDependencies() {
         if (!specifier.startsWith('.')) continue;
         let target = path.resolve(path.dirname(file), specifier);
         if (name.startsWith('apps/desktop/renderer/')) {
-          const served = new URL(specifier, 'capri://desktop/' + path.basename(file));
+          const page = name.slice('apps/desktop/renderer/'.length);
+          const served = new URL(specifier, 'capri://desktop/' + page);
           const entry = resources.get(served.pathname);
           if (!entry) errors.push(name + ': renderer import is not served: ' + specifier);
           if (entry) target = entry.file;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import path from 'node:path';
-import { LANGUAGE_PACKS } from '../../../apps/desktop/renderer/language-settings.mjs';
+import { LANGUAGE_PACKS } from '../../../apps/desktop/renderer/shared/language-settings.mjs';
 import {
   speechModelsInstalled,
   recognitionModelsInstalled,

@@ -2,7 +2,7 @@
 import { randomInt } from 'node:crypto';
 import { COMPANION_DEFAULTS } from '../app/companion-settings.mjs';
 import { pointInRect, spriteDragBounds, spriteDragHit, spritePressKind } from '../app/geometry.mjs';
-import { teleportLightningSettings } from '../../renderer/teleport-effects.mjs';
+import { teleportLightningSettings } from '../../renderer/effects/teleport-effects.mjs';
 
 const overlayUrl = 'capri://desktop/avatar-detach.html';
 const keys = ['x', 'y', 'width', 'height'];

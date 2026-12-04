@@ -7,7 +7,7 @@ import { Preferences } from '../../../apps/desktop/main/app/preferences.mjs';
 import {
   SPEECH_DEFAULTS,
   validateSpeechSettings,
-} from '../../../apps/desktop/renderer/speech-settings.mjs';
+} from '../../../apps/desktop/renderer/voice/speech-settings.mjs';
 
 test('speech pause is bounded and persists independently of microphone selection', (t) => {
   for (const pause of [0.5, 1.8, 3.2, 5])

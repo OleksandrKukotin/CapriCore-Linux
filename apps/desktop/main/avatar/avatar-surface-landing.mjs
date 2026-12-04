@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { hangingCelActions, seatedCelActions } from '../../renderer/hanging-cels.mjs';
+import { hangingCelActions, seatedCelActions } from '../../renderer/avatar/hanging-cels.mjs';
 import celBounds from '../../../../assets/default/hanging-cels/geometry.json' with { type: 'json' };
 // Coordinates here and in the detector are global desktop DIP. Sprite landmarks
 // are on the original art canvas, with the contact point fixed during the clip.

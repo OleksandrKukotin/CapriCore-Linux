@@ -13,7 +13,7 @@ import {
   requireCapriAvatar,
 } from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
 import { createDesktopResources } from '../../../apps/desktop/main/app/resources.mjs';
-import { hangingCelAssetNames } from '../../../apps/desktop/renderer/hanging-cels.mjs';
+import { hangingCelAssetNames } from '../../../apps/desktop/renderer/avatar/hanging-cels.mjs';
 import { resourceResponse } from '../../../apps/desktop/main/app/protocol.mjs';
 import { musicArtworkSourceFiles } from '../../../apps/desktop/main/avatar/music-artwork.mjs';
 import { temporaryFolders } from '../../helpers/temporary-folders.mjs';

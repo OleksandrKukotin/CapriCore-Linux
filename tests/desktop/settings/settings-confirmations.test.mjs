@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { settingsApi } from '../../../apps/desktop/renderer/settings-api.mjs';
-import { ConfirmationRequests } from '../../../apps/desktop/renderer/confirmation-requests.mjs';
+import { settingsApi } from '../../../apps/desktop/renderer/windows/settings/settings-api.mjs';
+import { ConfirmationRequests } from '../../../apps/desktop/renderer/shared/confirmation-requests.mjs';
 import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
 
 test('restart is an explicit current choice and cannot approve an unrelated confirmation', async () => {

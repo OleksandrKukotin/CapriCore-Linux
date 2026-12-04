@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { replyHistory, ReplyPages } from '../../../apps/desktop/renderer/reply-pages.mjs';
+import {
+  replyHistory,
+  ReplyPages,
+} from '../../../apps/desktop/renderer/windows/avatar-detach/reply-pages.mjs';
 
 const assistant = (id, text) => ({ id, role: 'assistant', text });
 const fits = (value) => Array.from(value).length <= 30;

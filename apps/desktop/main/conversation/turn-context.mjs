@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { languageName } from '../../renderer/language-settings.mjs';
+import { languageName } from '../../renderer/shared/language-settings.mjs';
 import { repeatedPhrasing } from './dialogue-style.mjs';
 
 export function whenPromptSkill(state, ids, ...items) {

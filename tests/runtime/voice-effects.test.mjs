@@ -9,7 +9,7 @@ import {
   VOICE_EFFECT_PRESETS,
   VOICE_EFFECT_LIMITS,
   validateVoiceEffects,
-} from '../../apps/desktop/renderer/voice-effects-settings.mjs';
+} from '../../apps/desktop/renderer/voice/voice-effects-settings.mjs';
 
 test('voice presets validate and stay bounded; malformed IPC cannot activate an arbitrary setting', () => {
   for (const preset of Object.values(VOICE_EFFECT_PRESETS))

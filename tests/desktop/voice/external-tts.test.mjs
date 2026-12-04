@@ -11,7 +11,7 @@ import { ExternalTts, voiceApiPcm } from '../../../apps/desktop/main/voice/exter
 import {
   EXTERNAL_TTS_DEFAULTS,
   externalTtsSettings,
-} from '../../../apps/desktop/renderer/external-tts-settings.mjs';
+} from '../../../apps/desktop/renderer/voice/external-tts-settings.mjs';
 import { VoiceService } from '../../../apps/desktop/main/voice/voice-service.mjs';
 import { registerCompanionIpc } from '../../../apps/desktop/main/app/companion-ipc.mjs';
 

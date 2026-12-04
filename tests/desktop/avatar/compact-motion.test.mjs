@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PresenceModel, interfaceFloat } from '../../../apps/desktop/renderer/presence-model.mjs';
+import {
+  PresenceModel,
+  interfaceFloat,
+} from '../../../apps/desktop/renderer/avatar/presence-model.mjs';
 import {
   floatLimits,
   validateMotionSettings,
-} from '../../../apps/desktop/renderer/motion-settings.mjs';
+} from '../../../apps/desktop/renderer/effects/motion-settings.mjs';
 import { validateCompanionSettings } from '../../../apps/desktop/main/app/companion-settings.mjs';
 
 test('compact replies preserve real speaking state, allow manual expansion and default to revealing', () => {

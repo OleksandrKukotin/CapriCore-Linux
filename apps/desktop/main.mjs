@@ -27,7 +27,10 @@ import { DesktopAiDiscovery } from './main/models/desktop-ai-discovery.mjs';
 import { AvatarRoaming, chooseRoamingDisplay } from './main/avatar/avatar-roaming.mjs';
 import { LocalModelLoad } from './main/models/local-model-load.mjs';
 import { openLocalModelFolder } from './main/models/local-model-folder.mjs';
-import { isLemonadeNpuEndpoint, isLocalApiEndpoint } from './renderer/inference-endpoint.mjs';
+import {
+  isLemonadeNpuEndpoint,
+  isLocalApiEndpoint,
+} from './renderer/settings/inference-endpoint.mjs';
 import { WebSearch } from './main/web/web-search.mjs';
 import { webSources } from './main/web/web-sources.mjs';
 import { visualReplyFailure } from './main/screen/visual-response.mjs';
@@ -35,7 +38,7 @@ import {
   VOICE_VOLUME_DEFAULT,
   validateVoiceVolume,
   voiceVolumeSettings,
-} from './renderer/voice-volume.mjs';
+} from './renderer/voice/voice-volume.mjs';
 import { FullComputerAccess } from './main/app/full-computer-access.mjs';
 import { ComputerRequests } from './main/app/computer-requests.mjs';
 import { callApplicationBridge } from '../../integrations/desktop-actions/service.mjs';
@@ -69,7 +72,7 @@ import { CallCamera } from './main/call/call-camera.mjs';
 import { CallCameraBackground } from './main/call/call-camera-background.mjs';
 import { CAMERA_BACKGROUND_IMAGE_BYTES } from './main/call/call-camera-protocol.mjs';
 import { DeveloperDiagnostics } from './diagnostics/developer.mjs';
-import { replyHistory } from './renderer/reply-pages.mjs';
+import { replyHistory } from './renderer/windows/avatar-detach/reply-pages.mjs';
 import {
   validateAvatarComposerAction,
   sanitizeAvatarComposerState,
@@ -80,7 +83,7 @@ import {
   PANEL_SECTIONS,
   SETTINGS_SECTIONS,
   settingsSection,
-} from './renderer/settings-registry.mjs';
+} from './renderer/settings/settings-registry.mjs';
 import { publishLaunchReceipt } from '../../packages/runtime/src/host/launch-receipt.mjs';
 import { CompanionActions } from './main/conversation/companion-actions.mjs';
 import { DesktopCatalog } from './main/app/desktop-catalog.mjs';
@@ -89,7 +92,7 @@ import { BrainKnowledge } from './main/memory/brain-knowledge.mjs';
 import { PrivateMemory } from './main/memory/private-memory.mjs';
 import { privateDialogue } from './main/conversation/private-dialogue.mjs';
 import { UserTools } from './main/conversation/user-tools.mjs';
-import { interfaceThemeColors } from './renderer/interface-theme.mjs';
+import { interfaceThemeColors } from './renderer/shared/interface-theme.mjs';
 import { FileService } from '../../integrations/filesystem/service.mjs';
 import { ReminderDelivery } from './main/initiative/reminder-delivery.mjs';
 import { speakReminder } from './main/initiative/reminder-playback.mjs';
@@ -163,7 +166,7 @@ import { CpuSampler, resourceDiskUsage } from './main/app/system-resources.mjs';
 import {
   resourceMonitorDisplay,
   resourceMonitorNeedsProcessLoad,
-} from './renderer/resource-metrics.mjs';
+} from './renderer/shared/resource-metrics.mjs';
 import { ContextSampler } from './main/conversation/context-usage.mjs';
 import { MutedVoiceResidency } from './main/voice/voice-residency.mjs';
 import { ensureLanguageModelReady } from '../../packages/runtime/src/providers/model-residency.mjs';
@@ -175,7 +178,7 @@ import {
   monitorDisplayChange,
   validateCompanionSettings,
 } from './main/app/companion-settings.mjs';
-import { teleportEffectSettings } from './renderer/teleport-effects.mjs';
+import { teleportEffectSettings } from './renderer/effects/teleport-effects.mjs';
 import { clearSavedMemory } from './main/memory/memory-controls.mjs';
 import {
   automaticFactCandidate,
@@ -258,7 +261,7 @@ import {
   validateAvatarLayout,
 } from './main/avatar/avatar-layout.mjs';
 import { VoiceService } from './main/voice/voice-service.mjs';
-import { speechLanguageMismatch } from './renderer/speech-text.mjs';
+import { speechLanguageMismatch } from './renderer/voice/speech-text.mjs';
 import { ASRWorker } from './main/voice/asr-worker.mjs';
 import { MicrophoneService, audioPermission } from './main/voice/microphone-service.mjs';
 import { AudioInputSettings } from './main/voice/audio-input-settings.mjs';
@@ -284,8 +287,8 @@ import {
   SPEECH_DEFAULTS,
   validateMicrophoneGain,
   validateSpeechSettings,
-} from './renderer/speech-settings.mjs';
-import { DIMMING_DEFAULTS, validateDimming } from './renderer/dimming-settings.mjs';
+} from './renderer/voice/speech-settings.mjs';
+import { DIMMING_DEFAULTS, validateDimming } from './renderer/effects/dimming-settings.mjs';
 import { RequestRouter } from './main/conversation/request-router.mjs';
 import { randomUUID } from 'node:crypto';
 import { freemem } from 'node:os';
@@ -294,7 +297,10 @@ import {
   INFERENCE_STARTUP_DEFAULTS,
   inferenceStartupSettings,
 } from './main/models/inference-startup.mjs';
-import { VOICE_EFFECT_DEFAULTS, validateVoiceEffects } from './renderer/voice-effects-settings.mjs';
+import {
+  VOICE_EFFECT_DEFAULTS,
+  validateVoiceEffects,
+} from './renderer/voice/voice-effects-settings.mjs';
 import {
   LANGUAGE_DEFAULTS,
   LANGUAGE_PACKS,
@@ -304,7 +310,7 @@ import {
   resolveLanguages,
   languageBehaviorChanged,
   languageName,
-} from './renderer/language-settings.mjs';
+} from './renderer/shared/language-settings.mjs';
 import { uiText } from './main/app/interface-translations.mjs';
 import { FilePermissions, protectedLocations } from '../../integrations/filesystem/permissions.mjs';
 import {
@@ -348,7 +354,7 @@ import {
   nextSurfaceActions,
   surfaceLanding,
 } from './main/avatar/avatar-surface-landing.mjs';
-import { hangingCelActions, seatedCelActions } from './renderer/hanging-cels.mjs';
+import { hangingCelActions, seatedCelActions } from './renderer/avatar/hanging-cels.mjs';
 import {
   settingsAvatarWindowId,
   watchAvatarSettingsWindow,

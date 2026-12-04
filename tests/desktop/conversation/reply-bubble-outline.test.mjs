@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { replyBubbleOutline } from '../../../apps/desktop/renderer/reply-bubble-outline.mjs';
+import { replyBubbleOutline } from '../../../apps/desktop/renderer/windows/avatar-detach/reply-bubble-outline.mjs';
 
 function commands(path) {
   return [...path.matchAll(/([MLQZ])([^MLQZ]*)/g)].map((match) => ({

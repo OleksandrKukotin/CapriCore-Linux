@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   clipboardFiles,
   clipboardFilePayload,
-} from '../../../apps/desktop/renderer/clipboard-files.mjs';
+} from '../../../apps/desktop/renderer/shared/clipboard-files.mjs';
 
 test('plain text and HTML remain text; file items are read once without consulting paths or URLs', () => {
   assert.deepEqual(clipboardFiles(null), []);

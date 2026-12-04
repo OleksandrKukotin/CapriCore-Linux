@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { InternetMode } from '../../../apps/desktop/renderer/internet-mode.mjs';
+import { InternetMode } from '../../../apps/desktop/renderer/windows/main/internet-mode.mjs';
 
 class Element {
   attributes = {};

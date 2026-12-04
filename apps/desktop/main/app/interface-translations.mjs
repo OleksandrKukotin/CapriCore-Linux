@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { readFileSync } from 'node:fs';
-import { createInterfaceTranslator } from '../../renderer/interface-translations.mjs';
+import { createInterfaceTranslator } from '../../renderer/shared/interface-translations.mjs';
 
-export { INTERFACE_LOCALES, displayLanguage } from '../../renderer/interface-translations.mjs';
+export {
+  INTERFACE_LOCALES,
+  displayLanguage,
+} from '../../renderer/shared/interface-translations.mjs';
 
 export const { interfaceLocale, uiText } = createInterfaceTranslator(
   (id) =>

@@ -12,7 +12,7 @@ import {
   saveOwnerFact,
 } from '../../../apps/desktop/main/memory/owner-notes.mjs';
 import { ScreenObservation } from '../../../apps/desktop/main/screen/screen-observation.mjs';
-import { SAMPLE_BYTES } from '../../../apps/desktop/renderer/screen-change.mjs';
+import { SAMPLE_BYTES } from '../../../apps/desktop/renderer/settings/screen-change.mjs';
 import {
   showComposerSkill,
   skillPreferences,

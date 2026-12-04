@@ -19,7 +19,7 @@ import {
   validateRegions,
 } from '../../../apps/desktop/main/app/geometry.mjs';
 import { requireCapriAvatar } from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
-import { avatarPoseLandmarks } from '../../../apps/desktop/renderer/avatar-mouth.mjs';
+import { avatarPoseLandmarks } from '../../../apps/desktop/renderer/avatar/avatar-mouth.mjs';
 import { root } from '../../../packages/runtime/src/host/paths.mjs';
 
 const viewport = { x: 16, y: 50, width: 428, height: 420 };

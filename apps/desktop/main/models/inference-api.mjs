@@ -15,14 +15,14 @@ import {
   normalizeApiKey,
   validApiKey as validKey,
   apiKeyProblem,
-} from '../../renderer/api-key.mjs';
+} from '../../renderer/settings/api-key.mjs';
 import {
   inferenceEndpoint,
   isLemonadeNpuEndpoint,
   isLemonadePhiEndpoint,
   isLocalApiEndpoint,
   lemonadeNpuModel,
-} from '../../renderer/inference-endpoint.mjs';
+} from '../../renderer/settings/inference-endpoint.mjs';
 
 const DEFAULT = {
   enabled: false,

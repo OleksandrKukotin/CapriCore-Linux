@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   screenshotShutterSamples,
   playScreenshotShutter,
-} from '../../../apps/desktop/renderer/wake-feedback.mjs';
+} from '../../../apps/desktop/renderer/voice/wake-feedback.mjs';
 
 test('short shutter cue is finite, bounded and plays directly to output', () => {
   for (const rate of [16000, 24000, 48000]) {

@@ -1,5 +1,5 @@
 /** All geometry is in Electron's device-independent pixels. */
-import { screenSample } from '../../renderer/screen-geometry.mjs';
+import { screenSample } from '../../renderer/shared/screen-geometry.mjs';
 import { avatarBodyPartAt } from '../avatar/avatar-body-regions.mjs';
 export function placeInWorkArea(saved, workArea, size, margin = 16) {
   const width = Math.min(size.width, workArea.width);

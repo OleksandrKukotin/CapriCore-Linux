@@ -1,7 +1,7 @@
 /** Isolated real Electron localization check. No models, microphone or user screen. */
 import assert from 'node:assert/strict';
 import { saveSettings, settingsView } from './settings-view.mjs';
-import { SETTINGS_SECTIONS } from '../../apps/desktop/renderer/settings-registry.mjs';
+import { SETTINGS_SECTIONS } from '../../apps/desktop/renderer/settings/settings-registry.mjs';
 import { SKILL_BY_SECTION } from '../../packages/skills/src/settings-catalog.mjs';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';

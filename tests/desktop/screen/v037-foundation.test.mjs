@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
 import path from 'node:path';
-import { shadeBounds } from '../../../apps/desktop/renderer/dimming-settings.mjs';
+import { shadeBounds } from '../../../apps/desktop/renderer/effects/dimming-settings.mjs';
 import { publishLaunchReceipt } from '../../../packages/runtime/src/host/launch-receipt.mjs';
 import { observationOptions } from '../../../apps/desktop/main/screen/screen-observation.mjs';
 import {
   validateLanguages,
   LANGUAGE_DEFAULTS,
   resolveLanguages,
-} from '../../../apps/desktop/renderer/language-settings.mjs';
+} from '../../../apps/desktop/renderer/shared/language-settings.mjs';
 const parent = path.resolve('.runtime/v037-unit');
 mkdirSync(parent, { recursive: true });
 test('compact shade follows visible controls, removes unused portrait area and clamps to the window', () => {

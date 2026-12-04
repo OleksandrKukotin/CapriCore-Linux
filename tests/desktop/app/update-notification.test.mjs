@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { UpdateNotification } from '../../../apps/desktop/renderer/update-notification.mjs';
+import { UpdateNotification } from '../../../apps/desktop/renderer/windows/main/update-notification.mjs';
 
 function fixture(callbacks = {}) {
   const doc = {

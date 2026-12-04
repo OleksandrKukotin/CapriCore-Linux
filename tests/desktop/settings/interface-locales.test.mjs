@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { COMMUNITY_LINKS } from '../../../apps/desktop/main/app/community-links.mjs';
-import { FAQ_KEYS, faqContent } from '../../../apps/desktop/renderer/faq-content.mjs';
-import { SETTINGS_SECTIONS } from '../../../apps/desktop/renderer/settings-registry.mjs';
+import { FAQ_KEYS, faqContent } from '../../../apps/desktop/renderer/windows/main/faq-content.mjs';
+import { SETTINGS_SECTIONS } from '../../../apps/desktop/renderer/settings/settings-registry.mjs';
 import {
   INTERFACE_LOCALES,
   interfaceLocale,
@@ -14,7 +14,7 @@ import {
   LANGUAGE_DEFAULTS,
   validateLanguages,
   languageBehaviorChanged,
-} from '../../../apps/desktop/renderer/language-settings.mjs';
+} from '../../../apps/desktop/renderer/shared/language-settings.mjs';
 import { SKILL_SETTINGS } from '../../../packages/skills/src/settings-catalog.mjs';
 import {
   validateTranslation,
