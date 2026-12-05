@@ -46,7 +46,7 @@ export async function startDesktop({ wait = false } = {}) {
   }
   if (!electronBundleReady(path.join(root, 'node_modules/electron')))
     throw new Error(
-      'The Capri desktop download is incomplete. Open Capri Setup again, select this installation folder and choose Retry or Repair. Keep Setup open until it finishes; microphone and voice are optional.',
+      'Electron is missing or incomplete. Run npm ci in this checkout; if it is still missing, run node node_modules/electron/install.js.',
     );
   const rt = runtime();
   initialize(rt);

@@ -75,7 +75,7 @@ export function speechPackAsset(releases, tag) {
       return { id: asset.id, bytes: asset.size, sha256: asset.digest.slice(7), name: asset.name };
   }
   throw new Error(
-    'The included Capri voice pack is unavailable. Use Capri Setup with its included voice pack.',
+    'No Capri release up to this version has the voice pack attached. Update with git pull, or choose the eSpeak NG or Kokoro voice.',
   );
 }
 

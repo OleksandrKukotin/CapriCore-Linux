@@ -100,7 +100,7 @@
     "Always on top": "Always on top",
     "Camera": "Camera",
     "Select Capri Camera in Discord, Zoom or OBS to show Capri’s sprite.": "Select Capri Camera in Discord, Zoom or OBS to show Capri’s sprite.",
-    "Capri Camera is missing. Run Capri Setup to install it.": "Capri Camera is missing. Run Capri Setup to install it.",
+    "Capri Camera is not available on Linux yet.": "Capri Camera is not available on Linux yet.",
     "Capri Camera could not start.": "Capri Camera could not start.",
     "Background image…": "Background image…",
     "Remove image": "Remove image",

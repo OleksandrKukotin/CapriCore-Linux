@@ -57,6 +57,10 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 
 - [x] CPU voices without Python: the eSpeak NG system voice and Kokoro 82M
       (English, ONNX Runtime in Node). Both need `espeak-ng`.
+- [x] Speech setup finds the voice pack (`capri-en-v1.zip`): a pre-release
+      checkout also takes it from pre-releases, and every release so far is one.
+- [ ] Install the voice for real (`node tools/setup/setup.mjs voice`); so far
+      only the release lookup is tested.
 - [ ] Recognition: the existing `asr-requirements.lock.txt` installs on Linux
       (CI proved it). Try `node tools/setup/setup.mjs recognition` on a real
       machine.
@@ -91,8 +95,10 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       any newer tagged release and updates with `git pull`; pre-releases are the
       experimental channel. The GitLab mirror and private preview repository are
       gone.
-- [ ] The updater's download, staging and GitHub-token code is unused on Linux.
-      Remove it or reuse it when packaging exists (CAP-16).
+- [x] `packages/updater` is gone: its release helpers live in
+      `packages/installer/src` (`github-releases.mjs`, `release-download.mjs`,
+      `releases.mjs`, `update-transaction.mjs`). What is left is in use: the
+      update check and speech setup's voice pack download.
 - [ ] The FAQ still describes the Windows installer and upstream. Rewrite it
       for Linux.
 - [ ] `CALL_CAMERA_FILES` still names the Windows camera host (`.exe`, `.dll`).

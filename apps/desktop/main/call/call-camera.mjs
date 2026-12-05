@@ -78,7 +78,7 @@ export class CallCamera {
     this.error = null;
     const executable = this.executable();
     if (!executable) {
-      this.error = 'Capri Camera is missing. Run Capri Setup to install it.';
+      this.error = 'Capri Camera is not available on Linux yet.';
       return this.publishState();
     }
     this.starting = this.start(executable).finally(() => {

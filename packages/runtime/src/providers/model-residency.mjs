@@ -15,7 +15,7 @@ export const modelPreparationErrors = Object.freeze({
   CAPRI_LLAMA_CPU_LOAD_FAILED:
     'The local model could not start on CPU. Try a smaller model or context.',
   CAPRI_LLAMA_ILLEGAL_INSTRUCTION:
-    'The local engine stopped on an illegal CPU instruction. Repair the installation using Capri Setup.',
+    'The local engine stopped on an illegal CPU instruction. Install a llama.cpp build made for this CPU, or point CAPRI_LLAMA_PATH at one.',
 });
 
 function preparationHttpError(response) {
