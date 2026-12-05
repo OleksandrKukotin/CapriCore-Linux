@@ -59,11 +59,13 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       (English, ONNX Runtime in Node). Both need `espeak-ng`.
 - [x] Speech setup finds the voice pack (`capri-en-v1.zip`): a pre-release
       checkout also takes it from pre-releases, and every release so far is one.
-- [ ] Install the voice for real (`node tools/setup/setup.mjs voice`); so far
-      only the release lookup is tested.
-- [ ] Recognition: the existing `asr-requirements.lock.txt` installs on Linux
-      (CI proved it). Try `node tools/setup/setup.mjs recognition` on a real
-      machine.
+      Download, SHA-256 check, extraction and validation work on a real machine.
+- [ ] The voice runtime does not install yet: on an AMD GPU (RX 9070) setup picks
+      the AMD profile, whose lock has only Windows wheels (see the lock item
+      below).
+- [x] Recognition: `node tools/setup/setup.mjs recognition en` installs on a real
+      machine (KDE Plasma, Arch): CPU Parakeet and Silero, about 480 MB of venv
+      and 830 MB of models.
 - [ ] Recompile the hashed and GPU locks for `x86_64-manylinux_2_28`: router
       and the legacy and Blackwell voice locks, all with
       `--generate-hashes` (the voice locks have none today; see the
