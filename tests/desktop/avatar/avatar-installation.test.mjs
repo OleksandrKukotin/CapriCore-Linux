@@ -8,7 +8,6 @@ import {
   ACTIVE_AVATAR_CATALOG,
   ACTIVE_AVATAR_POSES,
   AVATAR_REPAIR_MESSAGE,
-  AVATAR_SOURCE_REPAIR_MESSAGE,
   loadInstalledAvatar,
   requireCapriAvatar,
 } from '../../../apps/desktop/main/avatar/avatar-catalog.mjs';
@@ -121,12 +120,11 @@ test('a missing character catalog is explicitly diagnosed and installing the pac
   assert.equal(missing.diagnostics.failure.code, 'ENOENT');
   assert.equal(missing.warning, AVATAR_REPAIR_MESSAGE);
   assert.equal(missing.catalog.animated, false);
-  assert.throws(() => requireCapriAvatar(folder), /Run Capri Setup again/);
   assert.throws(
-    () => requireCapriAvatar(folder, { source: true }),
+    () => requireCapriAvatar(folder),
     (error) => {
-      assert.equal(error.message, AVATAR_SOURCE_REPAIR_MESSAGE);
-      assert.equal(error.code, 'CAPRI_ARTWORK_SOURCE_INVALID');
+      assert.equal(error.message, AVATAR_REPAIR_MESSAGE);
+      assert.equal(error.code, 'CAPRI_ARTWORK_INVALID');
       assert.equal(error.cause.code, 'ENOENT');
       return true;
     },

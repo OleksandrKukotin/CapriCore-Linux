@@ -7,12 +7,10 @@ export const ACTIVE_AVATAR_CATALOG = 'assets/capri/sprites/v1/runtime-sprite-set
 export const ACTIVE_AVATAR_POSES = 'assets/capri/sprites/poses-v2/runtime-poses.json';
 export const FALLBACK_AVATAR_CATALOG = 'assets/default/sprite-set.json';
 export const AVATAR_REPAIR_MESSAGE =
-  'Capri artwork is missing or damaged. Run Capri Setup again and select this installation folder to restore the avatar. Your history and settings will be preserved.';
-export const AVATAR_SOURCE_REPAIR_MESSAGE =
-  'The setup source is incomplete or damaged: Capri artwork is missing or damaged. Download CapriSetup from the GitHub Releases page, or extract a complete source archive with the Capri artwork manifests and PNG files. Your existing installation data is preserved.';
+  'Capri artwork is missing or damaged. Restore it with git restore assets in this checkout. Your history and settings will be preserved.';
 
 /** The release artwork is a required component, independent of voice/model options. */
-export function requireCapriAvatar(root, { source = false } = {}) {
+export function requireCapriAvatar(root) {
   try {
     const catalog = loadAvatarCatalog(path.join(root, ACTIVE_AVATAR_CATALOG), {
       poseManifest: path.join(root, ACTIVE_AVATAR_POSES),
@@ -21,10 +19,8 @@ export function requireCapriAvatar(root, { source = false } = {}) {
     if (!catalog.animated) throw new Error('The Capri animation catalog is required');
     return catalog;
   } catch (cause) {
-    const error = new Error(source ? AVATAR_SOURCE_REPAIR_MESSAGE : AVATAR_REPAIR_MESSAGE, {
-      cause,
-    });
-    error.code = source ? 'CAPRI_ARTWORK_SOURCE_INVALID' : 'CAPRI_ARTWORK_INVALID';
+    const error = new Error(AVATAR_REPAIR_MESSAGE, { cause });
+    error.code = 'CAPRI_ARTWORK_INVALID';
     throw error;
   }
 }

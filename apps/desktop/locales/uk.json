@@ -102,7 +102,7 @@
     "Always on top": "Завжди зверху",
     "Camera": "Камера",
     "Select Capri Camera in Discord, Zoom or OBS to show Capri’s sprite.": "Вибери Capri Camera в Discord, Zoom або OBS, щоб показати спрайт Капрі.",
-    "Capri Camera is missing. Run Capri Setup to install it.": "Компонент Capri Camera відсутній. Установи його через Capri Setup.",
+    "Capri Camera is not available on Linux yet.": "Capri Camera поки що недоступна в Linux.",
     "Capri Camera could not start.": "Не вдалося запустити Capri Camera.",
     "Background image…": "Фонове зображення…",
     "Remove image": "Прибрати зображення",
