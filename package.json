@@ -59,7 +59,7 @@
     "verify:context": "node tools/verify/verify-context-pressure.mjs",
     "configure:perception": "node tools/configuration/configure-perception.mjs",
     "configure:files": "node tools/configuration/configure-filesystem.mjs",
-    "configure:applications": "node tools/configuration/configure-applications.mjs",
+    "configure:calculator": "node tools/configuration/configure-calculator.mjs",
     "verify:microphone": "node tools/verify/verify-desktop-microphone.mjs",
     "verify:wake": "node tools/verify/verify-wake-phrase.mjs",
     "verify:audio-inputs": "node tools/verify/verify-audio-inputs.mjs",

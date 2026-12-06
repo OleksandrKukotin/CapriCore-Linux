@@ -27,8 +27,7 @@ import {
   ACTION_SKILLS,
   registerActionToolSkills,
 } from '../../../packages/skills/src/action-tools.mjs';
-import { calculate } from '../../../plugins/desktop-actions/calculator.mjs';
-import { ApplicationService } from '../../../plugins/desktop-actions/service.mjs';
+import { calculate } from '../../../plugins/calculator/calculator.mjs';
 import {
   listOwnerFacts,
   ownerNoteRequest,
@@ -567,12 +566,12 @@ test('a later tool failure invalidates an earlier successful receipt rather than
 test('a calculator answer comes from its verified numeric result rather than generated arithmetic', async () => {
   const events = [];
   const service = client({
-    interfaceState: () => ({ applications: { calculator: true } }),
+    interfaceState: () => ({ calculator: true }),
     fetchImpl: async (_url, options) => {
       assert.equal(options.headers['x-capri-tools-once'], 'calculator');
       service.recordToolResult(
-        'application_control',
-        { action: 'calculate' },
+        'calculator',
+        { expression: 'sqrt(1036)' },
         { ok: true, result: '32.18695387886216' },
       );
       return response('The answer is 30. Would you like more?');
@@ -585,16 +584,11 @@ test('a calculator answer comes from its verified numeric result rather than gen
 test('standalone calculator requests return the local result without preparing a model or opening a window', async () => {
   const events = [];
   const service = client({
-    interfaceState: () => ({ applications: { calculator: true } }),
+    interfaceState: () => ({ calculator: true }),
     prepareModel: () => assert.fail('A standalone calculation does not need model context'),
     fetchImpl: () => assert.fail('A standalone calculation does not need the gateway'),
     localCalculation: (_input, args, signal) => {
-      assert.deepEqual(args, {
-        action: 'calculate',
-        app: 'calculator',
-        expression: 'sqrt(2653)',
-        showWindow: false,
-      });
+      assert.deepEqual(args, { expression: 'sqrt(2653)' });
       return calculate(args, { signal });
     },
   });
@@ -625,7 +619,7 @@ test('disabled Calculator explains the setting and compound tasks still go throu
   let modelCalls = 0;
   const service = client({
     interfaceState: () => ({
-      applications: { calculator },
+      calculator,
       fullComputerAccess,
       languages: { conversation },
     }),
@@ -659,12 +653,12 @@ test('disabled Calculator explains the setting and compound tasks still go throu
   assert.equal(modelCalls, 2);
 });
 
-test('a calculator reply distinguishes a revoked skill or failed display from a failed calculation', async () => {
+test('a calculator reply distinguishes a revoked skill from a failed calculation', async () => {
   let outcome;
   const expression = '134^4 - sqrt(14) + ln(cos(24))';
   const result = { ok: true, result: '322417932.1679205', displayResult: '3.224179321679205e+8' };
   const service = client({
-    interfaceState: () => ({ applications: { calculator: true }, modelToolsAvailable: false }),
+    interfaceState: () => ({ calculator: true, modelToolsAvailable: false }),
     fetchImpl: () => assert.fail('A standalone calculation does not need the gateway'),
     localCalculation: async (_input, args) => {
       assert.equal(args.expression, expression);
@@ -674,11 +668,6 @@ test('a calculator reply distinguishes a revoked skill or failed display from a 
   });
   for (const [calculation, expected] of [
     [result, 'Result: 3.224179321679205e+8'],
-    [{ ...result, display: { ok: true } }, 'Result: 3.224179321679205e+8'],
-    [
-      { ...result, display: { ok: false } },
-      'Result: 3.224179321679205e+8\nI couldn’t show the calculation in Windows Calculator.',
-    ],
     [
       Object.assign(new Error('Calculator toggled off'), { code: 'skill_disabled' }),
       'Enable Calculator in Settings → Skills first.',
@@ -696,27 +685,22 @@ test('a calculator reply distinguishes a revoked skill or failed display from a 
 });
 
 test('calculator requests with app wording and postfix factorial use verified local results and preserve their expressions', async () => {
-  let calculator = true;
-  const applications = new ApplicationService({
-    root,
-    database: ':memory:',
-    permissionSnapshot: () => ({ calculator, notepad: false }),
-    bridge: () => assert.fail('Standalone arithmetic must not open Windows Calculator'),
-  });
   const calls = [];
   const skills = new CapriCore();
-  registerActionToolSkills(skills, { applications });
+  registerActionToolSkills(skills, {
+    calculate: (_id, args, signal) => calculate(args, { signal, root }),
+  });
   const actions = {
     skills,
     authorizeAction(tool, args) {
-      assert.equal(tool, 'application_control');
+      assert.equal(tool, 'calculator');
       calls.push(args);
     },
   };
   const execute = (id, args, signal) =>
-    CompanionActions.prototype.execute.call(actions, 'application_control', id, args, signal);
+    CompanionActions.prototype.execute.call(actions, 'calculator', id, args, signal);
   const service = client({
-    interfaceState: () => ({ applications: { calculator: true } }),
+    interfaceState: () => ({ calculator: true }),
     prepareModel: () => assert.fail('Standalone arithmetic must not load a model'),
     fetchImpl: () => assert.fail('Standalone arithmetic must not reach the gateway'),
     localCalculation: (input, args, signal) => execute(input.id, args, signal),
@@ -734,12 +718,7 @@ test('calculator requests with app wording and postfix factorial use verified lo
       const id = randomUUID();
       const events = [];
       await service.send({ id, text }, (event) => events.push(event));
-      assert.deepEqual(calls.at(-1), {
-        action: 'calculate',
-        app: 'calculator',
-        expression,
-        showWindow: false,
-      });
+      assert.deepEqual(calls.at(-1), { expression });
       assert.equal(events.at(-1).type, 'turn.completed');
       const assistant = events.at(-1).assistant;
       assert.equal(assistant.text, 'Result: ' + display);
@@ -759,15 +738,7 @@ test('calculator requests with app wording and postfix factorial use verified lo
       skills.describeSkills().find(({ id }) => id === ACTION_SKILLS.calculator).active,
       true,
     );
-    const input = { action: 'calculate', expression: '6!', showWindow: false };
-    assert.throws(
-      () =>
-        skills.call(
-          { skillId: ACTION_SKILLS.applications, command: 'execute', input },
-          { source: 'tool' },
-        ),
-      { code: 'invalid_skill_input' },
-    );
+    const input = { expression: '6!' };
     assert.throws(
       () =>
         skills.call(
@@ -776,11 +747,8 @@ test('calculator requests with app wording and postfix factorial use verified lo
         ),
       { code: 'skill_access_denied' },
     );
-    calculator = false;
-    await assert.rejects(execute(randomUUID(), input), /enable this application/);
   } finally {
     await skills.close();
-    await applications.close();
   }
 });
 
@@ -1252,7 +1220,7 @@ test('greetings use the dialogue scope without exposing permissions, including t
       interfaceState: () => ({
         fullComputerAccess,
         microphone: true,
-        applications: { calculator: true },
+        calculator: true,
       }),
       requestRouter: { classify: async () => ({ mode: 'fast', reason: 'simple-dialogue' }) },
       computerTask: () => assert.fail('A greeting must never run a computer task'),
@@ -1268,7 +1236,7 @@ test('greetings use the dialogue scope without exposing permissions, including t
       assert.match(request.body.messages[0].content, /Answer the latest user message directly/);
       assert.doesNotMatch(
         request.body.messages[1].content,
-        /fullComputerAccess|applications|microphone|screenObservation/,
+        /fullComputerAccess|"calculator"|microphone|screenObservation/,
       );
       assert.equal(turnState(request.body.messages[1].content).fullComputerAccess, undefined);
     }
@@ -1798,7 +1766,7 @@ test('duplicate tool starts and unmatched results cannot postpone a stalled acti
                 Buffer.from(
                   'data: ' +
                     JSON.stringify({
-                      capri: { type: 'tool', name: 'application_control', ...value },
+                      capri: { type: 'tool', name: 'calculator', ...value },
                     }) +
                     '\n\n',
                 ),

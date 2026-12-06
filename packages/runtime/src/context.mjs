@@ -153,7 +153,7 @@ export function createGatewayConfiguration(rt, config = settings) {
         'memory_get',
         'session_status',
         'filesystem_control',
-        'application_control',
+        'calculator',
         'time_control',
         'settings_control',
         'desktop_control',
@@ -167,13 +167,13 @@ export function createGatewayConfiguration(rt, config = settings) {
     },
     plugins: {
       load: {
-        paths: ['filesystem', 'desktop-actions', 'perception', 'companion-tools'].map((name) =>
+        paths: ['filesystem', 'calculator', 'perception', 'companion-tools'].map((name) =>
           path.join(root, 'plugins', name),
         ),
       },
       entries: {
         'capri-filesystem': { enabled: true, config: {} },
-        'capri-applications': { enabled: true, config: {} },
+        'capri-calculator': { enabled: true, config: {} },
         'capri-perception': { enabled: true, config: { sessionKey: config.sessionKey } },
         'capri-companion-tools': { enabled: true, config: {} },
       },
@@ -229,13 +229,24 @@ export function applyModelProfile(existing, rt, config) {
   return next;
 }
 
-const ownedPlugins = ['filesystem', 'desktop-actions', 'perception', 'spotify', 'companion-tools'];
+const ownedPlugins = [
+  'filesystem',
+  'calculator',
+  'desktop-actions',
+  'perception',
+  'spotify',
+  'companion-tools',
+];
 // Capri's plugins lived in integrations/<name> until they moved to plugins/<name>.
 const pluginFolders = ['plugins', 'integrations'];
 // Spotify control was removed: its saved path is dropped rather than moved.
 const retiredPlugins = new Set(['spotify']);
-const pluginTarget = (index) =>
-  retiredPlugins.has(ownedPlugins[index]) ? null : path.join(root, 'plugins', ownedPlugins[index]);
+// The Windows app-control plugin became the calculator.
+const renamedPlugins = { 'desktop-actions': 'calculator' };
+const pluginTarget = (index) => {
+  const name = ownedPlugins[index];
+  return retiredPlugins.has(name) ? null : path.join(root, 'plugins', renamedPlugins[name] ?? name);
+};
 
 export function relocateManagedPaths(existing, rt) {
   const next = structuredClone(existing),
@@ -281,6 +292,30 @@ export function relocateManagedPaths(existing, rt) {
   return next;
 }
 
+/** Saved configs from before the rename name the calculator application_control. */
+export function renameCalculatorTool(existing) {
+  const next = structuredClone(existing),
+    rename = (list, from, to) =>
+      Array.isArray(list) ? [...new Set(list.map((item) => (item === from ? to : item)))] : list;
+  // Global, default-agent and per-agent policies, including denials.
+  for (const tools of [
+    next.tools,
+    next.agents?.defaults?.tools,
+    ...Object.values(next.agents?.entries ?? {}).map((entry) => entry?.tools),
+  ])
+    for (const key of ['allow', 'alsoAllow', 'deny'])
+      if (tools?.[key]) tools[key] = rename(tools[key], 'application_control', 'calculator');
+  for (const key of ['allow', 'deny'])
+    if (next.plugins?.[key])
+      next.plugins[key] = rename(next.plugins[key], 'capri-applications', 'capri-calculator');
+  const entries = next.plugins?.entries;
+  if (entries && Object.hasOwn(entries, 'capri-applications')) {
+    entries['capri-calculator'] ??= { ...entries['capri-applications'], config: {} };
+    delete entries['capri-applications'];
+  }
+  return next;
+}
+
 export function initialize(rt = runtime()) {
   for (const directory of [
     rt.stateDir,
@@ -312,7 +347,7 @@ export function initialize(rt = runtime()) {
     writeJsonAtomic(rt.configPath, fresh);
   } else {
     const previous = JSON.parse(readFileSync(rt.configPath, 'utf8')),
-      next = relocateManagedPaths(previous, rt);
+      next = renameCalculatorTool(relocateManagedPaths(previous, rt));
     next.logging = {
       ...next.logging,
       level: 'silent',

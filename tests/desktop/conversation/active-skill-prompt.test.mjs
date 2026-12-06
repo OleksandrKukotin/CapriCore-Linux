@@ -6,13 +6,13 @@ import { desktopTurnContext } from '../../../apps/desktop/main/conversation/turn
 test('disabled skills contribute neither instructions nor stale state', () => {
   const state = {
     activeSkills: new Set(['capri.calculator']),
-    applications: { calculator: true, notepad: true },
+    calculator: true,
     microphone: true,
     screenObservation: { active: true },
   };
   const instructions = interfaceInstruction(state);
   const context = desktopTurnContext(state);
-  assert.match(instructions, /use its calculate action/);
+  assert.match(instructions, /When calculator is listed/);
   assert.match(context, /"calculator":true/);
   assert.doesNotMatch(instructions, /time_control|filesystem_control|wakePhrase/);
   assert.doesNotMatch(context, /screenObservation|microphone|notepad/);

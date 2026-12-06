@@ -23,19 +23,10 @@ export function factualActionReply(tool, args, result, language = 'en') {
     (result?.typed !== true || result?.submitted !== false)
   )
     return null;
-  if (
-    result?.ok === true &&
-    tool === 'application_control' &&
-    args.action === 'calculate' &&
-    typeof result.result === 'string'
-  ) {
-    const answer = uiText('Result: {value}', language, {
+  if (result?.ok === true && tool === 'calculator' && typeof result.result === 'string')
+    return uiText('Result: {value}', language, {
       value: (result.displayResult ?? result.result) + (result.unit ? ' ' + result.unit : ''),
     });
-    return result.display?.ok === false
-      ? `${answer}\n${uiText('I couldn’t show the calculation in Windows Calculator.', language)}`
-      : answer;
-  }
   if (
     result?.ok !== true ||
     result.cancelled ||

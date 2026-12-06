@@ -44,12 +44,7 @@ export function desktopTurnContext(
             followUp: Boolean(state.microphone && state.followUp),
           }),
           ...skill('computer', { fullComputerAccess: Boolean(state.fullComputerAccess) }),
-          ...whenPromptSkill(state, ['capri.applications', 'capri.calculator'], {
-            applications: {
-              ...skill('calculator', { calculator: Boolean(state.applications?.calculator) }),
-              ...skill('applications', { notepad: Boolean(state.applications?.notepad) }),
-            },
-          })[0],
+          ...skill('calculator', { calculator: Boolean(state.calculator) }),
           ...skill('screen', {
             screenObservation: Boolean(state.screenObservation?.active),
             ...(state.screenVisionAvailable === false ? { screenVisionAvailable: false } : {}),

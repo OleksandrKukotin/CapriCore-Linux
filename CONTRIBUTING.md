@@ -29,7 +29,7 @@ contributions; opening a pull request does not grant direct write access.
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/`         | The Electron desktop app (`desktop`), the Wayland layer-shell overlay (`overlay`) and data both share (`shared`).                               |
 | `packages/`     | Node libraries: `runtime` (host APIs and the CLI), `installer` (speech and voice downloads), `core`, `skills` and `skill-sdk`.                  |
-| `plugins/`      | OpenClaw plugins (`filesystem`, `desktop-actions`, `perception`, `companion-tools`) and the pinned OpenClaw fixes (`openclaw-compat`).          |
+| `plugins/`      | OpenClaw plugins (`filesystem`, `calculator`, `perception`, `companion-tools`) and the pinned OpenClaw fixes (`openclaw-compat`).               |
 | `integrations/` | The Python speech, recognition, voice training and routing services, imported as `integrations.<package>`, with the Node code that starts them. |
 | `config/`       | Settings and shipped data. See below.                                                                                                           |
 | `tests/`        | Tests, in folders that match the source: `desktop/<domain>`, `runtime`, `installer`, `skills`, `plugins`, `integrations`, `tools` and `python`. |

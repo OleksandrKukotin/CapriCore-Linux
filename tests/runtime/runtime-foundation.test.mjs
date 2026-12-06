@@ -26,6 +26,7 @@ import {
   initialize,
   runtime,
   relocateManagedPaths,
+  renameCalculatorTool,
 } from '../../packages/runtime/src/context.mjs';
 
 const parent = path.join(paths.cache, 'test-data/runtime');
@@ -237,6 +238,53 @@ test('plugin paths from the integrations/ layout move to plugins/', () => {
     elsewhere,
     path.join(root, 'integrations', 'my-plugin'),
   ]);
+});
+test('saved configs move the Windows app-control plugin to the calculator', () => {
+  const rt = runtime(),
+    config = createGatewayConfiguration(rt, defaults);
+  config.plugins.load.paths = [
+    path.join(root, 'integrations/desktop-actions'),
+    path.join(root, 'plugins/desktop-actions'),
+    path.join(root, 'plugins/filesystem'),
+  ];
+  config.plugins.allow = ['capri-applications', 'capri-filesystem'];
+  delete config.plugins.entries['capri-calculator'];
+  config.plugins.entries['capri-applications'] = {
+    enabled: false,
+    config: { stateDirectory: '.runtime/old' },
+  };
+  config.tools.allow = config.tools.allow.map((tool) =>
+    tool === 'calculator' ? 'application_control' : tool,
+  );
+  config.agents.entries = {
+    capri: { tools: { alsoAllow: ['application_control', 'filesystem_control'] } },
+    guest: { tools: { deny: ['application_control'] } },
+  };
+  config.agents.defaults.tools = { allow: ['application_control'] };
+  config.tools.deny = ['application_control'];
+  config.plugins.deny = ['capri-applications'];
+  const original = structuredClone(config),
+    moved = renameCalculatorTool(relocateManagedPaths(config, rt));
+  assert.deepEqual(config, original);
+  assert.deepEqual(moved.plugins.load.paths, [
+    path.join(root, 'plugins/calculator'),
+    path.join(root, 'plugins/filesystem'),
+  ]);
+  assert.deepEqual(moved.plugins.allow, ['capri-calculator', 'capri-filesystem']);
+  assert.deepEqual(moved.plugins.entries['capri-calculator'], { enabled: false, config: {} });
+  assert.equal(Object.hasOwn(moved.plugins.entries, 'capri-applications'), false);
+  assert.equal(moved.tools.allow.includes('application_control'), false);
+  assert.equal(moved.tools.allow.filter((tool) => tool === 'calculator').length, 1);
+  assert.deepEqual(moved.agents.entries.capri.tools.alsoAllow, [
+    'calculator',
+    'filesystem_control',
+  ]);
+  assert.deepEqual(moved.agents.entries.guest.tools.deny, ['calculator']);
+  assert.deepEqual(moved.agents.defaults.tools.allow, ['calculator']);
+  assert.deepEqual(moved.tools.deny, ['calculator']);
+  assert.deepEqual(moved.plugins.deny, ['capri-calculator']);
+  const fresh = createGatewayConfiguration(rt, defaults);
+  assert.deepEqual(renameCalculatorTool(fresh), fresh);
 });
 test('process markers copied from another checkout cannot adopt its running processes', () => {
   assert.equal(

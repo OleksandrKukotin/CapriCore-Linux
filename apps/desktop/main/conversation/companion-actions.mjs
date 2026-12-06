@@ -23,7 +23,7 @@ export class CompanionActions {
     files,
     fullAccess = () => false,
     requestComputerAccess,
-    applications,
+    calculate,
     userTools,
     authorizeAction = () => {},
     onResult = () => {},
@@ -36,7 +36,6 @@ export class CompanionActions {
       onResult,
       fullAccess,
       requestComputerAccess,
-      applications,
       userTools,
       authorizeAction,
     });
@@ -44,7 +43,7 @@ export class CompanionActions {
     this.skills = skills ?? new CapriCore();
     this.ownsSkills = !skills;
     registerActionToolSkills(this.skills, {
-      applications,
+      calculate,
       files,
       userTools,
       ...(typeof desktop?.execute === 'function'
@@ -112,11 +111,10 @@ export class CompanionActions {
       if (!this.userTools) throw new Error('User tools are unavailable.');
       return invoke(ACTION_SKILLS.userTools, 'run', { name: tool, parameters: args });
     }
-    if (tool === 'application_control') {
-      const calculation = args?.action === 'calculate';
-      const skillId = calculation ? ACTION_SKILLS.calculator : ACTION_SKILLS.applications;
-      if (!this.skills?.has(skillId)) throw new Error('The requested application is unavailable.');
-      return invoke(skillId, calculation ? 'calculate' : 'execute', args);
+    if (tool === 'calculator') {
+      if (!this.skills?.has(ACTION_SKILLS.calculator))
+        throw new Error('The calculator is unavailable.');
+      return invoke(ACTION_SKILLS.calculator, 'calculate', args);
     }
     if (tool === 'time_control') return this.time.execute(id, args, { source: 'tool', signal });
     if (tool === 'filesystem_control')
@@ -156,7 +154,7 @@ export class CompanionActions {
     if (
       args.action !== 'request' ||
       (args.value !== undefined && args.value !== true) ||
-      !['screenObservation', 'notepad', 'calculator', 'languages', 'models'].includes(args.setting)
+      !['screenObservation', 'languages', 'models'].includes(args.setting)
     )
       throw new Error('That setting needs its dedicated controls.');
     if (args.setting === 'screenObservation' && this.settings?.().screenObservation === true)
@@ -187,7 +185,6 @@ export class CompanionActions {
     this.unsubscribeTime();
     if (this.ownsSkills) void this.skills.close();
     void this.files?.close();
-    void this.applications?.close();
     void Promise.resolve(this.desktop.close()).catch((error) =>
       console.warn('Desktop journal could not close:', error.message),
     );

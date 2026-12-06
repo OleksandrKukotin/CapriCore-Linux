@@ -140,7 +140,6 @@ contextBridge.exposeInMainWorld(
     setFileFolderWrite: (value) => ipcRenderer.invoke('capri:file-folder-write', value),
     revokeFileFolder: (id) => ipcRenderer.invoke('capri:file-folder-revoke', id),
     clearFileFolders: () => ipcRenderer.invoke('capri:file-folders-clear'),
-    setApplications: (value) => ipcRenderer.invoke('capri:applications', value),
     setInitiative: (value, expectedRevision) =>
       ipcRenderer.invoke(
         'capri:initiative',

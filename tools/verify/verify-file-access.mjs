@@ -77,10 +77,6 @@ try {
     readFileSync(path.join(folder, 'desktop/file-permissions.json'), 'utf8').includes(selected),
     false,
   );
-  assert.deepEqual((await page.evaluate(() => window.capri.bootstrap())).applications, {
-    notepad: false,
-    calculator: false,
-  });
   await application.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()
       .find((w) => w.webContents.getURL() === 'capri://desktop/index.html')
@@ -88,19 +84,7 @@ try {
   );
   await page.waitForSelector('#applications-panel:not([hidden])');
   assert.equal(await page.locator('#file-access-panel').isHidden(), true);
-  await page.locator('#application-calculator').check({ force: true });
-  await page.waitForFunction(async () => (await window.capri.bootstrap()).applications.calculator);
-  assert.deepEqual(
-    JSON.parse(readFileSync(path.join(folder, 'desktop/applications.json'), 'utf8')).settings,
-    { notepad: false, calculator: true },
-  );
-  await page.locator('#application-calculator').uncheck({ force: true });
-  await page.waitForFunction(async () => !(await window.capri.bootstrap()).applications.calculator);
-  await assert.rejects(
-    page.evaluate(() =>
-      window.capri.setApplications({ notepad: true, calculator: true, other: true }),
-    ),
-  );
+  assert.equal(await page.evaluate(() => 'setApplications' in window.capri), false);
   assert.equal((await page.evaluate(() => window.capri.bootstrap())).initiative.level, 'off');
   assert.equal((await page.evaluate(() => window.capri.bootstrap())).awareness.active, false);
   await application.evaluate(({ BrowserWindow }) =>

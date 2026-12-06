@@ -409,7 +409,7 @@ test('model-generated desktop escalation is rejected by the Internet host guard 
 
 test('web mode keeps an explicitly routed calculator task and its verification', async () => {
   const f = fixture({
-    interfaceState: () => ({ applications: { calculator: true } }),
+    interfaceState: () => ({ calculator: true }),
   });
   await f.send('Calculate 3 plus 4.', { internet: true });
   const request = f.requests[0];

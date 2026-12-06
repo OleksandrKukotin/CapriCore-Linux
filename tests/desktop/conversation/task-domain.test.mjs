@@ -5,7 +5,7 @@ import {
   standaloneCalculation,
   toolDomain,
 } from '../../../apps/desktop/main/conversation/task-route.mjs';
-import { isScientificExpression } from '../../../plugins/desktop-actions/math-expression.mjs';
+import { isScientificExpression } from '../../../plugins/calculator/math-expression.mjs';
 
 test('standalone math accepts complete scientific expressions while preserving factorials and app wording', () => {
   for (const [request, expression] of [
@@ -56,7 +56,7 @@ test('standalone math never consumes mixed tasks, prose, code or incomplete expr
   assert.equal(isScientificExpression('1+'.repeat(130) + '1'), false);
 });
 test('tool narrowing selects only available math domains without executing or rerouting file/time tasks', () => {
-  const state = { applications: { calculator: true } };
+  const state = { calculator: true };
   assert.equal(
     toolDomain('Open Google Chrome and type Capri in its search bar.', {
       ...state,

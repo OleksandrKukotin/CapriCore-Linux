@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { uiText } from './interface-translations.mjs';
-import { validateApplications } from '../../../../plugins/desktop-actions/settings.mjs';
 
 /** Capability changes stay explicit and are persisted before UI notification. */
 export function registerAccessIpc(
   handle,
-  { dialog, getWindow, getInterfaceLanguage, files, applications, ensureDesktopActions, emit },
+  { dialog, getWindow, getInterfaceLanguage, files, emit },
 ) {
   handle('capri:file-folder-add', async (_value, { role }) => {
     const result = await dialog.showOpenDialog(getWindow(), {
@@ -36,13 +35,6 @@ export function registerAccessIpc(
   handle('capri:file-folders-clear', (_value, { role }) => {
     const settings = files.clear(role);
     emit({ type: 'file-access', settings });
-    return settings;
-  });
-  handle('capri:applications', (value) => {
-    const next = validateApplications(value);
-    if (next.notepad || next.calculator) ensureDesktopActions();
-    const settings = applications.set(next);
-    emit({ type: 'applications', settings });
     return settings;
   });
 }
