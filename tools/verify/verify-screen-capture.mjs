@@ -41,7 +41,7 @@ if (real) {
     config.plugins.entries[id].config = {
       stateDirectory: path.relative(root, path.join(folder, name)),
     };
-  const plugin = path.join(root, 'integrations/perception');
+  const plugin = path.join(root, 'plugins/perception');
   if (!config.plugins.load.paths.includes(plugin)) config.plugins.load.paths.push(plugin);
   config.plugins.entries['capri-perception'] = {
     enabled: true,

@@ -274,7 +274,7 @@ test('actual pinned OpenClaw context filter removes duplicate character files wh
 
 test('the reviewed OpenClaw adapter patch supports a clean package and prior patched versions', () => {
   const spec = JSON.parse(
-    readFileSync(path.join(root, 'integrations/openclaw-compat/patches.json'), 'utf8'),
+    readFileSync(path.join(root, 'plugins/openclaw-compat/patches.json'), 'utf8'),
   );
   const patch = spec.patches.find(
     (p) => p.file === 'dist/attempt-system-prompt-prepare-BIe9Jay8.mjs',

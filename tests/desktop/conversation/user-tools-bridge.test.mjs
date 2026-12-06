@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import plugin from '../../../integrations/companion-tools/index.mjs';
+import plugin from '../../../plugins/companion-tools/index.mjs';
 import { UserTools } from '../../../apps/desktop/main/conversation/user-tools.mjs';
 import { CompanionActions } from '../../../apps/desktop/main/conversation/companion-actions.mjs';
 const parent = path.resolve('.runtime/0.6.2/tool-bridge');
@@ -63,7 +63,7 @@ test('owner-only model definitions route validated tool calls through the authen
   try {
     const definitions = new Map();
     plugin.register({
-      source: path.resolve('integrations/companion-tools/index.mjs'),
+      source: path.resolve('plugins/companion-tools/index.mjs'),
       pluginConfig: { endpointRoot: path.relative(process.cwd(), root) },
       registerTool: (factory, options) => definitions.set(options.name, factory),
     });

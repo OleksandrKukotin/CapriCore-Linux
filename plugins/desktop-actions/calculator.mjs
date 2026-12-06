@@ -90,7 +90,7 @@ export function calculate(
   signal?.throwIfAborted();
   return new Promise((resolve, reject) => {
     const workerFile = root
-      ? pathToFileURL(path.join(root, 'integrations/desktop-actions/math-worker.mjs'))
+      ? pathToFileURL(path.join(root, 'plugins/desktop-actions/math-worker.mjs'))
       : new URL('./math-worker.mjs', import.meta.url);
     const worker = new Worker(workerFile, {
       workerData: { ...value, withNativeInput },

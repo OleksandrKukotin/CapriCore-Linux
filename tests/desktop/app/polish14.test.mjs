@@ -8,7 +8,7 @@ import { ActionApprovals } from '../../../apps/desktop/main/conversation/action-
 import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
 import { localizedDialog } from '../../../apps/desktop/main/app/localized-dialog.mjs';
 import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
-import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
+import { FilePermissions } from '../../../plugins/filesystem/permissions.mjs';
 import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
 import { WakeFeedback } from '../../../apps/desktop/renderer/voice/wake-feedback.mjs';
 import { settingsBounds } from '../../../apps/desktop/main/app/settings-window.mjs';

@@ -11,7 +11,7 @@ function fixture(t) {
   const dir = mkdtempSync(path.join(tmpdir(), 'capri-compat-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   mkdirSync(path.join(dir, 'node_modules/openclaw/dist'), { recursive: true });
-  mkdirSync(path.join(dir, 'integrations/openclaw-compat'), { recursive: true });
+  mkdirSync(path.join(dir, 'plugins/openclaw-compat'), { recursive: true });
   writeFileSync(
     path.join(dir, 'node_modules/openclaw/package.json'),
     JSON.stringify({ version: 'fixture-1' }),
@@ -24,7 +24,7 @@ function fixture(t) {
     beforeSha256: digest(`before ${name}`),
     afterSha256: digest(`after ${name}`),
   }));
-  const manifest = path.join(dir, 'integrations/openclaw-compat/patches.json');
+  const manifest = path.join(dir, 'plugins/openclaw-compat/patches.json');
   writeFileSync(manifest, JSON.stringify({ version: 'fixture-1', patches }));
   for (const patch of patches)
     writeFileSync(path.join(dir, 'node_modules/openclaw', patch.file), patch.before);
@@ -79,7 +79,7 @@ test('an explicitly reviewed previous patch can upgrade without accepting unknow
 test('real pinned fixes support a fresh dependency and previously reviewed patches', (t) => {
   const root = fileURLToPath(new URL('../../', import.meta.url));
   const manifest = JSON.parse(
-    readFileSync(path.join(root, 'integrations/openclaw-compat/patches.json'), 'utf8'),
+    readFileSync(path.join(root, 'plugins/openclaw-compat/patches.json'), 'utf8'),
   );
   const hash = (value) => createHash('sha256').update(value).digest('hex');
   for (const previous of [false, true]) {
@@ -110,10 +110,7 @@ test('real pinned fixes support a fresh dependency and previously reviewed patch
 
 test('deliberate chat-only profiles tolerate only an empty or memory-only one-turn mask', () => {
   const manifest = JSON.parse(
-    readFileSync(
-      new URL('../../integrations/openclaw-compat/patches.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('../../plugins/openclaw-compat/patches.json', import.meta.url), 'utf8'),
   );
   const patch = manifest.patches.find((entry) => entry.file.includes('builtin-openclaw-'));
   const source = patch.edits.findLast((edit) => edit.after.includes('const capriChatOnly =')).after;
@@ -136,10 +133,7 @@ test('deliberate chat-only profiles tolerate only an empty or memory-only one-tu
 
 test('an intentional Capri dialogue mask is distinct from broken tool allowlists', () => {
   const manifest = JSON.parse(
-    readFileSync(
-      new URL('../../integrations/openclaw-compat/patches.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('../../plugins/openclaw-compat/patches.json', import.meta.url), 'utf8'),
   );
   const patch = manifest.patches.find((entry) => entry.file.includes('builtin-openclaw-'));
   const edit = patch.edits.find((edit) => edit.after.includes('const capriDialogueOnly ='));

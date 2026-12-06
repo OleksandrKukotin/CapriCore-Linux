@@ -2,10 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import {
-  FilePermissions,
-  INSTALLATION_SCOPE_ID,
-} from '../../integrations/filesystem/permissions.mjs';
+import { FilePermissions, INSTALLATION_SCOPE_ID } from '../../plugins/filesystem/permissions.mjs';
 const parent = path.resolve('.runtime/0.6.2/private-file-tests');
 mkdirSync(parent, { recursive: true });
 test('private data and approval files stay inaccessible even through installation or full-drive model scopes', () => {

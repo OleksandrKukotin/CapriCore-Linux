@@ -14,7 +14,7 @@ copyFileSync(
 config.plugins ??= {};
 config.plugins.load ??= {};
 config.plugins.load.paths ??= [];
-const plugin = path.join(root, 'integrations/filesystem');
+const plugin = path.join(root, 'plugins/filesystem');
 if (!config.plugins.load.paths.includes(plugin)) config.plugins.load.paths.push(plugin);
 config.plugins.entries ??= {};
 config.plugins.entries['capri-filesystem'] = { enabled: true, config: {} };

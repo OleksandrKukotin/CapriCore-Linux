@@ -61,7 +61,7 @@ export function checkDependencies() {
       }
     }
   }
-  for (const directory of ['apps', 'packages/runtime/src', 'integrations'])
+  for (const directory of ['apps', 'packages/runtime/src', 'integrations', 'plugins'])
     walk(path.join(root, directory));
   if (errors.length) throw new Error('Dependency boundaries failed:\n' + errors.join('\n'));
   return { modules, boundaries: 'passed' };

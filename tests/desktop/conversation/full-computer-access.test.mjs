@@ -5,7 +5,7 @@ import path from 'node:path';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { FullComputerAccess } from '../../../apps/desktop/main/app/full-computer-access.mjs';
 import { Confirmations } from '../../../apps/desktop/main/app/confirmations.mjs';
-import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
+import { FilePermissions } from '../../../plugins/filesystem/permissions.mjs';
 const parent = path.resolve('.runtime/full-access-tests');
 mkdirSync(parent, { recursive: true });
 const folder = () => mkdtempSync(path.join(parent, 'case-'));

@@ -13,7 +13,7 @@ copyFileSync(
 config.plugins ??= {};
 config.plugins.load ??= {};
 config.plugins.load.paths ??= [];
-const plugin = path.join(root, 'integrations/perception');
+const plugin = path.join(root, 'plugins/perception');
 if (!config.plugins.load.paths.includes(plugin)) config.plugins.load.paths.push(plugin);
 config.plugins.entries ??= {};
 config.plugins.entries['capri-perception'] = {

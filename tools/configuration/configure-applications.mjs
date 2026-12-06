@@ -13,7 +13,7 @@ copyFileSync(
 config.plugins ??= {};
 config.plugins.load ??= {};
 config.plugins.load.paths ??= [];
-const plugin = path.join(root, 'integrations/desktop-actions');
+const plugin = path.join(root, 'plugins/desktop-actions');
 if (!config.plugins.load.paths.includes(plugin)) config.plugins.load.paths.push(plugin);
 config.plugins.entries ??= {};
 config.plugins.entries['capri-applications'] = { enabled: true, config: {} };

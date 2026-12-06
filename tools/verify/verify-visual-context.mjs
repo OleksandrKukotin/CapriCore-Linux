@@ -33,8 +33,8 @@ for (const [id, name] of [
   config.plugins.entries[id].config = {
     stateDirectory: path.relative(root, path.join(folder, name)),
   };
-if (!config.plugins.load.paths.includes(path.join(root, 'integrations/perception')))
-  config.plugins.load.paths.push(path.join(root, 'integrations/perception'));
+if (!config.plugins.load.paths.includes(path.join(root, 'plugins/perception')))
+  config.plugins.load.paths.push(path.join(root, 'plugins/perception'));
 config.plugins.entries['capri-perception'] = {
   enabled: true,
   config: { sessionKey: key, stateDirectory: path.relative(root, path.join(folder, 'perception')) },

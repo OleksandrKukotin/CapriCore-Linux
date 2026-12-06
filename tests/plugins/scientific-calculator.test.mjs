@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculate, validateCalculation } from '../../integrations/desktop-actions/calculator.mjs';
+import { calculate, validateCalculation } from '../../plugins/desktop-actions/calculator.mjs';
 const command = (expression, options = {}) => ({
   action: 'calculate',
   app: 'calculator',
