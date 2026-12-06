@@ -232,6 +232,10 @@ export function applyModelProfile(existing, rt, config) {
 const ownedPlugins = ['filesystem', 'desktop-actions', 'perception', 'spotify', 'companion-tools'];
 // Capri's plugins lived in integrations/<name> until they moved to plugins/<name>.
 const pluginFolders = ['plugins', 'integrations'];
+// Spotify control was removed: its saved path is dropped rather than moved.
+const retiredPlugins = new Set(['spotify']);
+const pluginTarget = (index) =>
+  retiredPlugins.has(ownedPlugins[index]) ? null : path.join(root, 'plugins', ownedPlugins[index]);
 
 export function relocateManagedPaths(existing, rt) {
   const next = structuredClone(existing),
@@ -244,11 +248,18 @@ export function relocateManagedPaths(existing, rt) {
               (folder) => normalize(value) === normalize(path.join(base, folder, name)),
             ),
           );
+  const rebase = (paths, base) => [
+    ...new Set(
+      paths
+        .map((value) => {
+          const index = managedPlugin(base, value);
+          return index < 0 ? value : pluginTarget(index);
+        })
+        .filter((value) => value !== null),
+    ),
+  ];
   if (Array.isArray(next.plugins?.load?.paths))
-    next.plugins.load.paths = next.plugins.load.paths.map((value) => {
-      const index = managedPlugin(root, value);
-      return index < 0 ? value : path.join(root, 'plugins', ownedPlugins[index]);
-    });
+    next.plugins.load.paths = rebase(next.plugins.load.paths, root);
   const workspace = next.agents?.defaults?.workspace;
   if (
     typeof workspace !== 'string' ||
@@ -266,10 +277,7 @@ export function relocateManagedPaths(existing, rt) {
   next.agents.defaults.workspace = rt.workspace;
   for (const entry of Object.values(next.agents.entries ?? {}))
     if (entry.workspace === workspace) entry.workspace = rt.workspace;
-  next.plugins.load.paths = plugins.map((value) => {
-    const index = managedPlugin(previousRoot, value);
-    return index < 0 ? value : path.join(root, 'plugins', ownedPlugins[index]);
-  });
+  next.plugins.load.paths = rebase(plugins, previousRoot);
   return next;
 }
 

@@ -224,7 +224,10 @@ test('plugin paths from the integrations/ layout move to plugins/', () => {
     config = createGatewayConfiguration(rt, defaults),
     elsewhere = path.join(root, 'previous-location', 'integrations', 'filesystem');
   config.plugins.load.paths = [
-    ...['filesystem', 'companion-tools'].map((name) => path.join(root, 'integrations', name)),
+    ...['filesystem', 'companion-tools', 'spotify'].map((name) =>
+      path.join(root, 'integrations', name),
+    ),
+    path.join(root, 'plugins/filesystem'),
     elsewhere,
     path.join(root, 'integrations', 'my-plugin'),
   ];
