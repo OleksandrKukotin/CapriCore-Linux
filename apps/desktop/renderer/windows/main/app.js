@@ -2673,10 +2673,6 @@ function onEvent(event) {
     applicationsPanel.open(true);
     return;
   }
-  if (event.type === 'applications') {
-    applicationsPanel.show(event.settings);
-    return;
-  }
   if (event.type === 'open-initiative') {
     initiativePanel.open(true);
     return;
@@ -3624,7 +3620,6 @@ try {
   ui.apply(ui.language);
   renderInferenceLabel(inference, ui);
   updateNotification.refresh();
-  applicationsPanel.show(snapshot.applications);
   initiativePanel.show(snapshot.initiative);
   initiativePanel.status(snapshot.awareness);
   screenPanel.status(snapshot.screen);

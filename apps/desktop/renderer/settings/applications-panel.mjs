@@ -142,28 +142,6 @@ export class ApplicationsPanel {
       }
     };
     document.getElementById('applications-close').addEventListener('click', () => this.open(false));
-    for (const app of ['notepad', 'calculator'])
-      document.getElementById('application-' + app).addEventListener('change', async () => {
-        const value = {
-          notepad: document.getElementById('application-notepad').checked,
-          calculator: document.getElementById('application-calculator').checked,
-        };
-        for (const input of this.panel.querySelectorAll('input')) input.disabled = true;
-        try {
-          this.show(await api.setApplications(value));
-        } catch {
-          this.show(this.value);
-          this.onError('Application permissions could not be saved.');
-        } finally {
-          for (const input of this.panel.querySelectorAll('input')) input.disabled = false;
-        }
-      });
-  }
-  show(value) {
-    this.value = value;
-    for (const app of ['notepad', 'calculator'])
-      document.getElementById('application-' + app).checked = value[app];
-    this.ui.apply(this.ui.language);
   }
   showAccess(value) {
     this.access = value;
@@ -255,6 +233,6 @@ export class ApplicationsPanel {
       this.showComputerAccess(await this.api.computerAccessStatus());
       this.showCatalog(await this.api.appCatalog());
     }
-    document.getElementById(open ? 'application-notepad' : 'settings-open').focus();
+    document.getElementById(open ? 'installed-app-query' : 'settings-open').focus();
   }
 }

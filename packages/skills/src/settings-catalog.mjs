@@ -196,7 +196,6 @@ export function skillPreferences(value) {
           : {}),
         ...(id === 'capri.reasoning' ? { effort: reasoningEffort(value?.[id]?.effort) } : {}),
         ...(id === 'capri.web-search' ? { search } : {}),
-        ...(id === 'capri.calculator' ? { showWindow: value?.[id]?.showWindow === true } : {}),
         ...(id === 'capri.owner-memory' ? { automatic: value?.[id]?.automatic === true } : {}),
       },
     ]),

@@ -17,7 +17,6 @@ const protectedCommands = {
   'capri.avatar-interaction': ['react'],
   'capri.initiative': ['test'],
   'capri.attachment-viewer': ['open'],
-  'capri.applications': ['execute'],
   'capri.calculator': ['calculate'],
   'capri.files': ['execute', 'trash'],
   'capri.user-tools': ['run', 'test'],
@@ -47,14 +46,13 @@ export class SkillSettings {
       throw new SkillError('skill_disabled', 'Enable this skill in Settings → Skills first.');
   }
 
-  set({ id, enabled, showButton, showComposer, effort, search, showWindow, automatic } = {}) {
+  set({ id, enabled, showButton, showComposer, effort, search, automatic } = {}) {
     const changes = Object.entries({
       enabled,
       showButton,
       showComposer,
       effort,
       search,
-      showWindow,
       automatic,
     }).filter(([, value]) => value !== undefined);
     if (
@@ -71,7 +69,6 @@ export class SkillSettings {
             Array.isArray(search)
           : typeof changes[0][1] !== 'boolean') ||
       (showComposer !== undefined && !Object.hasOwn(COMPOSER_SKILLS, id)) ||
-      (showWindow !== undefined && id !== 'capri.calculator') ||
       (automatic !== undefined && id !== 'capri.owner-memory')
     )
       throw new SkillError('invalid_skill_input', 'Invalid skill setting.');

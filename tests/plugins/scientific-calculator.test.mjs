@@ -1,14 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculate, validateCalculation } from '../../plugins/desktop-actions/calculator.mjs';
-const command = (expression, options = {}) => ({
-  action: 'calculate',
-  app: 'calculator',
-  showWindow: false,
-  expression,
-  ...options,
-});
+import { calculate, validateCalculation } from '../../plugins/calculator/calculator.mjs';
+const command = (expression, options = {}) => ({ expression, ...options });
 test('precise scientific, percent, programmer, unit and calendar calculations run outside the UI thread', async () => {
   for (const [expression, expected, options] of [
     ['0.1+0.2', '0.3'],
@@ -35,8 +29,6 @@ test('precise scientific, percent, programmer, unit and calendar calculations ru
   assert.equal(bits.hex, 'F');
   assert.equal(bits.binary, '00001111');
   const convert = await calculate({
-    action: 'calculate',
-    app: 'calculator',
     mode: 'convert',
     value: '100',
     fromUnit: 'degC',
@@ -44,8 +36,6 @@ test('precise scientific, percent, programmer, unit and calendar calculations ru
   });
   assert.equal(convert.result, '212');
   const date = await calculate({
-    action: 'calculate',
-    app: 'calculator',
     mode: 'date',
     fromDate: '2024-02-28',
     amount: 2,

@@ -9,12 +9,12 @@ export const calculatorSkill = {
     requires: ['executeCalculation'],
     commands: {
       calculate: {
-        input: (value) => isRecord(value) && value.action === 'calculate',
+        input: isRecord,
         output: (value) => isRecord(value) && typeof value.ok === 'boolean',
         sources: ['tool'],
       },
     },
-    ui: { sectionId: 'applications', labelKey: 'Application access' },
+    ui: { sectionId: 'calculator', labelKey: 'Calculator' },
   },
   create: ({ ports }) => ({
     invoke(_command, args, { requestId, signal }) {

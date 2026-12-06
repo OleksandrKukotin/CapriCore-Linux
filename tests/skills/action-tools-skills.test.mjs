@@ -22,7 +22,11 @@ test('legacy aliases dispatch through their registered skills without changing t
     root: process.cwd(),
     emit() {},
     desktop: { close() {} },
-    applications: service('applications'),
+    calculate(id, args, signal) {
+      signal.throwIfAborted();
+      effects.push(['calculator', id, args]);
+      return { ok: true, key: 'calculator', id };
+    },
     files: service('files'),
     userTools: {
       run(name, parameters, signal) {
@@ -34,21 +38,22 @@ test('legacy aliases dispatch through their registered skills without changing t
     authorizeAction: (tool) => effects.push(['authorize', tool]),
   });
   t.after(() => actions.close());
-  for (const [tool, key] of [
-    ['application_control', 'applications'],
-    ['filesystem_control', 'files'],
+  for (const [tool, key, args] of [
+    ['calculator', 'calculator', { expression: '1+1' }],
+    ['filesystem_control', 'files', { action: 'status' }],
   ]) {
     assert.equal(actions.skills.has(ACTION_SKILLS[key]), true);
-    assert.deepEqual(await actions.execute(tool, 'operation-1', { action: 'status' }), {
+    assert.deepEqual(await actions.execute(tool, 'operation-1', args), {
       ok: true,
       key,
       id: 'operation-1',
     });
     assert.deepEqual(effects.splice(0), [
       ['authorize', tool],
-      [key, 'operation-1', { action: 'status' }],
+      [key, 'operation-1', args],
     ]);
   }
+  assert.equal(Object.hasOwn(ACTION_SKILLS, 'applications'), false);
   assert.deepEqual(await actions.execute('capri_tool_01', 'tool-1', {}), {
     ok: true,
     data: { output: 'fixture output' },

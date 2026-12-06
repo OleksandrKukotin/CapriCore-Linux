@@ -1,0 +1,13 @@
+{
+  "id": "capri-calculator",
+  "name": "Capri Calculator",
+  "description": "Exact scientific, programmer, unit and date calculations.",
+  "version": "0.2.0",
+  "activation": { "onStartup": true },
+  "contracts": { "tools": ["calculator"] },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": { "stateDirectory": { "type": "string" } }
+  }
+}

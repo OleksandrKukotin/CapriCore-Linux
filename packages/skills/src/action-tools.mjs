@@ -3,7 +3,6 @@ import { isRecord, noInput } from '../../skill-sdk/src/index.mjs';
 import { calculatorSkill } from './calculator.mjs';
 
 export const ACTION_SKILLS = Object.freeze({
-  applications: 'capri.applications',
   calculator: calculatorSkill.manifest.id,
   files: 'capri.files',
   userTools: 'capri.user-tools',
@@ -19,32 +18,6 @@ const settingsCommand = (input, output) => ({ input, output, sources: ['settings
 const string = (value) => typeof value === 'string';
 const boolean = (value) => typeof value === 'boolean';
 const userToolName = (value) => string(value) && /^[a-z][a-z0-9_-]{0,39}$/u.test(value);
-
-function appActionSkill(
-  id,
-  input = actionInput,
-  ui = { sectionId: 'applications', labelKey: 'Application access' },
-) {
-  return {
-    manifest: {
-      id,
-      version: '1.0.0',
-      apiVersion: 1,
-      requires: ['executeAction'],
-      commands: { execute: toolCommand(input) },
-      ui,
-    },
-    create: ({ ports }) => ({
-      invoke: (_command, args, { requestId, signal }) =>
-        ports.executeAction(requestId, args, signal),
-    }),
-  };
-}
-
-const applicationsSkill = appActionSkill(
-  ACTION_SKILLS.applications,
-  (input) => actionInput(input) && input.action !== 'calculate',
-);
 
 const filesSkill = {
   manifest: {
@@ -119,12 +92,8 @@ const userToolsSkill = {
 };
 
 /** Bind reviewed host services; skills receive just the operations they use. */
-export function registerActionToolSkills(core, { applications, files, trash, userTools }) {
-  if (applications) {
-    const execute = applications.execute.bind(applications);
-    core.register(applicationsSkill, { executeAction: execute });
-    core.register(calculatorSkill, { executeCalculation: execute });
-  }
+export function registerActionToolSkills(core, { calculate, files, trash, userTools }) {
+  if (calculate) core.register(calculatorSkill, { executeCalculation: calculate });
   if (files || trash)
     core.register(filesSkill, {
       executeFileAction: files

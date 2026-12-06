@@ -301,6 +301,13 @@ Keep the silence-clock rule: a monitor source of an idle sink also goes quiet.
 **Was:** `integrations/desktop-actions/native/DesktopActions.cs` (2.2k lines),
 `apps/desktop/native/task-recorder.cs`, the Discord/Opera/editor fixtures.
 
+The `desktop-actions` plugin also drove Windows Notepad and Windows Calculator
+through that helper (launch, focus, read controls, and type a calculation into
+the Calculator window). That fixed-app control is gone; its exact math engine
+lives on as the `calculator` tool in `plugins/calculator`. The helper's process
+wrapper is kept in `apps/desktop/main/app/application-bridge.mjs` for desktop
+control.
+
 Hit-testing rules learned the hard way (all still relevant to AT-SPI):
 
 - Confirm the element under the point belongs to the intended window before

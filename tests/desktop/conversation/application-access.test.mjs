@@ -19,16 +19,12 @@ test('pause persists before cancellation, blocks writes and preserves unrelated 
   assert.equal(access.enabled, true);
   await access.set(false);
   assert.deepEqual(events, ['stop', false]);
-  for (const tool of ['application_control', 'desktop_control'])
-    assert.throws(() => access.assertAllowed(tool, { action: 'launch' }), {
-      code: 'APPLICATION_ACCESS_PAUSED',
-    });
+  assert.throws(() => access.assertAllowed('desktop_control', { action: 'launch' }), {
+    code: 'APPLICATION_ACCESS_PAUSED',
+  });
+  access.assertAllowed('calculator', { expression: '1+1' });
   access.assertAllowed('file_control', { action: 'read' });
   access.assertAllowed('desktop_control', { action: 'status' });
-  assert.deepEqual(access.mask({ calculator: true, notepad: false }), {
-    calculator: false,
-    notepad: false,
-  });
   await access.set(true);
   assert.equal(new ApplicationAccess({ file }).enabled, true);
   await assert.rejects(access.set('true'));

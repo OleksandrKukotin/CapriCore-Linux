@@ -5,7 +5,7 @@ import {
   mentionsComputerMode,
   rejectsDesktopAction,
 } from '../app/computer-mode-request.mjs';
-import { isScientificExpression } from '../../../../plugins/desktop-actions/math-expression.mjs';
+import { isScientificExpression } from '../../../../plugins/calculator/math-expression.mjs';
 
 const number = String.raw`-?\d{1,60}(?:\.\d{1,60})?`;
 const root = new RegExp(
@@ -94,12 +94,7 @@ export function toolDomain(text, state, routing) {
     /\b(?:chrome|edge|browser|search bar|address bar)\b/iu.test(value) &&
     /\b(?:open|launch|start|type|write|enter|search|find|look up)\b/iu.test(value);
   if (!temporal && !nonMath && browserTask && state.fullComputerAccess) return 'desktop';
-  if (
-    !temporal &&
-    !nonMath &&
-    mathematics &&
-    (state.applications?.calculator || state.fullComputerAccess)
-  )
+  if (!temporal && !nonMath && mathematics && (state.calculator || state.fullComputerAccess))
     return 'calculator';
   return conversationOnly(value, routing) ? 'conversation' : null;
 }

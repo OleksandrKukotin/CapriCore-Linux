@@ -1,6 +1,6 @@
 {
-  "name": "capri-applications",
-  "version": "0.1.0",
+  "name": "capri-calculator",
+  "version": "0.2.0",
   "type": "module",
   "private": true,
   "openclaw": {
