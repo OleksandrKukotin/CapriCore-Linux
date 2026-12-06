@@ -41,7 +41,7 @@ import {
 } from './renderer/voice/voice-volume.mjs';
 import { FullComputerAccess } from './main/app/full-computer-access.mjs';
 import { ComputerRequests } from './main/app/computer-requests.mjs';
-import { callApplicationBridge } from '../../integrations/desktop-actions/service.mjs';
+import { callApplicationBridge } from '../../plugins/desktop-actions/service.mjs';
 import {
   diagnosticModelId,
   writeModelSelectionLog,
@@ -93,7 +93,7 @@ import { PrivateMemory } from './main/memory/private-memory.mjs';
 import { privateDialogue } from './main/conversation/private-dialogue.mjs';
 import { UserTools } from './main/conversation/user-tools.mjs';
 import { interfaceThemeColors } from './renderer/shared/interface-theme.mjs';
-import { FileService } from '../../integrations/filesystem/service.mjs';
+import { FileService } from '../../plugins/filesystem/service.mjs';
 import { ReminderDelivery } from './main/initiative/reminder-delivery.mjs';
 import { speakReminder } from './main/initiative/reminder-playback.mjs';
 import {
@@ -144,7 +144,7 @@ import {
 } from './main/voice/kokoro-voice.mjs';
 import { ModelDeviceService } from './main/models/model-device-service.mjs';
 import { VoiceTrainingService } from './main/voice/voice-training-service.mjs';
-import { ApplicationService } from '../../integrations/desktop-actions/service.mjs';
+import { ApplicationService } from '../../plugins/desktop-actions/service.mjs';
 import {
   saveModelProfile,
   saveContextWindow,
@@ -312,12 +312,12 @@ import {
   languageName,
 } from './renderer/shared/language-settings.mjs';
 import { uiText } from './main/app/interface-translations.mjs';
-import { FilePermissions, protectedLocations } from '../../integrations/filesystem/permissions.mjs';
+import { FilePermissions, protectedLocations } from '../../plugins/filesystem/permissions.mjs';
 import {
   APPLICATION_DEFAULTS,
   validateApplications,
-} from '../../integrations/desktop-actions/settings.mjs';
-import { ensureDesktopActions } from '../../integrations/desktop-actions/provision.mjs';
+} from '../../plugins/desktop-actions/settings.mjs';
+import { ensureDesktopActions } from '../../plugins/desktop-actions/provision.mjs';
 import { INITIATIVE_DEFAULTS, validateInitiative } from './main/initiative/initiative-settings.mjs';
 import { AwarenessObserver } from './main/initiative/awareness-observer.mjs';
 import { WildTabs, wildTabReactionGenerator } from './main/initiative/wild-tabs.mjs';
@@ -333,7 +333,7 @@ import { AttachmentHistory } from './main/conversation/attachment-history.mjs';
 import { AttachmentViewer } from './main/conversation/attachment-viewer.mjs';
 import { ScreenObservation } from './main/screen/screen-observation.mjs';
 import { screenObserverModel } from './main/screen/screen-observer-model.mjs';
-import { createPlaybackReader } from '../../integrations/perception/playback.mjs';
+import { createPlaybackReader } from '../../plugins/perception/playback.mjs';
 import { isClipCommand } from './main/screen/clip-command.mjs';
 import { avatarTapsSleeping, isSleepCommand, SleepService } from './main/app/sleep-service.mjs';
 import { ScreenshotFiles } from './main/screen/screenshot-files.mjs';

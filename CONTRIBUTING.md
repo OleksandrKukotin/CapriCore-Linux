@@ -25,15 +25,16 @@ contributions; opening a pull request does not grant direct write access.
 
 ## Repository layout
 
-| Folder          | Holds                                                                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `apps/`         | The Electron desktop app (`desktop`), the Wayland layer-shell overlay (`overlay`) and data both share (`shared`).                    |
-| `packages/`     | Node libraries: `runtime` (host APIs and the CLI), `installer` (speech and voice downloads), `core`, `skills` and `skill-sdk`.       |
-| `integrations/` | OpenClaw plugins and the Python speech, recognition and routing services.                                                            |
-| `config/`       | Settings and shipped data. See below.                                                                                                |
-| `tests/`        | Tests, in folders that match the source: `desktop/<domain>`, `runtime`, `installer`, `skills`, `integrations`, `tools` and `python`. |
-| `tools/`        | Developer scripts: checks, setup, release, verification and localization.                                                            |
-| `docs/`         | Guides, release notes, the Windows heritage notes and audits.                                                                        |
+| Folder          | Holds                                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/`         | The Electron desktop app (`desktop`), the Wayland layer-shell overlay (`overlay`) and data both share (`shared`).                               |
+| `packages/`     | Node libraries: `runtime` (host APIs and the CLI), `installer` (speech and voice downloads), `core`, `skills` and `skill-sdk`.                  |
+| `plugins/`      | OpenClaw plugins (`filesystem`, `desktop-actions`, `perception`, `companion-tools`) and the pinned OpenClaw fixes (`openclaw-compat`).          |
+| `integrations/` | The Python speech, recognition, voice training and routing services, imported as `integrations.<package>`, with the Node code that starts them. |
+| `config/`       | Settings and shipped data. See below.                                                                                                           |
+| `tests/`        | Tests, in folders that match the source: `desktop/<domain>`, `runtime`, `installer`, `skills`, `plugins`, `integrations`, `tools` and `python`. |
+| `tools/`        | Developer scripts: checks, setup, release, verification and localization.                                                                       |
+| `docs/`         | Guides, release notes, the Windows heritage notes and audits.                                                                                   |
 
 **`config/`.** The top level holds only settings that the app reads by a fixed
 path and that a user may override with a `*.local.json` file beside them
@@ -86,7 +87,7 @@ hardware, model, backend and installed speech packs when claiming such coverage.
 For cross-module code navigation, Graphify is available as an optional local CLI.
 It uses the Windows Python launcher (`py`) and stores its environment and index
 under `.runtime/graphify`. It indexes tracked working copies of source files
-from the application, packages, integrations, scripts, tools and tests. Stage new
+from the application, packages, plugins, integrations, scripts, tools and tests. Stage new
 source files before indexing them, and rebuild after changes. Code extraction
 runs locally with model backends and query logging disabled. Check inferred
 connections against the source before editing.

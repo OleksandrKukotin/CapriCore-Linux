@@ -5,7 +5,7 @@ import {
   standaloneCalculation,
   toolDomain,
 } from '../../../apps/desktop/main/conversation/task-route.mjs';
-import { isScientificExpression } from '../../../integrations/desktop-actions/math-expression.mjs';
+import { isScientificExpression } from '../../../plugins/desktop-actions/math-expression.mjs';
 
 test('standalone math accepts complete scientific expressions while preserving factorials and app wording', () => {
   for (const [request, expression] of [

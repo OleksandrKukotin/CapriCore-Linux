@@ -93,10 +93,7 @@ test('cancellation rejects classification and ignores its late result before a f
 
 test('the reviewed Gateway override allows owner-only one-shot reasoning for conversation without persistence', () => {
   const manifest = JSON.parse(
-    readFileSync(
-      new URL('../../integrations/openclaw-compat/patches.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('../../plugins/openclaw-compat/patches.json', import.meta.url), 'utf8'),
   );
   const edits = manifest.patches.find((p) => p.file.includes('openai-http-')).edits;
   let source = edits[0].after;
@@ -150,10 +147,7 @@ test('the reviewed Gateway override allows owner-only one-shot reasoning for con
 
 test('plain dialogue has no tools; personal recall keeps memory and never broadens persistent permissions', () => {
   const manifest = JSON.parse(
-    readFileSync(
-      new URL('../../integrations/openclaw-compat/patches.json', import.meta.url),
-      'utf8',
-    ),
+    readFileSync(new URL('../../plugins/openclaw-compat/patches.json', import.meta.url), 'utf8'),
   );
   const patch = manifest.patches.find((p) => p.file.includes('openai-tool-choice-'));
   let source = patch.edits[0].after;

@@ -27,8 +27,8 @@ import {
   ACTION_SKILLS,
   registerActionToolSkills,
 } from '../../../packages/skills/src/action-tools.mjs';
-import { calculate } from '../../../integrations/desktop-actions/calculator.mjs';
-import { ApplicationService } from '../../../integrations/desktop-actions/service.mjs';
+import { calculate } from '../../../plugins/desktop-actions/calculator.mjs';
+import { ApplicationService } from '../../../plugins/desktop-actions/service.mjs';
 import {
   listOwnerFacts,
   ownerNoteRequest,

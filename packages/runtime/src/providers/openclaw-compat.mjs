@@ -7,7 +7,7 @@ const digest = (value) => createHash('sha256').update(value).digest('hex');
 /** Explicit, version/hash-pinned fixes; never overwrite an unknown dependency. */
 export function applyOpenClawCompatibility(workspace) {
   const manifest = JSON.parse(
-    readFileSync(path.join(workspace, 'integrations/openclaw-compat/patches.json'), 'utf8'),
+    readFileSync(path.join(workspace, 'plugins/openclaw-compat/patches.json'), 'utf8'),
   );
   const packageRoot = path.join(workspace, 'node_modules/openclaw');
   const installed = JSON.parse(readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));

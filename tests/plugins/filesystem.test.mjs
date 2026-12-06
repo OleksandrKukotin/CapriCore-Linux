@@ -4,9 +4,9 @@ import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root } from '../../packages/runtime/src/index.mjs';
-import { FilePermissions } from '../../integrations/filesystem/permissions.mjs';
-import { FileService } from '../../integrations/filesystem/service.mjs';
-import plugin from '../../integrations/filesystem/index.mjs';
+import { FilePermissions } from '../../plugins/filesystem/permissions.mjs';
+import { FileService } from '../../plugins/filesystem/service.mjs';
+import plugin from '../../plugins/filesystem/index.mjs';
 import { ActionBroker } from '../../apps/desktop/main/conversation/action-broker.mjs';
 
 async function fixture(t) {
@@ -224,7 +224,7 @@ test('file tools are available only to trusted desktop owner turns, with live in
   const f = await fixture(t);
   let factory, lifecycle;
   plugin.register({
-    source: pathToFileURL(path.join(f.dir, 'integrations/filesystem/index.mjs')).href,
+    source: pathToFileURL(path.join(f.dir, 'plugins/filesystem/index.mjs')).href,
     registerTool: (tool) => {
       factory = tool;
     },

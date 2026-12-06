@@ -66,8 +66,8 @@ test('application plugin imports from a captured graph without installed configu
   const capture = path.join(fixture, 'capture'),
     installation = path.join(fixture, 'installation');
   for (const folder of [
-    'integrations/desktop-actions',
-    'integrations/companion-tools',
+    'plugins/desktop-actions',
+    'plugins/companion-tools',
     'packages/runtime/src',
   ]) {
     const target = path.join(capture, folder);
@@ -76,11 +76,11 @@ test('application plugin imports from a captured graph without installed configu
   }
   assert.equal(existsSync(path.join(capture, 'config/core.json')), false);
   const { default: plugin } = await import(
-    pathToFileURL(path.join(capture, 'integrations/desktop-actions/index.mjs')).href
+    pathToFileURL(path.join(capture, 'plugins/desktop-actions/index.mjs')).href
   );
   let lifecycle, registered;
   plugin.register({
-    source: path.join(installation, 'integrations/desktop-actions/index.mjs'),
+    source: path.join(installation, 'plugins/desktop-actions/index.mjs'),
     pluginConfig: { stateDirectory: '.runtime/application-fixture' },
     registerTool: (tool) => {
       registered = tool;

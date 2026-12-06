@@ -168,7 +168,7 @@ export function createGatewayConfiguration(rt, config = settings) {
     plugins: {
       load: {
         paths: ['filesystem', 'desktop-actions', 'perception', 'companion-tools'].map((name) =>
-          path.join(root, 'integrations', name),
+          path.join(root, 'plugins', name),
         ),
       },
       entries: {
@@ -229,9 +229,27 @@ export function applyModelProfile(existing, rt, config) {
   return next;
 }
 
+const ownedPlugins = ['filesystem', 'desktop-actions', 'perception', 'spotify', 'companion-tools'];
+// Capri's plugins lived in integrations/<name> until they moved to plugins/<name>.
+const pluginFolders = ['plugins', 'integrations'];
+
 export function relocateManagedPaths(existing, rt) {
   const next = structuredClone(existing),
-    workspace = next.agents?.defaults?.workspace;
+    normalize = (value) => path.normalize(value),
+    managedPlugin = (base, value) =>
+      typeof value !== 'string'
+        ? -1
+        : ownedPlugins.findIndex((name) =>
+            pluginFolders.some(
+              (folder) => normalize(value) === normalize(path.join(base, folder, name)),
+            ),
+          );
+  if (Array.isArray(next.plugins?.load?.paths))
+    next.plugins.load.paths = next.plugins.load.paths.map((value) => {
+      const index = managedPlugin(root, value);
+      return index < 0 ? value : path.join(root, 'plugins', ownedPlugins[index]);
+    });
+  const workspace = next.agents?.defaults?.workspace;
   if (
     typeof workspace !== 'string' ||
     !path.isAbsolute(workspace) ||
@@ -240,24 +258,17 @@ export function relocateManagedPaths(existing, rt) {
     return next;
   const previousRoot = path.resolve(workspace, '../..'),
     plugins = next.plugins?.load?.paths ?? [];
-  const owned = ['filesystem', 'desktop-actions', 'perception', 'spotify', 'companion-tools'];
-  const normalize = (value) => path.normalize(value);
-  const oldPaths = owned.map((name) => path.join(previousRoot, 'integrations', name));
   if (
     normalize(previousRoot) === normalize(root) ||
-    oldPaths.filter((old) =>
-      plugins.some((value) => typeof value === 'string' && normalize(value) === normalize(old)),
-    ).length < 2
+    plugins.filter((value) => managedPlugin(previousRoot, value) >= 0).length < 2
   )
     return next;
   next.agents.defaults.workspace = rt.workspace;
   for (const entry of Object.values(next.agents.entries ?? {}))
     if (entry.workspace === workspace) entry.workspace = rt.workspace;
   next.plugins.load.paths = plugins.map((value) => {
-    const index = oldPaths.findIndex(
-      (old) => typeof value === 'string' && normalize(value) === normalize(old),
-    );
-    return index < 0 ? value : path.join(root, 'integrations', owned[index]);
+    const index = managedPlugin(previousRoot, value);
+    return index < 0 ? value : path.join(root, 'plugins', ownedPlugins[index]);
   });
   return next;
 }
@@ -309,7 +320,7 @@ export function initialize(rt = runtime()) {
     next.agents.defaults ??= {};
     next.agents.defaults.skipBootstrap = true;
     // Add only Capri's reviewed local plugin; preserve all existing owner settings.
-    const companionPlugin = path.join(root, 'integrations/companion-tools');
+    const companionPlugin = path.join(root, 'plugins/companion-tools');
     next.plugins ??= {};
     next.plugins.load ??= {};
     next.plugins.load.paths ??= [];

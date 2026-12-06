@@ -15,8 +15,8 @@ import {
   quietHour,
 } from '../../../apps/desktop/main/initiative/initiative-settings.mjs';
 import { InitiativeService } from '../../../apps/desktop/main/initiative/initiative-service.mjs';
-import { FileService } from '../../../integrations/filesystem/service.mjs';
-import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
+import { FileService } from '../../../plugins/filesystem/service.mjs';
+import { FilePermissions } from '../../../plugins/filesystem/permissions.mjs';
 import { TimeService } from '../../../packages/runtime/src/time/service.mjs';
 import { TimeConversation } from '../../../apps/desktop/main/initiative/time-conversation.mjs';
 import { ReminderDelivery } from '../../../apps/desktop/main/initiative/reminder-delivery.mjs';

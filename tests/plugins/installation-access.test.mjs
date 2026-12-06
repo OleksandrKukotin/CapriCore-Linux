@@ -3,11 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
-import {
-  FilePermissions,
-  INSTALLATION_SCOPE_ID,
-} from '../../integrations/filesystem/permissions.mjs';
-import { FileService } from '../../integrations/filesystem/service.mjs';
+import { FilePermissions, INSTALLATION_SCOPE_ID } from '../../plugins/filesystem/permissions.mjs';
+import { FileService } from '../../plugins/filesystem/service.mjs';
 import { DesktopCatalog } from '../../apps/desktop/main/app/desktop-catalog.mjs';
 import { ActionApprovals } from '../../apps/desktop/main/conversation/action-broker.mjs';
 

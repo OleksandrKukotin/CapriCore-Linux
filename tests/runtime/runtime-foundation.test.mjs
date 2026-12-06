@@ -213,11 +213,27 @@ test('moving a checkout rebases only proven managed workspace and plugin paths',
   );
   const moved = relocateManagedPaths(config, rt);
   assert.equal(moved.agents.defaults.workspace, rt.workspace);
-  assert.equal(moved.plugins.load.paths[0], path.join(root, 'integrations/filesystem'));
+  assert.equal(moved.plugins.load.paths[0], path.join(root, 'plugins/filesystem'));
   assert.equal(config.agents.defaults.workspace, path.join(oldRoot, 'data/workspace'));
   const custom = structuredClone(config);
-  custom.plugins.load.paths = [path.join(root, 'integrations/filesystem')];
+  custom.plugins.load.paths = [path.join(root, 'plugins/filesystem')];
   assert.deepEqual(relocateManagedPaths(custom, rt), custom);
+});
+test('plugin paths from the integrations/ layout move to plugins/', () => {
+  const rt = runtime(),
+    config = createGatewayConfiguration(rt, defaults),
+    elsewhere = path.join(root, 'previous-location', 'integrations', 'filesystem');
+  config.plugins.load.paths = [
+    ...['filesystem', 'companion-tools'].map((name) => path.join(root, 'integrations', name)),
+    elsewhere,
+    path.join(root, 'integrations', 'my-plugin'),
+  ];
+  assert.deepEqual(relocateManagedPaths(config, rt).plugins.load.paths, [
+    path.join(root, 'plugins/filesystem'),
+    path.join(root, 'plugins/companion-tools'),
+    elsewhere,
+    path.join(root, 'integrations', 'my-plugin'),
+  ]);
 });
 test('process markers copied from another checkout cannot adopt its running processes', () => {
   assert.equal(

@@ -6,7 +6,7 @@ import { root } from '../../packages/runtime/src/index.mjs';
 import {
   VisualContextService,
   validateVisualTurn,
-} from '../../integrations/perception/context-service.mjs';
+} from '../../plugins/perception/context-service.mjs';
 const sessionKey = 'agent:capri:fixture';
 const packet = () => ({
   sessionKey,

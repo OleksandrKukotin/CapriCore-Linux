@@ -12,7 +12,7 @@ import {
 import path from 'node:path';
 import { DesktopCatalog } from '../../../apps/desktop/main/app/desktop-catalog.mjs';
 import { ActionApprovals } from '../../../apps/desktop/main/conversation/action-broker.mjs';
-import { FilePermissions } from '../../../integrations/filesystem/permissions.mjs';
+import { FilePermissions } from '../../../plugins/filesystem/permissions.mjs';
 const parent = path.resolve('.runtime/catalog-unit');
 mkdirSync(parent, { recursive: true });
 function fixture(bridge = async () => ({ ok: true }), options = {}) {

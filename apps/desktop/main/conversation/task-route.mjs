@@ -5,7 +5,7 @@ import {
   mentionsComputerMode,
   rejectsDesktopAction,
 } from '../app/computer-mode-request.mjs';
-import { isScientificExpression } from '../../../../integrations/desktop-actions/math-expression.mjs';
+import { isScientificExpression } from '../../../../plugins/desktop-actions/math-expression.mjs';
 
 const number = String.raw`-?\d{1,60}(?:\.\d{1,60})?`;
 const root = new RegExp(
