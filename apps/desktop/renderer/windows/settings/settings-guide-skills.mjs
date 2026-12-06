@@ -146,12 +146,6 @@ export const skillGuides = {
       '#installed-app-search, #installed-app-results button',
     ),
     step(
-      '#application-notepad',
-      'Grant limited access to Notepad',
-      'This grant opens or focuses a Notepad window and lets Capri inspect accessible controls. Editing and saving require separate capabilities.',
-      '#application-notepad-label',
-    ),
-    step(
       '#catalog-add',
       'Add a custom application',
       'If search misses an app, choose its local executable. The app’s card appears below with separate permissions for launch, inspection and text entry.',
@@ -175,11 +169,6 @@ export const skillGuides = {
       '#skill-settings-title',
       'Calculate an expression in chat',
       'Enable the skill and ask “Calculate (3 + 5) × 2”. Parentheses help make the order explicit.',
-    ),
-    step(
-      '#calculator-show-window',
-      'Show calculations in Windows Calculator',
-      'For supported operations, Capri opens the Windows app and enters the calculation. The exact support depends on your Calculator app.',
     ),
   ],
   music: [

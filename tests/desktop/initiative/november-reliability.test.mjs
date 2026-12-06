@@ -59,54 +59,40 @@ test('screen permission waits for real confirmation and opens only the picker on
   assert.equal(opened, 1);
 });
 
-test('application plugin imports from a captured graph without installed configuration', async () => {
+test('calculator plugin imports from a captured graph without installed configuration', async () => {
   const parent = path.resolve('.runtime/test-data');
   mkdirSync(parent, { recursive: true });
-  const fixture = mkdtempSync(path.join(parent, 'captured-applications-'));
+  const fixture = mkdtempSync(path.join(parent, 'captured-calculator-'));
   const capture = path.join(fixture, 'capture'),
     installation = path.join(fixture, 'installation');
-  for (const folder of [
-    'plugins/desktop-actions',
-    'plugins/companion-tools',
-    'packages/runtime/src',
-  ]) {
+  for (const folder of ['plugins/calculator', 'plugins/companion-tools', 'packages/runtime/src']) {
     const target = path.join(capture, folder);
     mkdirSync(path.dirname(target), { recursive: true });
     cpSync(path.resolve(folder), target, { recursive: true });
   }
   assert.equal(existsSync(path.join(capture, 'config/core.json')), false);
   const { default: plugin } = await import(
-    pathToFileURL(path.join(capture, 'plugins/desktop-actions/index.mjs')).href
+    pathToFileURL(path.join(capture, 'plugins/calculator/index.mjs')).href
   );
-  let lifecycle, registered;
+  let registered;
   plugin.register({
-    source: path.join(installation, 'plugins/desktop-actions/index.mjs'),
-    pluginConfig: { stateDirectory: '.runtime/application-fixture' },
+    source: path.join(installation, 'plugins/calculator/index.mjs'),
+    pluginConfig: { stateDirectory: '.runtime/calculator-fixture' },
     registerTool: (tool) => {
       registered = tool;
     },
-    registerService: (service) => {
-      lifecycle = service;
-    },
   });
-  try {
-    const tool = registered.create({
-      agentId: 'capri',
-      senderIsOwner: true,
-      messageChannel: 'webchat',
-      sessionKey: 'fixture',
-      sessionId: 'owned',
-    });
-    const result = await tool.execute('status', { action: 'status' });
-    assert.equal(tool.name, 'application_control');
-    assert.equal(result.details.ok, true);
-    assert.ok(
-      existsSync(path.join(installation, '.runtime/application-fixture/operations.sqlite')),
-    );
-    assert.equal(existsSync(path.join(capture, 'data/applications/operations.sqlite')), false);
-  } finally {
-    await lifecycle.stop();
-  }
+  const tool = registered.create({
+    agentId: 'capri',
+    senderIsOwner: true,
+    messageChannel: 'webchat',
+    sessionKey: 'fixture',
+    sessionId: 'owned',
+  });
+  const result = await tool.execute('sum', { expression: '1+1' });
+  assert.equal(tool.name, 'calculator');
+  assert.equal(result.details.result, '2');
+  assert.equal(existsSync(path.join(capture, 'data')), false);
 });
 
 test('a screen request with an explicit true value still only offers owner approval', async () => {

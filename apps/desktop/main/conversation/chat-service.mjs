@@ -88,7 +88,7 @@ export const interfaceInstruction = (state) =>
     ...whenPromptSkill(
       state,
       `capri.calculator`,
-      `When application_control is listed, use its calculate action for scientific expressions and conversions. Read the actual result before confirming.`,
+      `When calculator is listed, use it for scientific expressions and conversions. Read the actual result before confirming.`,
     ),
     ...whenPromptSkill(
       state,
@@ -134,7 +134,7 @@ const toolInstruction = (state) =>
     ...whenPromptSkill(
       state,
       `capri.calculator`,
-      `When Calculator is enabled in the latest desktop state, call application_control calculate to verify numerical answers even without an explicit app request. Use sqrt, nthRoot, square, powers, log(value,base), ln and trig; angles default to degrees. Set showWindow false for background calculations and true only for a visible window request. Use the returned numeric result; do not simulate it or claim the tool only handles two numbers.`,
+      `When calculator is true in the latest desktop state, call the calculator tool to verify numerical answers even without an explicit request. Use sqrt, nthRoot, square, powers, log(value,base), ln and trig; angles default to degrees. Use the returned numeric result; do not simulate it or claim the tool only handles two numbers.`,
     ),
     `Use supported tools before claiming completion. Do not give a promise as the final answer. Ordinary conversation needs no tool. After a simple action, use the tool's confirmation translated into the selected conversation language when supplied, otherwise one brief factual sentence. Do not add greetings, questions, offers or unrelated conversation. Give lists or explanations when requested. Structured calls precede final prose and its avatar marker.`,
   ].join('\n');
@@ -448,7 +448,7 @@ export class ChatService {
       this.active.failTurn?.(error);
       return;
     }
-    if (['application_control', 'desktop_control'].includes(tool))
+    if (['calculator', 'desktop_control'].includes(tool))
       (this.active.verifiedTools ??= new Set()).add(tool);
     if (result?.ok === false || result?.needsApproval || result?.needsWindow) {
       this.active.receipts = [];
@@ -619,7 +619,7 @@ export class ChatService {
           [
             'filesystem_control',
             'desktop_control',
-            'application_control',
+            'calculator',
             'time_control',
             'settings_control',
           ].includes(value.name)
@@ -763,17 +763,12 @@ export class ChatService {
         },
         calculator: () => {
           if (!this.localCalculation) return;
-          let disabled = state.applications?.calculator !== true;
+          let disabled = state.calculator !== true;
           const expression = standaloneCalculation(input.text);
           if (!expression) return;
           return (async () => {
             phase = 'calculator';
-            const args = {
-              action: 'calculate',
-              app: 'calculator',
-              expression,
-              showWindow: false,
-            };
+            const args = { expression };
             const language = state.languages?.conversation ?? 'en';
             let result;
             if (!disabled) {
@@ -782,12 +777,11 @@ export class ChatService {
                 result = await this.localCalculation(input, args, requestSignal);
               } catch (error) {
                 disabled =
-                  error?.code === 'skill_disabled' ||
-                  this.interfaceState().applications?.calculator === false;
+                  error?.code === 'skill_disabled' || this.interfaceState().calculator === false;
               }
             }
             requestSignal.throwIfAborted();
-            const text = factualActionReply('application_control', args, result, language);
+            const text = factualActionReply('calculator', args, result, language);
             if (text) assistant.localCalculation = { expression, result: result.result };
             append(
               cleanText.push(
@@ -1195,7 +1189,7 @@ export class ChatService {
         append([...new Set(this.active.receipts)].slice(0, 8).join(' '), true);
         assistant.followUp = false;
       } else if (this.active?.verifiedDomain) {
-        const confirmed = this.active.verifiedTools?.has('application_control');
+        const confirmed = this.active.verifiedTools?.has('calculator');
         append(
           confirmed
             ? replyFilter.push(this.active.domainText ?? '', true)

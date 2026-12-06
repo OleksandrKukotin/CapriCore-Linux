@@ -5,7 +5,7 @@ const validate = (value) => {
     throw new Error('Invalid application access setting.');
   return { enabled: value.enabled };
 };
-/** Pauses capabilities without overwriting any application-specific grants. */
+/** Pauses desktop control without overwriting any application-specific grants. */
 export class ApplicationAccess {
   constructor({ file, stop = async () => {}, changed = () => {} }) {
     this.preferences = new Preferences(file, { enabled: true }, validate);
@@ -23,19 +23,12 @@ export class ApplicationAccess {
     return this.preferences.snapshot();
   }
   assertAllowed(tool, args) {
-    if (
-      this.enabled ||
-      !['desktop_control', 'application_control'].includes(tool) ||
-      ['status', 'apps'].includes(args?.action)
-    )
+    if (this.enabled || tool !== 'desktop_control' || ['status', 'apps'].includes(args?.action))
       return;
     throw Object.assign(
       new Error('Application access is paused. Turn it on from Capri’s toolbar.'),
       { code: 'APPLICATION_ACCESS_PAUSED' },
     );
-  }
-  mask(value) {
-    return this.enabled ? { ...value } : { ...value, notepad: false, calculator: false };
   }
   set(value) {
     const task = Promise.resolve(this.pending)

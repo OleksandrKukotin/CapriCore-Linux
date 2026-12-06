@@ -94,7 +94,7 @@ config.models.providers.ollama.baseUrl = `http://127.0.0.1:${proxy.address().por
 config.tools.allow = ['read', 'write', 'edit', 'memory_search', 'memory_get', 'session_status'];
 for (const [id, name] of [
   ['capri-filesystem', 'files'],
-  ['capri-applications', 'apps'],
+  ['capri-calculator', 'apps'],
 ])
   config.plugins.entries[id].config = {
     stateDirectory: path.relative(root, path.join(folder, name)),

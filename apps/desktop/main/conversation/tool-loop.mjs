@@ -54,7 +54,7 @@ export class ToolProgressGuard {
 
 const failurePrefixes = ['OpenClaw stopped this run', 'OpenClaw stopped this turn'];
 const toolNames = [
-  'application_control',
+  'calculator',
   'desktop_control',
   'filesystem_control',
   'settings_control',

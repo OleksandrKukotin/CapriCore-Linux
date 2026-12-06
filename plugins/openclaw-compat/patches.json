@@ -723,9 +723,13 @@
         {
           "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
           "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+        },
+        {
+          "before": "calculator: [\"application_control\"],",
+          "after": "calculator: [\"calculator\"],"
         }
       ],
-      "afterSha256": "765426a63ed80442fd056a05d3b7d4f04b37678fad0b9479eb4430c2e724577a",
+      "afterSha256": "0494e17ea7ac805aa5624809ea2d12824bfba70f3fec51032df61bec5dbad231",
       "upgrades": [
         {
           "beforeSha256": "7ea507b5d49303f07099e8f719eedff6f0e88556ce340de68637b7d143840831",
@@ -757,6 +761,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -786,6 +794,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -811,6 +823,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -832,6 +848,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -849,6 +869,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -862,6 +886,10 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         },
@@ -871,6 +899,19 @@
             {
               "before": "\t\t\tthinkingOnce: [\"off\", \"medium\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,",
               "after": "\t\t\tthinkingOnce: [\"off\", \"low\", \"medium\", \"high\"].includes(params.capriThinkingOnce) ? params.capriThinkingOnce : void 0,"
+            },
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
+            }
+          ]
+        },
+        {
+          "beforeSha256": "765426a63ed80442fd056a05d3b7d4f04b37678fad0b9479eb4430c2e724577a",
+          "edits": [
+            {
+              "before": "calculator: [\"application_control\"],",
+              "after": "calculator: [\"calculator\"],"
             }
           ]
         }

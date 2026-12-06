@@ -36,7 +36,7 @@ if (real) {
   config.tools.allow = ['session_status'];
   for (const [id, name] of [
     ['capri-filesystem', 'files'],
-    ['capri-applications', 'apps'],
+    ['capri-calculator', 'apps'],
   ])
     config.plugins.entries[id].config = {
       stateDirectory: path.relative(root, path.join(folder, name)),

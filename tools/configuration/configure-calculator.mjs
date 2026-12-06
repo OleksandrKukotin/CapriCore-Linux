@@ -8,21 +8,21 @@ const backups = path.join(root, 'data/config-backups');
 mkdirSync(backups, { recursive: true });
 copyFileSync(
   rt.configPath,
-  path.join(backups, `applications-${new Date().toISOString().replaceAll(':', '-')}.json`),
+  path.join(backups, `calculator-${new Date().toISOString().replaceAll(':', '-')}.json`),
 );
 config.plugins ??= {};
 config.plugins.load ??= {};
 config.plugins.load.paths ??= [];
-const plugin = path.join(root, 'plugins/desktop-actions');
+const plugin = path.join(root, 'plugins/calculator');
 if (!config.plugins.load.paths.includes(plugin)) config.plugins.load.paths.push(plugin);
 config.plugins.entries ??= {};
-config.plugins.entries['capri-applications'] = { enabled: true, config: {} };
-if (Array.isArray(config.plugins.allow) && !config.plugins.allow.includes('capri-applications'))
-  config.plugins.allow.push('capri-applications');
+config.plugins.entries['capri-calculator'] = { enabled: true, config: {} };
+if (Array.isArray(config.plugins.allow) && !config.plugins.allow.includes('capri-calculator'))
+  config.plugins.allow.push('capri-calculator');
 const agent = config.agents.entries[settings.agentId];
 agent.tools ??= {};
-agent.tools.alsoAllow = [...new Set([...(agent.tools.alsoAllow ?? []), 'application_control'])];
-if (Array.isArray(config.tools?.allow) && !config.tools.allow.includes('application_control'))
-  config.tools.allow.push('application_control');
+agent.tools.alsoAllow = [...new Set([...(agent.tools.alsoAllow ?? []), 'calculator'])];
+if (Array.isArray(config.tools?.allow) && !config.tools.allow.includes('calculator'))
+  config.tools.allow.push('calculator');
 writeJsonAtomic(rt.configPath, config);
-console.log('Fixed application tool configured; app permissions remain off by default.');
+console.log('Calculator tool configured; enable the Calculator skill in Settings → Skills.');

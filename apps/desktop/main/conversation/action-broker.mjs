@@ -68,8 +68,6 @@ export class ActionBroker {
             'glitchStrength',
             'screenObservation',
             'fullComputerAccess',
-            'notepad',
-            'calculator',
             'languages',
             'models',
           ].includes(input.args?.setting)
@@ -141,7 +139,7 @@ export class ActionBroker {
             'settings_control',
             'desktop_control',
             'filesystem_control',
-            'application_control',
+            'calculator',
           ].includes(input.tool) &&
             !/^capri_tool_(0[1-9]|1\d|20)$/.test(input.tool)) ||
           Object.keys(input).some((key) => !['tool', 'id', 'args'].includes(key)) ||

@@ -41,7 +41,7 @@ import {
 } from './renderer/voice/voice-volume.mjs';
 import { FullComputerAccess } from './main/app/full-computer-access.mjs';
 import { ComputerRequests } from './main/app/computer-requests.mjs';
-import { callApplicationBridge } from '../../plugins/desktop-actions/service.mjs';
+import { callApplicationBridge, ensureDesktopActions } from './main/app/application-bridge.mjs';
 import {
   diagnosticModelId,
   writeModelSelectionLog,
@@ -144,7 +144,7 @@ import {
 } from './main/voice/kokoro-voice.mjs';
 import { ModelDeviceService } from './main/models/model-device-service.mjs';
 import { VoiceTrainingService } from './main/voice/voice-training-service.mjs';
-import { ApplicationService } from '../../plugins/desktop-actions/service.mjs';
+import { calculate } from '../../plugins/calculator/calculator.mjs';
 import {
   saveModelProfile,
   saveContextWindow,
@@ -313,11 +313,6 @@ import {
 } from './renderer/shared/language-settings.mjs';
 import { uiText } from './main/app/interface-translations.mjs';
 import { FilePermissions, protectedLocations } from '../../plugins/filesystem/permissions.mjs';
-import {
-  APPLICATION_DEFAULTS,
-  validateApplications,
-} from '../../plugins/desktop-actions/settings.mjs';
-import { ensureDesktopActions } from '../../plugins/desktop-actions/provision.mjs';
 import { INITIATIVE_DEFAULTS, validateInitiative } from './main/initiative/initiative-settings.mjs';
 import { AwarenessObserver } from './main/initiative/awareness-observer.mjs';
 import { WildTabs, wildTabReactionGenerator } from './main/initiative/wild-tabs.mjs';
@@ -992,11 +987,6 @@ async function initializeDesktop() {
   );
   // New choices are validated strictly; only restoring old files is lenient.
   languages.validate = validateLanguages;
-  const applications = new Preferences(
-    path.join(state, 'applications.json'),
-    APPLICATION_DEFAULTS,
-    validateApplications,
-  );
   const applicationAccess = new ApplicationAccess({
     file: path.join(state, 'application-access.json'),
     changed: (settings) => emit({ type: 'application.access', settings }),
@@ -1204,12 +1194,7 @@ async function initializeDesktop() {
           .filter(([, preference]) => preference.enabled)
           .map(([id]) => id),
       ),
-      applications: {
-        notepad:
-          skillEnabled('capri.applications') &&
-          applicationAccess.mask(applications.snapshot()).notepad,
-        calculator: skillEnabled('capri.calculator'),
-      },
+      calculator: skillEnabled('capri.calculator'),
       applicationAccess: skillEnabled('capri.applications') && applicationAccess.enabled,
       fullComputerAccess:
         skillEnabled('capri.computer') && fullComputerAccess.enabled && applicationAccess.enabled,
@@ -1255,7 +1240,7 @@ async function initializeDesktop() {
         ? (user, assistant) => rememberDirectDialogue(user, assistant, 'Local NPU conversation')
         : null,
     localCalculation: (input, args, signal) =>
-      companionActions.execute('application_control', input.id, args, signal),
+      companionActions.execute('calculator', input.id, args, signal),
     prepareContext: async (input, options) => ({
       ...(skillEnabled('capri.screen') && !options.smallTalk
         ? await media.screen.prepare(input, options)
@@ -5444,19 +5429,13 @@ async function initializeDesktop() {
     userTools,
     authorizeAction: (tool, args) => {
       if (tool === 'desktop_control') skillSettings.require('capri.applications');
-      if (tool === 'settings_control' && args?.action === 'request') {
-        const id = {
-          screenObservation: 'capri.screen',
-          notepad: 'capri.applications',
-          calculator: 'capri.calculator',
-        }[args.setting];
-        if (id) skillSettings.require(id);
-      }
       if (
-        tool === 'desktop_control' ||
-        (tool === 'application_control' && args?.action !== 'calculate')
+        tool === 'settings_control' &&
+        args?.action === 'request' &&
+        args.setting === 'screenObservation'
       )
-        applicationAccess.assertAllowed(tool, args);
+        skillSettings.require('capri.screen');
+      if (tool === 'desktop_control') applicationAccess.assertAllowed(tool, args);
       if (/^capri_tool_\d{2}$/.test(tool)) chat.assertToolAllowed('desktop_control', {});
       chat.assertToolAllowed(tool, args);
     },
@@ -5469,20 +5448,7 @@ async function initializeDesktop() {
       if (enabled) applicationAccess.assertAllowed('desktop_control', { action: 'launch' });
       return requestComputerAccess(enabled, { ...options, source: 'tool' });
     },
-    applications: new ApplicationService({
-      root,
-      permissionsFile: path.join(state, 'applications.json'),
-      database: path.join(state, 'fixed-applications.sqlite'),
-      showCalculatorWindow: () =>
-        skillSettings.preferences.value['capri.calculator']?.showWindow === true,
-      permissionSnapshot: () => ({
-        ...applicationAccess.mask(applications.snapshot()),
-        calculator: skillEnabled('capri.calculator'),
-        ...(fullComputerAccess.enabled && applicationAccess.enabled
-          ? { notepad: true, calculator: true }
-          : {}),
-      }),
-    }),
+    calculate: (_id, args, signal) => calculate(args, { signal, root }),
     fullAccess: () => fullComputerAccess.enabled,
     files: (() => {
       const folder = path.join(verification ? verificationFolder : root, 'data/filesystem');
@@ -5532,7 +5498,6 @@ async function initializeDesktop() {
     desktop: desktopCatalog,
     settings: () => ({
       ...companionPreferences.snapshot(),
-      applications: applications.snapshot(),
       screenObservation: screenObservation.snapshot().active,
       fullComputerAccess: fullComputerAccess.enabled && applicationAccess.enabled,
     }),
@@ -5545,27 +5510,6 @@ async function initializeDesktop() {
       return settings[key];
     },
     requestSetting: (setting, approvals) => {
-      if (['notepad', 'calculator'].includes(setting))
-        return approvals.propose({
-          title: 'Allow this application?',
-          detail: uiText(
-            'Allow Capri to open {application}, bring it to the front and read its accessible controls. Revoke this grant in Application access.',
-            languages.value.interface,
-            {
-              application: uiText(
-                setting === 'notepad' ? 'Notepad' : 'Calculator',
-                languages.value.interface,
-              ),
-            },
-          ),
-          kind: 'permission',
-          execute: () => {
-            ensureDesktopActions();
-            const settings = applications.set({ ...applications.snapshot(), [setting]: true });
-            emit({ type: 'applications', settings });
-            return { ok: true, confirmation: 'Application access enabled.' };
-          },
-        });
       const panel = {
         screenObservation: 'screen',
         languages: 'languages',
@@ -7462,7 +7406,6 @@ async function initializeDesktop() {
         ),
         speechInstallation: speechInstaller.snapshot(),
         fileAccess: fileAccessSnapshot(),
-        applications: applications.snapshot(),
         applicationAccess: applicationAccess.snapshot(),
         initiative: initiativeSettings.snapshot(),
         awareness: { ...observer.snapshot(), scheduling: initiative.snapshot() },
@@ -7580,8 +7523,6 @@ async function initializeDesktop() {
       getWindow: () => (settingsHost?.window?.isVisible() ? settingsHost.window : window),
       getInterfaceLanguage: () => languages.value.interface,
       files: conversation.files,
-      applications,
-      ensureDesktopActions,
       emit,
     });
     handle('capri:initiative', (value, { role }) => conversation.initiative.configure(value, role));

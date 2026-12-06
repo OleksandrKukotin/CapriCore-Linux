@@ -13,7 +13,7 @@ import {
 import { createHash, randomUUID } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { writeJsonAtomic } from './storage.mjs';
-import { callApplicationBridge } from '../../../../plugins/desktop-actions/service.mjs';
+import { callApplicationBridge } from './application-bridge.mjs';
 import { exactApplications, matchingApplications } from './application-target.mjs';
 import { browserExecutableCandidate } from './browser-identity.mjs';
 

@@ -360,19 +360,11 @@ $('web-search-save').onclick = () =>
     },
   });
 skillPanel('private-memory', $('private-memory-controls'));
-const calculatorPermission = $('application-calculator').closest('label');
-const calculatorDisplay = document.createElement('label');
-calculatorDisplay.innerHTML =
-  '<input id="calculator-show-window" type="checkbox"> <span>Show calculations in Windows Calculator</span>';
-calculatorDisplay.querySelector('input').onchange = ({ currentTarget }) =>
-  void changeSkill(SKILL_BY_SECTION.calculator, { showWindow: currentTarget.checked });
 const calculatorCard = document.createElement('div');
 calculatorCard.className = 'settings-card';
-calculatorCard.append(calculatorDisplay);
+calculatorCard.innerHTML =
+  '<p class="settings-help">Capri checks arithmetic, scientific expressions, bit operations, unit conversions and date calculations with an exact calculator that runs on this computer.</p>';
 skillPanel('calculator', calculatorCard);
-calculatorPermission.nextElementSibling.remove();
-calculatorPermission.hidden = true;
-calculatorPermission.setAttribute('aria-hidden', 'true');
 $('application-access-pause').closest('.settings-card').hidden = true;
 $('application-access-pause').closest('.settings-card').setAttribute('aria-hidden', 'true');
 $('brain-enabled').closest('label').hidden = true;
@@ -1575,11 +1567,6 @@ function showSkillSettings() {
         pendingSkills.get(skill.id)?.effort ?? skillState[skill.id]?.effort ?? 'medium';
       $('reasoning-effort').disabled = pendingSkills.has(skill.id);
     }
-    if (skill.id === 'capri.calculator') {
-      $('calculator-show-window').checked =
-        (pendingSkills.get(skill.id)?.showWindow ?? skillState[skill.id]?.showWindow) === true;
-      $('calculator-show-window').disabled = pendingSkills.has(skill.id);
-    }
     if (skill.id === 'capri.owner-memory') {
       $('memory-automatic').checked =
         (pendingSkills.get(skill.id)?.automatic ?? skillState[skill.id]?.automatic) === true;
@@ -1988,7 +1975,6 @@ function show(snapshot) {
   language.externalVoice = snapshot.voice.source === 'api';
   language.show(snapshot.languages);
   files.show(snapshot.fileAccess);
-  applications.show(snapshot.applications);
   initiative.show(snapshot.initiative);
   initiative.status(snapshot.awareness);
   speech.show(snapshot.speech);
@@ -2178,7 +2164,6 @@ function event(value) {
     'companion.settings': [companion, 'show'],
     'voice.effects': [effects, 'show'],
     'file-access': [files, 'show'],
-    applications: [applications, 'show'],
     'initiative.settings': [initiative, 'show'],
     'speech.settings': [speech, 'show'],
     'models.status': [models, 'show'],
