@@ -64,6 +64,16 @@ test('the plugin offers one owner-only calculator tool', async () => {
     registerTool: (factory, options) => tools.push([factory, options]),
   });
   assert.equal(plugin.id, 'capri-calculator');
+  for (const stateDirectory of ['data/calculator', '../outside', '.runtime-other/x'])
+    assert.throws(
+      () =>
+        plugin.register({
+          source: pathToFileURL(path.join(root, 'plugins/calculator/index.mjs')).href,
+          pluginConfig: { stateDirectory },
+          registerTool: () => assert.fail('An unconfined fixture must not register a tool'),
+        }),
+      /must stay in \.runtime/,
+    );
   assert.equal(tools.length, 1);
   const [factory, options] = tools[0];
   assert.deepEqual(options, { name: 'calculator' });

@@ -13,7 +13,12 @@ export default {
         : (api.source ?? fileURLToPath(import.meta.url)),
       root = path.resolve(path.dirname(source), '../..');
     // Verification fixtures run without the desktop app and calculate in-process.
-    const isolated = Boolean(api.pluginConfig?.stateDirectory);
+    // Only a fixture under .runtime may skip the desktop's Calculator skill check.
+    const isolated = api.pluginConfig?.stateDirectory
+      ? path.resolve(root, api.pluginConfig.stateDirectory)
+      : null;
+    if (isolated && !isolated.startsWith(path.join(root, '.runtime') + path.sep))
+      throw new Error('Calculator test state must stay in .runtime');
     api.registerTool(
       {
         contextVersion: 2,

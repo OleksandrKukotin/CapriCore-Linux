@@ -239,13 +239,14 @@ const ownedPlugins = [
 ];
 // Capri's plugins lived in integrations/<name> until they moved to plugins/<name>.
 const pluginFolders = ['plugins', 'integrations'];
+// Spotify control was removed: its saved path is dropped rather than moved.
+const retiredPlugins = new Set(['spotify']);
 // The Windows app-control plugin became the calculator.
-const pluginTarget = (index) =>
-  path.join(
-    root,
-    'plugins',
-    { 'desktop-actions': 'calculator' }[ownedPlugins[index]] ?? ownedPlugins[index],
-  );
+const renamedPlugins = { 'desktop-actions': 'calculator' };
+const pluginTarget = (index) => {
+  const name = ownedPlugins[index];
+  return retiredPlugins.has(name) ? null : path.join(root, 'plugins', renamedPlugins[name] ?? name);
+};
 
 export function relocateManagedPaths(existing, rt) {
   const next = structuredClone(existing),
@@ -258,15 +259,18 @@ export function relocateManagedPaths(existing, rt) {
               (folder) => normalize(value) === normalize(path.join(base, folder, name)),
             ),
           );
-  if (Array.isArray(next.plugins?.load?.paths))
-    next.plugins.load.paths = [
-      ...new Set(
-        next.plugins.load.paths.map((value) => {
-          const index = managedPlugin(root, value);
+  const rebase = (paths, base) => [
+    ...new Set(
+      paths
+        .map((value) => {
+          const index = managedPlugin(base, value);
           return index < 0 ? value : pluginTarget(index);
-        }),
-      ),
-    ];
+        })
+        .filter((value) => value !== null),
+    ),
+  ];
+  if (Array.isArray(next.plugins?.load?.paths))
+    next.plugins.load.paths = rebase(next.plugins.load.paths, root);
   const workspace = next.agents?.defaults?.workspace;
   if (
     typeof workspace !== 'string' ||
@@ -284,14 +288,7 @@ export function relocateManagedPaths(existing, rt) {
   next.agents.defaults.workspace = rt.workspace;
   for (const entry of Object.values(next.agents.entries ?? {}))
     if (entry.workspace === workspace) entry.workspace = rt.workspace;
-  next.plugins.load.paths = [
-    ...new Set(
-      plugins.map((value) => {
-        const index = managedPlugin(previousRoot, value);
-        return index < 0 ? value : pluginTarget(index);
-      }),
-    ),
-  ];
+  next.plugins.load.paths = rebase(plugins, previousRoot);
   return next;
 }
 
@@ -300,14 +297,17 @@ export function renameCalculatorTool(existing) {
   const next = structuredClone(existing),
     rename = (list, from, to) =>
       Array.isArray(list) ? [...new Set(list.map((item) => (item === from ? to : item)))] : list;
-  if (next.tools?.allow)
-    next.tools.allow = rename(next.tools.allow, 'application_control', 'calculator');
-  for (const entry of Object.values(next.agents?.entries ?? {}))
-    for (const key of ['allow', 'alsoAllow'])
-      if (entry?.tools?.[key])
-        entry.tools[key] = rename(entry.tools[key], 'application_control', 'calculator');
-  if (next.plugins?.allow)
-    next.plugins.allow = rename(next.plugins.allow, 'capri-applications', 'capri-calculator');
+  // Global, default-agent and per-agent policies, including denials.
+  for (const tools of [
+    next.tools,
+    next.agents?.defaults?.tools,
+    ...Object.values(next.agents?.entries ?? {}).map((entry) => entry?.tools),
+  ])
+    for (const key of ['allow', 'alsoAllow', 'deny'])
+      if (tools?.[key]) tools[key] = rename(tools[key], 'application_control', 'calculator');
+  for (const key of ['allow', 'deny'])
+    if (next.plugins?.[key])
+      next.plugins[key] = rename(next.plugins[key], 'capri-applications', 'capri-calculator');
   const entries = next.plugins?.entries;
   if (entries && Object.hasOwn(entries, 'capri-applications')) {
     entries['capri-calculator'] ??= { ...entries['capri-applications'], config: {} };

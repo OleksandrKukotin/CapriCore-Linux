@@ -225,7 +225,10 @@ test('plugin paths from the integrations/ layout move to plugins/', () => {
     config = createGatewayConfiguration(rt, defaults),
     elsewhere = path.join(root, 'previous-location', 'integrations', 'filesystem');
   config.plugins.load.paths = [
-    ...['filesystem', 'companion-tools'].map((name) => path.join(root, 'integrations', name)),
+    ...['filesystem', 'companion-tools', 'spotify'].map((name) =>
+      path.join(root, 'integrations', name),
+    ),
+    path.join(root, 'plugins/filesystem'),
     elsewhere,
     path.join(root, 'integrations', 'my-plugin'),
   ];
@@ -255,7 +258,11 @@ test('saved configs move the Windows app-control plugin to the calculator', () =
   );
   config.agents.entries = {
     capri: { tools: { alsoAllow: ['application_control', 'filesystem_control'] } },
+    guest: { tools: { deny: ['application_control'] } },
   };
+  config.agents.defaults.tools = { allow: ['application_control'] };
+  config.tools.deny = ['application_control'];
+  config.plugins.deny = ['capri-applications'];
   const original = structuredClone(config),
     moved = renameCalculatorTool(relocateManagedPaths(config, rt));
   assert.deepEqual(config, original);
@@ -272,6 +279,10 @@ test('saved configs move the Windows app-control plugin to the calculator', () =
     'calculator',
     'filesystem_control',
   ]);
+  assert.deepEqual(moved.agents.entries.guest.tools.deny, ['calculator']);
+  assert.deepEqual(moved.agents.defaults.tools.allow, ['calculator']);
+  assert.deepEqual(moved.tools.deny, ['calculator']);
+  assert.deepEqual(moved.plugins.deny, ['capri-calculator']);
   const fresh = createGatewayConfiguration(rt, defaults);
   assert.deepEqual(renameCalculatorTool(fresh), fresh);
 });
