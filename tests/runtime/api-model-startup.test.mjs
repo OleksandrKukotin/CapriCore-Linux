@@ -43,6 +43,7 @@ async function fixture(options, verify) {
     ensureNativeLanguageModel: async () => calls.push({ name: 'ensureNativeLanguageModel' }),
     ensureEmbeddingModel: async (_rt, value) => {
       calls.push({ name: 'ensureEmbeddingModel', options: value });
+      if (options.embeddingError) throw options.embeddingError;
       return value.inventory;
     },
     managedProcess: () => {
@@ -395,6 +396,70 @@ test('startup skips a redundant language warmup with a larger window already res
       assert.ok(!names().includes('/api/chat'));
     },
   );
+});
+
+test('a missing or unrepairable memory model turns recall off and keeps chat starting', async () => {
+  const errors = [
+    ['CAPRI_MEMORY_MODEL_MISSING', 'Memory model fixture-memory:latest is missing.'],
+    [
+      'CAPRI_MEMORY_MODEL_REPAIR_FAILED',
+      'Memory model fixture-memory:latest could not be rebuilt.',
+    ],
+  ].map(([code, message]) => Object.assign(new Error(message), { code }));
+  const warnings = [];
+  const warn = console.warn;
+  console.warn = (message) => warnings.push(message);
+  try {
+    for (const [enabled, missing] of [false, true].flatMap((enabled) =>
+      errors.map((error) => [enabled, error]),
+    )) {
+      warnings.length = 0;
+      await fixture(
+        {
+          remote: { enabled, skipLocalModelOnApi: true },
+          installed: enabled ? [] : ['fixture-language:latest'],
+          embeddingError: missing,
+        },
+        async ({ core, rt, names }) => {
+          const stages = [];
+          await core.startCore(rt, { onStage: (...stage) => stages.push(stage) });
+          assert.equal(rt.localMemory, false);
+          assert.ok(names().includes('startGateway'));
+          assert.equal(names().includes('/api/embed'), false);
+          // Local chat still warms its language model; API chat has nothing to warm.
+          assert.equal(names().includes('/api/chat'), !enabled);
+          assert.deepEqual(stages.at(-1), ['models', 'ready']);
+          assert.match(warnings.join('\n'), /CAPRI_LOCAL_MEMORY_UNAVAILABLE: Memory model/);
+        },
+      );
+    }
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('other memory model failures and a missing language model still stop startup', async () => {
+  await fixture(
+    { embeddingError: new Error('Synthetic inventory failure') },
+    async ({ core, rt, names }) => {
+      await assert.rejects(core.startCore(rt), /Synthetic inventory failure/);
+      assert.equal(names().includes('startGateway'), false);
+    },
+  );
+  const missing = Object.assign(new Error('missing'), { code: 'CAPRI_MEMORY_MODEL_MISSING' });
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    await fixture(
+      { remote: { enabled: false }, installed: [], embeddingError: missing },
+      async ({ core, rt, names }) => {
+        await assert.rejects(core.startCore(rt), { code: 'CAPRI_LOCAL_LANGUAGE_MODEL_MISSING' });
+        assert.equal(names().includes('startGateway'), false);
+      },
+    );
+  } finally {
+    console.warn = warn;
+  }
 });
 
 test('a failed optional warmup does not take an already verified local core offline', async () => {

@@ -74,16 +74,26 @@ test('missing base weights and missing custom models ask to download the memory 
   );
 });
 
-test('a failed or unverified alias creation stays a startup failure with an actionable repair message', async () => {
-  for (const response of [{ error: 'Synthetic local failure' }, {}]) {
-    await assert.rejects(
-      ensureEmbeddingModel(rt, {
-        inventory: inventory('embeddinggemma:300m'),
-        requestImpl: async (url) =>
-          url.endsWith('/api/create') ? response : inventory('embeddinggemma:300m'),
-      }),
-      { code: 'CAPRI_MEMORY_MODEL_MISSING', message: /npm run models:pull -- --embedding-only/ },
-    );
+test('a failed or unverified alias creation is a repair failure, not a missing download', async () => {
+  for (const [create, reason] of [
+    [async () => ({ error: 'Synthetic local failure' }), /server refused it/],
+    [async () => ({}), /not listed afterwards/],
+    [
+      async () => {
+        throw new Error('Synthetic connection reset');
+      },
+      /request failed/,
+    ],
+  ]) {
+    const error = await ensureEmbeddingModel(rt, {
+      inventory: inventory('embeddinggemma:300m'),
+      requestImpl: async (url) =>
+        url.endsWith('/api/create') ? create() : inventory('embeddinggemma:300m'),
+    }).catch((error) => error);
+    assert.equal(error.code, 'CAPRI_MEMORY_MODEL_REPAIR_FAILED');
+    assert.match(error.message, reason);
+    assert.match(error.message, /could not be rebuilt from embeddinggemma:300m/);
+    assert.doesNotMatch(error.message, /models:pull/);
   }
 });
 

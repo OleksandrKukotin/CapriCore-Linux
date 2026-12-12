@@ -10,8 +10,6 @@ export const platformFeatures = Object.freeze({
   audioRouting: false,
   /** Browser tab awareness for "wild tabs" reactions (MPRIS / foreign-toplevel). */
   browserTabs: false,
-  /** Tray balloon notices for available updates (use Notification on Linux). */
-  trayBalloons: false,
   /** Enumerating other apps' windows to locate Capri's own surfaces (no Wayland API). */
   windowEnumeration: false,
   /** Virtual call camera (v4l2loopback). */

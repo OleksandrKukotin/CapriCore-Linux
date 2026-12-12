@@ -865,6 +865,7 @@ async function initializeDesktop() {
   const automaticUpdatesEnabled =
     !verification || process.env.CAPRI_DESKTOP_VERIFICATION_UPDATE_CHECK === '1';
   let updateNoticeTag;
+  let updateNotification = null;
   const speechInstaller = new SpeechInstallService({
     root: verification ? verificationFolder : root,
     node: nodePath,
@@ -3166,9 +3167,9 @@ async function initializeDesktop() {
   function emit(event) {
     if (event.type === 'updates.status' && event.notification?.tag !== updateNoticeTag) {
       try {
-        showUpdateTrayNotice(event.notification?.tag);
+        showUpdateNotice(event.notification?.tag);
       } catch (error) {
-        console.warn('Could not show the update notice in the Windows tray:', error.message);
+        console.warn('Could not show the update notice:', error.message);
       }
     }
     if (event.type === 'voice.settings') event = { ...event, volume: voiceVolume.value.volume };
@@ -3828,27 +3829,37 @@ async function initializeDesktop() {
     if (wasFocused) emit({ type: 'window.focus-mode', active: false });
   }
 
-  function showUpdateTrayNotice(tag) {
-    const previousTag = updateNoticeTag;
+  /** Desktop notification (org.freedesktop.Notifications) while the window is out of sight. */
+  function showUpdateNotice(tag) {
     updateNoticeTag = tag;
-    if (!platformFeatures.trayBalloons || !tray || tray.isDestroyed()) return;
-    if (previousTag) tray.removeBalloon();
+    updateNotification?.close();
+    updateNotification = null;
     if (
       !tag ||
+      verification ||
       !automaticUpdatesEnabled ||
       shuttingDown ||
       quitting ||
+      !Notification.isSupported() ||
       (window && !window.isDestroyed() && window.isVisible() && !window.isMinimized())
     )
       return;
     const language = languages.value.interface;
-    tray.displayBalloon({
+    const notification = (updateNotification = new Notification({
       title: 'Capri · ' + uiText('Updates', language),
-      content: uiText('A new update is available: {version}', language, { version: tag }),
+      body: uiText('A new update is available: {version}', language, { version: tag }),
       icon: applicationIcon,
-      noSound: true,
-      respectQuietTime: true,
+      silent: true,
+    }));
+    notification.on('click', () => {
+      if (updateNoticeTag !== tag || shuttingDown || quitting) return;
+      restoreCompanion();
+      void settingsHost.open('updates').catch(console.error);
     });
+    notification.on('close', () => {
+      if (updateNotification === notification) updateNotification = null;
+    });
+    notification.show();
   }
 
   function canTeleport() {
@@ -8395,11 +8406,6 @@ async function initializeDesktop() {
     tray = new Tray(applicationIcon);
     tray.setToolTip(uiText('Capri desktop companion', languages.value.interface));
     tray.on('click', () => restoreCompanion());
-    tray.on('balloon-click', () => {
-      if (!updateNoticeTag || shuttingDown || quitting) return;
-      restoreCompanion();
-      void settingsHost.open('updates').catch(console.error);
-    });
     tray.on('right-click', () => {
       openMenu(true).catch(() => {});
     });

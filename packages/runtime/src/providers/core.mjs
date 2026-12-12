@@ -28,6 +28,7 @@ export async function startCore(
   signal?.throwIfAborted();
   onStage('core', 'running');
   let local = null;
+  let llama = true;
   try {
     local = await startLlama(rt, { signal, voiceExpected, voiceReady });
     rt.localMemory = true;
@@ -35,6 +36,7 @@ export async function startCore(
     // API chat does not need llama.cpp. Without it only local memory search
     // (its embedding model) is unavailable, so keep chatting without recall.
     if (!rt.remote?.enabled || error?.code !== 'CAPRI_LLAMA_BUNDLE_INCOMPLETE') throw error;
+    llama = false;
     rt.localMemory = false;
     console.warn('CAPRI_LOCAL_MEMORY_UNAVAILABLE: llama.cpp is missing; memory search is off.');
   }
@@ -66,12 +68,27 @@ export async function startCore(
       }
     }
     if (!rt.remote?.enabled) await ensureNativeLanguageModel(rt, settings, { signal });
-    inventory = await ensureEmbeddingModel(rt, {
-      model: settings.embeddingModel,
-      inventory: await request(`${rt.ollamaUrl}/api/tags`, { signal }),
-      signal,
-    });
-    for (const name of [...(rt.remote?.enabled ? [] : [settings.model]), settings.embeddingModel]) {
+    const installed = await request(`${rt.ollamaUrl}/api/tags`, { signal });
+    try {
+      inventory = await ensureEmbeddingModel(rt, {
+        model: settings.embeddingModel,
+        inventory: installed,
+        signal,
+      });
+    } catch (error) {
+      // A missing or broken memory model only takes recall away; chat still works.
+      if (!['CAPRI_MEMORY_MODEL_MISSING', 'CAPRI_MEMORY_MODEL_REPAIR_FAILED'].includes(error?.code))
+        throw error;
+      signal?.throwIfAborted();
+      inventory = installed;
+      rt.localMemory = false;
+      console.warn(`CAPRI_LOCAL_MEMORY_UNAVAILABLE: ${error.message} Memory search is off.`);
+    }
+    const required = [
+      ...(rt.remote?.enabled ? [] : [settings.model]),
+      ...(rt.localMemory === false ? [] : [settings.embeddingModel]),
+    ];
+    for (const name of required) {
       if (!inventory.models.some((model) => model.name === name))
         throw Object.assign(new Error(`Model ${name} is missing. Run npm run models:pull.`), {
           ...(name !== settings.embeddingModel && { code: 'CAPRI_LOCAL_LANGUAGE_MODEL_MISSING' }),
@@ -82,11 +99,15 @@ export async function startCore(
   await startGateway(rt, { signal });
   signal?.throwIfAborted();
   onStage('core', 'ready');
-  if (preload && rt.localMemory === false) onStage('models', 'ready');
+  if (preload && !llama) onStage('models', 'ready');
   else if (preload) {
     onStage('models', 'running');
     try {
-      await prewarmModels(rt, { signal, inventory, warmMemory });
+      await prewarmModels(rt, {
+        signal,
+        inventory,
+        warmMemory: warmMemory && rt.localMemory !== false,
+      });
       if (!rt.remote?.enabled) await prewarmAgentRuntime(rt, { signal });
       signal?.throwIfAborted();
       onStage('models', 'ready');

@@ -23,16 +23,17 @@ const report = settings('bug', 'Report a bug');
 const releases = external('releases', 'Official releases');
 const github = external('github', 'Source code on GitHub');
 
-// Adapted from the Discord community FAQ collected in CapriPosts. Keep routes
-// and link identifiers separate from translated prose.
+// Adapted from the upstream Discord community FAQ and rewritten for the Linux
+// fork. Keep routes and link identifiers separate from translated prose.
 const topics = [
   [
     'Download and access',
     [
       [
         'download',
-        'Where can I download Capri?',
-        'Get CapriSetup from the official website or the latest public release on GitHub.',
+        'Where can I get Capri?',
+        'CapriCore-Linux runs from source. Clone the repository from GitHub or download the source archive of the latest release.',
+        github,
         releases,
       ],
       [
@@ -44,14 +45,14 @@ const topics = [
       [
         'install',
         'How do I install Capri?',
-        'Run CapriSetup and follow the wizard to choose a model and optional components. Setup installs the runtimes it needs, including Python and Node.js.',
-        releases,
+        'Install Node.js 24 with npm, then run npm ci, npm run setup, npm run models:pull and npm run desktop in the Capri folder. Local models and memory recall also need llama-server from llama.cpp.',
+        github,
       ],
       [
-        'installer-zip',
-        'What is the difference between the installer and the ZIP?',
-        'CapriSetup runs the wizard directly. To install from the source ZIP, extract it first, then run Install Capri.cmd from the extracted folder.',
-        releases,
+        'no-installer',
+        'Is there an installer or a package?',
+        'Not yet. Capri runs from a git checkout or a source archive. A desktop entry and distribution packages are on the roadmap.',
+        github,
       ],
     ],
   ],
@@ -75,7 +76,7 @@ const topics = [
       [
         'which-model',
         'Which model should I choose?',
-        'Start with the installer recommendation. Smaller models generally respond faster and use less memory. Check model support for images and tools if you need those features.',
+        'Start with the model npm run setup recommends for your hardware. Smaller models generally respond faster and use less memory. Check model support for images and tools if you need those features.',
         models,
       ],
       [
@@ -83,6 +84,12 @@ const topics = [
         'Can I use my own model or API?',
         'Capri supports compatible local GGUF models and API connections. Enter the provider URL, the exact model ID and the key if required. Image and tool support depends on the model and provider.',
         models,
+        api,
+      ],
+      [
+        'no-download',
+        'Can Capri chat without downloading a model?',
+        'Yes. Add an API connection, or run npm run claude-bridge to chat through a signed-in Claude Code. Memory recall still needs llama-server and the memory model.',
         api,
       ],
       [
@@ -102,12 +109,18 @@ const topics = [
       [
         'requirements',
         'What are the minimum requirements?',
-        'The smallest supported setup uses 64-bit Windows 10 22H2 or Windows 11 and 8 GiB of system RAM. Check the installer estimates for the model and speech components you choose.',
+        'The smallest supported setup is 64-bit Linux on x86-64 with a Wayland or X11 desktop and 8 GiB of system RAM. Larger models and speech components need more.',
       ],
       [
         'amd-intel',
         'Does Capri work with AMD or Intel graphics?',
         'It depends on the graphics device, driver and model. Check the model device options in the app. Some voice and model configurations run on the CPU.',
+        models,
+      ],
+      [
+        'memory-off',
+        'Why is memory recall turned off?',
+        'Memory recall needs llama-server and the memory model. When they are missing but chat can still run, Capri turns recall off instead of staying offline. Run npm run models:pull -- --embedding-only, then restart Capri.',
         models,
       ],
     ],
@@ -118,25 +131,25 @@ const topics = [
       [
         'update',
         'How do I update Capri?',
-        'Check Updates or run the latest installer. Select the existing Capri installation folder so the installer updates it in place.',
+        'In a git checkout, run git pull and npm ci, then restart Capri. With a source archive, extract the newer archive, move the data and .runtime folders into it and run npm ci. Updates shows when a newer release is available.',
         updates,
         releases,
       ],
       [
         'data-update',
         'Will updating delete my conversations and models?',
-        'Updating the existing installation preserves settings, conversations and compatible downloaded models. Back up anything you want to keep before installing an experimental build.',
+        'Updating preserves settings, conversations and downloaded models: they live in the data and .runtime folders, which git ignores. Back them up before trying an experimental build.',
         updates,
       ],
       [
         'setup-time',
-        'Why is installation taking so long?',
-        'Setup may need to download large model files and dependencies. Check the current stage, transfer progress and available disk space.',
+        'Why is setup taking so long?',
+        'npm run models:pull and speech setup download large model files and dependencies. Check the progress, your connection and free disk space.',
       ],
       [
         'setup-failed',
-        'What if installation or voice dependencies fail?',
-        'Read the installer error, check free disk space and your connection, then retry. If it keeps failing, save the installer diagnostic report and review it before attaching it to a bug report.',
+        'What if setup or voice dependencies fail?',
+        'Run npm run doctor to check the requirements, read the exact error, check free disk space and your connection, then retry. If it keeps failing, report a bug with that error.',
         report,
       ],
     ],
@@ -147,13 +160,19 @@ const topics = [
       [
         'talk',
         'How do I talk to Capri?',
-        'Enable Voice input, select a microphone and make sure Windows allows microphone access. Use the microphone beside the message field to speak now, or enable the wake phrase in the toolbar.',
+        'Enable Voice input, select a microphone and make sure your desktop allows Capri to use it. Use the microphone beside the message field to speak now, or enable the wake phrase in the toolbar.',
         microphone,
       ],
       [
         'silent',
         'Why is Capri not speaking?',
         'Enable Spoken replies, check that the speaker is unmuted, and select a compatible installed voice or configure a voice API. Microphone input and spoken replies have separate controls.',
+        replies,
+      ],
+      [
+        'linux-voices',
+        'Which voices work on Linux?',
+        'eSpeak NG and Kokoro 82M run on the CPU without Python. Both need espeak-ng from your distribution. The other voices need speech components that are still being ported.',
         replies,
       ],
       [
@@ -169,22 +188,19 @@ const topics = [
     'Safety and supported platforms',
     [
       [
-        'windows-warning',
-        'Why does Windows warn about the installer?',
-        'Windows can show an unknown publisher because CapriSetup is unsigned. Use the official release, compare its SHA-256 checksum and scan the file. Report any detection by its exact name.',
-        releases,
-        github,
-        report,
+        'desktops',
+        'Which desktops does Capri support?',
+        'Capri is developed on Arch Linux with sway and labwc and tested on KDE Plasma 6. GNOME has no layer-shell, so the avatar stays in her window there.',
       ],
       [
         'platforms',
-        'Is there an official mobile, macOS or Linux version?',
-        'The public build is for Windows. A mobile release is not planned for the near future. There is no confirmed release date for macOS or Linux.',
+        'Is there a Windows, macOS or mobile version?',
+        'This fork is Linux only. The Windows version is the upstream CapriCore project. A macOS or mobile release is not planned.',
       ],
       [
-        'windows-ten',
-        'Does Capri work on Windows 10?',
-        'The supported installer baseline is Windows 10 22H2 or Windows 11, both 64-bit.',
+        'roaming',
+        'Why can’t Capri roam on my desktop?',
+        'Roaming and teleports need the layer-shell overlay. Run npm run overlay:build once; it needs Rust. GNOME has no layer-shell, so roaming stays off there.',
       ],
       [
         'computer-access',
@@ -219,7 +235,7 @@ const topics = [
       [
         'uninstall',
         'How do I uninstall Capri?',
-        'Run uninstall.exe from the original Capri installation folder or find Capri in Windows Installed apps. Select which components to remove, including downloaded models and personal data if desired.',
+        'Run npm stop, then delete the Capri folder. Models, conversations and settings are inside it. API keys saved in your keyring stay there until you remove them.',
       ],
       [
         'bug',

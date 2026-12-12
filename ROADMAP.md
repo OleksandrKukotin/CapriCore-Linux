@@ -84,10 +84,9 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 - [x] Memory recall uses EmbeddingGemma 300M (Google) instead of bge-m3. Its
       alias has a new name, `capri-memory:latest`, so OpenClaw rebuilds the
       index (768 dimensions instead of 1024); existing configs are switched over.
-- [ ] With `llama-server` installed but the embedding model missing, Capri stays
-      offline with `CAPRI_MEMORY_MODEL_MISSING`. The message now names
-      `npm run models:pull -- --embedding-only`; still fall back to running
-      without memory recall, as without `llama-server`.
+- [x] With `llama-server` installed but the embedding model missing, Capri starts
+      with memory recall off, as without `llama-server`, and logs
+      `CAPRI_LOCAL_MEMORY_UNAVAILABLE` with `npm run models:pull -- --embedding-only`.
 
 ### 4. Cleanup
 
@@ -99,13 +98,11 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
       `packages/installer/src` (`github-releases.mjs`, `release-download.mjs`,
       `releases.mjs`, `update-transaction.mjs`). What is left is in use: the
       update check and speech setup's voice pack download.
-- [ ] The FAQ still describes the Windows installer and upstream. Rewrite it
-      for Linux.
-- [ ] `CALL_CAMERA_FILES` still names the Windows camera host (`.exe`, `.dll`).
-- [ ] Tray balloons are off on Linux (`platformFeatures.trayBalloons`), so the
-      update notice in `showUpdateTrayNotice` never shows. Send it as a desktop
-      notification instead (Electron's `Notification`, which uses
-      `org.freedesktop.Notifications`).
+- [x] The FAQ describes running from source on Linux (English, French, Polish
+      and Ukrainian).
+- [x] `CALL_CAMERA_FILES` names the planned Linux host, `capri-camera-host`.
+- [x] The update notice is a desktop notification (Electron's `Notification`,
+      `org.freedesktop.Notifications`) instead of a Windows tray balloon.
 
 ## Later: features not ported yet
 

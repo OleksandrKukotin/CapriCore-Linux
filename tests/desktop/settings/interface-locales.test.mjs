@@ -67,16 +67,31 @@ test('skill names, descriptions and visibility controls are in the source catalo
 test('the FAQ ships localized questions and answers with supported destinations', () => {
   const forLocale = (language) => faqContent({ language, text: (key) => uiText(key, language) });
   const entries = forLocale('en').groups.flatMap(({ items }) => items);
+  // Commands and package names must reach every locale verbatim.
   const exactTerms = [
-    'CapriSetup',
-    'Install Capri.cmd',
-    'uninstall.exe',
-    'SHA-256',
-    'Windows 10 22H2',
-    'Windows 11',
-    'YouTube Music',
+    'npm ci',
+    'npm run setup',
+    'npm run models:pull -- --embedding-only',
+    'npm run models:pull',
+    'npm run desktop',
+    'npm run doctor',
+    'npm run claude-bridge',
+    'npm run overlay:build',
+    'npm stop',
+    'git pull',
+    'llama-server',
+    'espeak-ng',
+    'layer-shell',
+    'x86-64',
+    '8 GiB',
   ];
-  assert.ok(entries.length >= 27);
+  assert.ok(entries.length >= 30);
+  for (const { question, answer } of entries)
+    assert.doesNotMatch(
+      question + answer,
+      /CapriSetup|\.exe|\.cmd|Windows 1[01]|installation folder/,
+      question,
+    );
   assert.equal(new Set(entries.map(({ id }) => id)).size, entries.length);
   for (const key of FAQ_KEYS) assert.ok(Object.hasOwn(source, key), key);
   for (const { id, actions } of entries)
