@@ -24,15 +24,8 @@ const temp = temporaryFolders('capri-camera-test-');
 function bundle(folder) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(path.join(folder, CAMERA_LICENSE_FILE), 'Camera license fixture.');
-  for (const name of CALL_CAMERA_FILES) {
-    const pe = Buffer.alloc(128);
-    pe.writeUInt16LE(0x5a4d, 0);
-    pe.writeUInt32LE(64, 0x3c);
-    pe.writeUInt32LE(0x4550, 64);
-    pe.writeUInt16LE(name.endsWith('-x86.dll') ? 0x014c : 0x8664, 68);
-    pe.writeUInt16LE(name.endsWith('.dll') ? 0x2000 : 0, 86);
-    writeFileSync(path.join(folder, name), pe);
-  }
+  for (const name of CALL_CAMERA_FILES)
+    writeFileSync(path.join(folder, name), Buffer.from('\x7fELF camera host fixture'));
 }
 
 test('camera frame converts RGB to independent I420 luminance and chroma planes', () => {
