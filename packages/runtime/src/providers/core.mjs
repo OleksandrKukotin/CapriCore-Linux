@@ -76,8 +76,9 @@ export async function startCore(
         signal,
       });
     } catch (error) {
-      // A missing memory model only takes recall away; chat still works.
-      if (error?.code !== 'CAPRI_MEMORY_MODEL_MISSING') throw error;
+      // A missing or broken memory model only takes recall away; chat still works.
+      if (!['CAPRI_MEMORY_MODEL_MISSING', 'CAPRI_MEMORY_MODEL_REPAIR_FAILED'].includes(error?.code))
+        throw error;
       signal?.throwIfAborted();
       inventory = installed;
       rt.localMemory = false;

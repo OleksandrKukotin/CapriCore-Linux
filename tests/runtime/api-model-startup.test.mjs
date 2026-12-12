@@ -398,15 +398,21 @@ test('startup skips a redundant language warmup with a larger window already res
   );
 });
 
-test('a missing memory model turns recall off and keeps chat starting', async () => {
-  const missing = Object.assign(new Error('Memory model fixture-memory:latest is missing.'), {
-    code: 'CAPRI_MEMORY_MODEL_MISSING',
-  });
+test('a missing or unrepairable memory model turns recall off and keeps chat starting', async () => {
+  const errors = [
+    ['CAPRI_MEMORY_MODEL_MISSING', 'Memory model fixture-memory:latest is missing.'],
+    [
+      'CAPRI_MEMORY_MODEL_REPAIR_FAILED',
+      'Memory model fixture-memory:latest could not be rebuilt.',
+    ],
+  ].map(([code, message]) => Object.assign(new Error(message), { code }));
   const warnings = [];
   const warn = console.warn;
   console.warn = (message) => warnings.push(message);
   try {
-    for (const enabled of [false, true]) {
+    for (const [enabled, missing] of [false, true].flatMap((enabled) =>
+      errors.map((error) => [enabled, error]),
+    )) {
       warnings.length = 0;
       await fixture(
         {

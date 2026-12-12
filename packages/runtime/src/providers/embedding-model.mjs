@@ -21,6 +21,15 @@ export async function ensureEmbeddingModel(
       { code: 'CAPRI_MEMORY_MODEL_MISSING' },
     );
   if (model !== managedModel || !contains(inventory, baseModel)) throw repairError();
+  // The weights are here, so downloading them again would not help.
+  const repairFailed = (reason) =>
+    Object.assign(
+      new Error(
+        `Memory model ${model} could not be rebuilt from ${baseModel} (${reason}). Check llama-server and restart Capri.`,
+      ),
+      { code: 'CAPRI_MEMORY_MODEL_REPAIR_FAILED' },
+    );
+  let reason = 'the request failed';
   try {
     const created = await requestImpl(`${rt.ollamaUrl}/api/create`, {
       method: 'POST',
@@ -35,13 +44,19 @@ export async function ensureEmbeddingModel(
       }),
     });
     signal?.throwIfAborted();
-    if (created?.error) throw repairError();
+    if (created?.error) {
+      reason = 'the server refused it';
+      throw new Error(reason);
+    }
     const repaired = await requestImpl(`${rt.ollamaUrl}/api/tags`, { signal });
     signal?.throwIfAborted();
-    if (!contains(repaired, model)) throw repairError();
+    if (!contains(repaired, model)) {
+      reason = 'it was not listed afterwards';
+      throw new Error(reason);
+    }
     return repaired;
   } catch {
     signal?.throwIfAborted();
-    throw repairError();
+    throw repairFailed(reason);
   }
 }
