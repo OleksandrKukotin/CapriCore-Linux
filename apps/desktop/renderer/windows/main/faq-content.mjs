@@ -131,7 +131,7 @@ const topics = [
       [
         'update',
         'How do I update Capri?',
-        'Run git pull and npm ci in the Capri folder, then restart Capri. Updates shows when a newer release is available.',
+        'In a git checkout, run git pull and npm ci, then restart Capri. With a source archive, extract the newer archive, move the data and .runtime folders into it and run npm ci. Updates shows when a newer release is available.',
         updates,
         releases,
       ],
