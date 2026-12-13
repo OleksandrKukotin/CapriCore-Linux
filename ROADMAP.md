@@ -35,11 +35,11 @@ region (`setIgnoreMouseEvents` does, but cannot be undone without a cursor).
 - [x] Features that place the window (roaming, teleports, detach hops) run on
       the layer-shell overlay when it is built; without it, or on GNOME, they
       are off and Settings shows roaming as unavailable.
-- [ ] Resizing. The edges poll the cursor, so they are hidden on Wayland.
-      `resizable: true` would let the compositor resize (`xdg_toplevel.resize`),
-      but Electron's Linux `resize` event cannot tell a user resize from Capri's
-      own `setBounds` calls, and the size clamp would undo it. Mark Capri's own
-      resizes first, then save the rest.
+- [x] Resizing. The compositor resizes the window from its native edge
+      (`resizable: true`, `xdg_toplevel.resize`) and enforces the layout's
+      minimum. Capri marks her own `setBounds` calls
+      (`main/app/window-resize.mjs`), so only the user's resizes are saved as
+      the layout's size. Tested on labwc.
 - [x] Out of her frame, only Capri's sprite and reply catch clicks: the
       overlay's input region (`main/app/layer-overlay.mjs`, `capri-overlay embed`).
 - [x] Show the avatar through the layer-shell overlay: each overlay page

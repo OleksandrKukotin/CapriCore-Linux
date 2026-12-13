@@ -343,6 +343,7 @@ import {
   layerOverlayWindowClass,
 } from './main/app/layer-overlay.mjs';
 import { WindowOrigin, pointerInWindow } from './main/app/window-origin.mjs';
+import { ResizeTracker } from './main/app/window-resize.mjs';
 import { createAvatarScreenTargetDetector } from './main/avatar/avatar-screen-targets.mjs';
 import {
   ambientSurfaceClip,
@@ -752,6 +753,43 @@ async function initializeDesktop() {
   // Electron cannot know where Wayland placed the window; Capri learns it.
   const windowOrigin = layerOverlay ? new WindowOrigin() : null;
   const placedWindow = () => (windowOrigin ? windowOrigin.wrap(window) : window);
+  // On Wayland the compositor resizes the window; Capri marks her own resizes
+  // so that only the user's are remembered (see main/app/window-resize.mjs).
+  let resizeTracker;
+  function setCompanionBounds(target, bounds, animate) {
+    if (resizeTracker && target === window) resizeTracker.setBounds(target, bounds, animate);
+    else if (animate === undefined) target.setBounds(bounds);
+    else target.setBounds(bounds, animate);
+  }
+  /** The smallest window the current layout allows. */
+  function companionMinimumSize() {
+    const minimum = layoutMinimum[activeWindowLayout];
+    return {
+      width: minimum.width + activeMonitorWidth,
+      height: replyWindowCollapsed ? 440 : minimum.height,
+    };
+  }
+  /** Let the compositor enforce the layout's minimum while the user resizes. */
+  function syncCompanionMinimumSize() {
+    if (!resizeTracker || !window || window.isDestroyed()) return;
+    const { width, height } = companionMinimumSize();
+    const [currentWidth, currentHeight] = window.getMinimumSize();
+    if (currentWidth === width && currentHeight === height) return;
+    // Raising the minimum can resize the window; that resize is Capri's.
+    resizeTracker.expect();
+    window.setMinimumSize(width, height);
+  }
+  /** Remember a size the user gave the window for the current layout. */
+  function rememberCompanionSize({ width, height }, previous) {
+    if (width === previous.width && height === previous.height) return false;
+    const remembered = (saved.layoutSizes ??= {});
+    const base = { ...remembered[activeWindowLayout] };
+    if (width !== previous.width) base.width = width - activeMonitorWidth;
+    if (height !== previous.height) base.height = height + (replyWindowCollapsed ? replySpace : 0);
+    remembered[activeWindowLayout] = base;
+    activeWindowSize = preferredWindowSize(activeWindowLayout, activeMonitorWidth);
+    return true;
+  }
   let settingsHost;
   let settingsPreview = {};
   const liveCompanionSettings = () => settingsPreview.companion ?? companionPreferences.value;
@@ -4849,7 +4887,7 @@ async function initializeDesktop() {
     compactPlacement = undefined;
     const display = screen.getPrimaryDisplay();
     const bounds = placeInWorkArea(null, display.workArea, windowSize(display.workArea));
-    window.setBounds(bounds);
+    setCompanionBounds(window, bounds);
     saveWindow();
     restoreCompanion(false);
   }
@@ -4885,7 +4923,8 @@ async function initializeDesktop() {
       next.y = current.y + current.height - next.height;
     compactPlacement = undefined;
     windowFootprint = undefined;
-    window.setBounds(placeInWorkArea(next, workArea, size), false);
+    syncCompanionMinimumSize();
+    setCompanionBounds(window, placeInWorkArea(next, workArea, size), false);
     saveWindow();
   }
 
@@ -4925,10 +4964,11 @@ async function initializeDesktop() {
       expandedHeight,
       compactHeight,
     });
+    syncCompanionMinimumSize();
     if (bounds.height === height) return false;
     windowFootprint = undefined;
     if (!animated) {
-      target.setBounds(next, false);
+      setCompanionBounds(target, next, false);
       saveWindow();
       return true;
     }
@@ -4953,7 +4993,7 @@ async function initializeDesktop() {
         height: Math.round(bounds.height + (next.height - bounds.height) * ease),
       };
       if (Object.keys(current).some((key) => current[key] !== previous[key]))
-        target.setBounds(current, false);
+        setCompanionBounds(target, current, false);
       previous = current;
       if (fraction < 1) {
         const deadline = Math.min(start + duration, now + WINDOW_MOTION_INTERVAL_MS);
@@ -4987,7 +5027,7 @@ async function initializeDesktop() {
       footprint,
     );
     if (['x', 'y', 'width', 'height'].some((key) => next[key] !== bounds[key]))
-      window.setBounds(next);
+      setCompanionBounds(window, next);
   }
 
   function queueDesktopRelaunch() {
@@ -8078,23 +8118,15 @@ async function initializeDesktop() {
       return true;
     });
     handle('capri:drag-start', (edge) => {
-      // Without placement the compositor moves the window from its header, and
-      // resizing needs a global cursor that Wayland never reports.
+      // Without placement the compositor moves the window from its header and
+      // resizes it from its edges (resizable), so these cursor-polling drags stay off.
       if (!windowPlacement) return false;
       stopReplyWindowResize();
       if (edge === undefined) pointer.beginWindow();
       else {
         if (!WINDOW_RESIZE_EDGES.includes(edge)) throw new Error('Invalid window edge');
         const { workArea } = companionDisplay();
-        const minimum = layoutMinimum[activeWindowLayout];
-        pointer.beginWindow({
-          edge,
-          workArea,
-          minimum: {
-            width: minimum.width + activeMonitorWidth,
-            height: replyWindowCollapsed ? 440 : minimum.height,
-          },
-        });
+        pointer.beginWindow({ edge, workArea, minimum: companionMinimumSize() });
       }
       return true;
     });
@@ -8151,7 +8183,21 @@ async function initializeDesktop() {
       verification,
       alwaysOnTop: saved.alwaysOnTop !== false,
       softwareRendering: windowGraphics.softwareRendering,
+      // Where Capri cannot place her window, the compositor resizes it from its edges.
+      resizable: !windowPlacement,
     });
+    resizeTracker?.dispose();
+    resizeTracker = windowPlacement
+      ? undefined
+      : new ResizeTracker({
+          window,
+          onUserResize: (size) => {
+            if (pointer?.drag) return;
+            const { workArea } = companionDisplay();
+            if (rememberCompanionSize(size, windowSize(workArea))) saveWindow();
+          },
+        });
+    syncCompanionMinimumSize();
     avatarDetach = new AvatarDetach({
       BrowserWindow: layerOverlay?.available
         ? layerOverlayWindowClass(layerOverlay, BrowserWindow)
@@ -8321,18 +8367,7 @@ async function initializeDesktop() {
         return placeVisibleInWorkArea(bounds, area, bounds, windowFootprint);
       },
       onEnd: (drag) => {
-        if (drag.resize) {
-          const { width, height } = window.getBounds();
-          if (width !== drag.bounds.width || height !== drag.bounds.height) {
-            const remembered = (saved.layoutSizes ??= {});
-            const base = { ...remembered[activeWindowLayout] };
-            if (width !== drag.bounds.width) base.width = width - activeMonitorWidth;
-            if (height !== drag.bounds.height)
-              base.height = height + (replyWindowCollapsed ? replySpace : 0);
-            remembered[activeWindowLayout] = base;
-            activeWindowSize = preferredWindowSize(activeWindowLayout, activeMonitorWidth);
-          }
-        }
+        if (drag.resize) rememberCompanionSize(window.getBounds(), drag.bounds);
         if (!syncReplyWindowSize()) clampWindow({ fitPreferredSize: true });
         if (drag && (drag.bounds.x !== drag.last.x || drag.bounds.y !== drag.last.y)) {
           compactPlacement = windowFootprint
