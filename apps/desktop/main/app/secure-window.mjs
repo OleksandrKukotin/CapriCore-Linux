@@ -5,7 +5,7 @@ import { platformFeatures } from './platform-features.mjs';
 /** Security choices are centralized, including for isolated verification windows. */
 export function createSecureWindow(
   BrowserWindow,
-  { bounds, directory, verification, alwaysOnTop, softwareRendering = false },
+  { bounds, directory, verification, alwaysOnTop, softwareRendering = false, resizable = false },
 ) {
   const window = new BrowserWindow({
     ...bounds,
@@ -13,7 +13,7 @@ export function createSecureWindow(
     frame: false,
     transparent: true,
     backgroundColor: '#00000000',
-    resizable: false,
+    resizable,
     maximizable: false,
     minimizable: false,
     fullscreenable: false,
